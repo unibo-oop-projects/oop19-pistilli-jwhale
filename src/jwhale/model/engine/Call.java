@@ -5,7 +5,7 @@ import java.util.Optional;
 /**
  * Represents the contract for objects to send to Docker daemon.
  */
-public interface Request {
+public interface Call {
     /**
      * Get request's HTTP method.
      * 

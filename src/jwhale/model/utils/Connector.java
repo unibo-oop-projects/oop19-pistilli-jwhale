@@ -1,6 +1,6 @@
 package jwhale.model.utils;
 
-import jwhale.model.engine.Request;
+import jwhale.model.engine.Call;
 
 /**
  * Connector interface. Represents the contract for functional 
@@ -18,6 +18,12 @@ public interface Connector {
      * 
      * @param req - request to send.
      */
-    void sendRequest(Request req);
+    void sendRequest(Call req);
+    /**
+     * Get connection status.
+     * 
+     * @return connection status, "true" if it's connected "else" otherwise.
+     */
+    boolean isConnected();
 
 }
