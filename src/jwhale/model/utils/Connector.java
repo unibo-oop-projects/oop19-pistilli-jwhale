@@ -8,10 +8,11 @@ import jwhale.model.engine.Call;
  * to instantiate the connector before calling these methods.
  */
 public interface Connector {
-    /*
+    /**
      * Connect to Docker daemon.
-     * 
-     * 
+     * @throws ConnectionException when destination is unreachable or connection
+     * is refused.
+     * @throws DaemonResponseException when a request fails.
      */
     void connect() throws ConnectionException, DaemonResponseException;
     /**
@@ -20,6 +21,10 @@ public interface Connector {
      * @param req - request to send.
      */
     void sendRequest(Call req);
+    /**
+     * Get response from Docker daemon.
+     */
+    void getResponse();
     /**
      * Get connection status.
      * 

@@ -87,4 +87,10 @@ public class NetworkConnector implements Connector {
         return this.url + ":" + this.port;
     }
 
+    @Override
+    public void getResponse() {
+        // TODO Auto-generated method stub
+
+    }
+
 }
