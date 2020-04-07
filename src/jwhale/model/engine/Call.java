@@ -21,9 +21,9 @@ public interface Call {
     Optional<String> getQueryParams();
 
     /**
-     * Get request's path paramteres.
+     * Get request's path parameters.
      * 
-     * @return string representation of path parmaters.
+     * @return string representation of path parameters.
      */
     Optional<String> getPathParams();
 

@@ -10,9 +10,10 @@ import jwhale.model.engine.Call;
 public interface Connector {
     /*
      * Connect to Docker daemon.
+     * 
+     * 
      */
-    void connect();
-
+    void connect() throws ConnectionException, DaemonResponseException;
     /**
      * Send HTTP request to Docker daemon.
      * 
