@@ -1,0 +1,108 @@
+package jwhale.model.engine;
+
+import java.util.Map;
+import java.util.Optional;
+
+/**
+ * 
+ * Call implementation according to the Builder pattern.
+ *
+ */
+public final class DaemonCall implements Call {
+
+    private final Method httpMethod;
+    private final Optional<Map<String, String>> queryParams;
+    private final Optional<String> requestBody;
+    private final Optional<String> pathParams;
+    private final String endPoint;
+
+    private DaemonCall(final Method httpMethod, final Optional<Map<String, String>> queryParams, 
+            final Optional<String> requestBody, final Optional<String> pathParams, final String endPoint) {
+        this.httpMethod = httpMethod;
+        this.queryParams = queryParams;
+        this.requestBody = requestBody;
+        this.pathParams = pathParams;
+        this.endPoint = endPoint;
+    };
+
+
+    @Override
+    public Method getMethod() {
+        return this.httpMethod;
+    }
+
+    @Override
+    public Optional<Map<String, String>> getQueryParams() {
+        return this.queryParams;
+    }
+
+    @Override
+    public Optional<String> getPathParams() {
+        return pathParams;
+    }
+
+    @Override
+    public Optional<String> getRequestBody() {
+        return this.requestBody;
+    }
+
+    @Override
+    public String getEndPoint() {
+        return this.endPoint;
+    }
+
+    public static class Builder {
+        private final Method httpMethod;
+        private Optional<Map<String, String>> queryParams = Optional.empty();
+        private Optional<String> requestBody = Optional.empty();
+        private Optional<String> pathParams = Optional.empty();
+        private final String endPoint;
+        /**
+         * Public constructor, entry point for call configuration.
+         * @param httpMethod - HTTP method to use.
+         * @param endPoint - Request destination.
+         */
+        public Builder(final Method httpMethod, final String endPoint) {
+            this.httpMethod = httpMethod;
+            this.endPoint = endPoint;
+        }
+        /**
+         * Set query parameters.
+         * @param queryParams
+         * @return itself according to Builder pattern
+         */
+        public Builder setQueryParams(final Map<String, String> queryParams) {
+            this.queryParams = Optional.of(queryParams);
+            return this;
+        }
+        /**
+         * Set request body.
+         * @param requestBody - Request body as string
+         * @return itself according to Builder pattern
+         */
+        public Builder setRequestBody(final String requestBody) {
+            this.requestBody = Optional.of(requestBody);
+            return this;
+        }
+        /**
+         * Set path parameters.
+         * @param pathParams - Path parameters as string
+         * @return itself according to Builder pattern
+         */
+        public Builder setPathParams(final String pathParams) {
+            this.pathParams = Optional.of(pathParams);
+            return this;
+        }
+        /**
+         * Build a DaemonCall object.
+         * @return Call for connector.
+         */
+        public DaemonCall build() {
+            return new DaemonCall(this.httpMethod, this.queryParams, this.pathParams, 
+                    this.requestBody, this.endPoint);
+
+        }
+
+    }
+
+}

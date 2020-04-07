@@ -1,5 +1,6 @@
 package jwhale.model.engine;
 
+import java.util.Map;
 import java.util.Optional;
 
 /**
@@ -9,16 +10,16 @@ public interface Call {
     /**
      * Get request's HTTP method.
      * 
-     * @return method's name.
+     * @return method as method enum type.
      */
-    String getMethod();
+    Method getMethod();
 
     /**
      * Get request's query parameters.
      * 
-     * @return string representation of query parameters.
+     * @return Map of strings representation of query parameters.
      */
-    Optional<String> getQueryParams();
+    Optional<Map<String, String>> getQueryParams();
 
     /**
      * Get request's path parameters.
@@ -33,4 +34,9 @@ public interface Call {
      * @return string representation of request body.
      */
     Optional<String> getRequestBody();
+    /**
+     * Get request's end point.
+     * @return string representation of end point name.
+     */
+    String getEndPoint();
 }
