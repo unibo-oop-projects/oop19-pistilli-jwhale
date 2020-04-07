@@ -1,4 +1,4 @@
-package jwhale.model.utils;
+package jwhale.model.connector;
 
 import jwhale.model.engine.Call;
 
@@ -10,9 +10,8 @@ import jwhale.model.engine.Call;
 public interface Connector {
     /**
      * Connect to Docker daemon.
-     * @throws ConnectionException when destination is unreachable or connection
-     * is refused.
-     * @throws DaemonResponseException when a request fails.
+     * @throws ConnectionException
+     * @throws DaemonResponseException
      */
     void connect() throws ConnectionException, DaemonResponseException;
     /**

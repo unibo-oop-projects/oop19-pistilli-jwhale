@@ -1,4 +1,4 @@
-package jwhale.model.utils;
+package jwhale.model.connector;
 
 import java.io.IOException;
 import java.net.URI;

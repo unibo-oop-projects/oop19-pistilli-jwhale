@@ -1,5 +1,9 @@
-package jwhale.model.utils;
+package jwhale.model.connector;
 
+/**
+ * Checked exception, this is thrown when a request fails.
+ * 
+ */
 public class DaemonResponseException extends Exception {
 
     /**

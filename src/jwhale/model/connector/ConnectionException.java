@@ -1,5 +1,9 @@
-package jwhale.model.utils;
+package jwhale.model.connector;
 
+/**
+ * Checked exception, this is thrown when destination is unreachable or 
+ * connection is refused. It wraps IOException and InterruptedException.
+ */
 public class ConnectionException extends Exception {
 
     /**
