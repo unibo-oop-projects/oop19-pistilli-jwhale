@@ -35,6 +35,10 @@ public class NetworkConnector implements Connector {
      */
     private static final int OK_STATUS = 200;
     /**
+     * Empty body as string.
+     */
+    private static final String EMPTY_BODY = "";
+    /**
      * Timeout duration for HTTP client.
      */
     private static final long TIME = 5;
@@ -103,7 +107,7 @@ public class NetworkConnector implements Connector {
      */
     private String getBody(final Call req) {
         if (req.getRequestBody().isEmpty()) {
-            return "";
+            return EMPTY_BODY;
         } else {
             return req.getRequestBody().get();
         }

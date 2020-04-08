@@ -12,7 +12,7 @@ import jwhale.model.engine.Operation;
  */
 public class ContainerList implements Operation {
 
-    private Map<String, String> qParams = new HashMap<>();
+    private final Map<String, String> qParams = new HashMap<>();
     private static final Method METHOD = Method.GET;
     private static final EndPoint ENDPOINT = EndPoint.LIST_CONTAINERS;
     private static final String ALL = "all";
