@@ -2,14 +2,17 @@ package jwhale.model.engine.container;
 
 import java.util.HashMap;
 import java.util.Map;
-
+import jwhale.model.engine.Call;
 import jwhale.model.engine.DaemonCall;
 import jwhale.model.engine.EndPoint;
 import jwhale.model.engine.Method;
+import jwhale.model.engine.Operation;
+/**
+ * It represents list container operation. 
+ */
+public class ContainerList implements Operation {
 
-public class ContainerList {
-
-    private static Map<String, String> qParams = new HashMap<>();
+    private Map<String, String> qParams = new HashMap<>();
     private static final Method METHOD = Method.GET;
     private static final EndPoint ENDPOINT = EndPoint.LIST_CONTAINERS;
     private static final String ALL = "all";
@@ -49,15 +52,11 @@ public class ContainerList {
         qParams.put(LIMIT, String.valueOf(num));
         return this;
     }
-    /**
-     * Get a call to list container.
-     * @return the API call to list the containers.
-     */
-    public DaemonCall buildCall() {
+    @Override
+    public final Call buildCall() {
         return new DaemonCall.Builder(METHOD, ENDPOINT)
                 .setQueryParams(qParams)
                 .build();
     }
-
 
 }
