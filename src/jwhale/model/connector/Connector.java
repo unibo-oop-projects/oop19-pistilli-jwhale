@@ -18,8 +18,9 @@ public interface Connector {
      * Send HTTP request to Docker daemon.
      * 
      * @param req - request to send.
+     * @throws ConnectionException 
      */
-    void sendRequest(Call req);
+    void sendRequest(Call req) throws ConnectionException;
     /**
      * Get response from Docker daemon.
      */

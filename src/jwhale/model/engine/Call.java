@@ -13,21 +13,18 @@ public interface Call {
      * @return method as method enum type.
      */
     Method getMethod();
-
     /**
      * Get request's query parameters.
      * 
      * @return Map of strings representation of query parameters.
      */
     Optional<Map<String, String>> getQueryParams();
-
     /**
      * Get request's path parameters.
      * 
      * @return string representation of path parameters.
      */
     Optional<String> getPathParams();
-
     /**
      * Get request body.
      * 
@@ -38,5 +35,5 @@ public interface Call {
      * Get request's end point.
      * @return string representation of end point name.
      */
-    String getEndPoint();
+    EndPoint getEndPoint();
 }

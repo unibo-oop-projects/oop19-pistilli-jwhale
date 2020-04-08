@@ -14,10 +14,10 @@ public final class DaemonCall implements Call {
     private final Optional<Map<String, String>> queryParams;
     private final Optional<String> requestBody;
     private final Optional<String> pathParams;
-    private final String endPoint;
+    private final EndPoint endPoint;
 
     private DaemonCall(final Method httpMethod, final Optional<Map<String, String>> queryParams, 
-            final Optional<String> requestBody, final Optional<String> pathParams, final String endPoint) {
+            final Optional<String> requestBody, final Optional<String> pathParams, final EndPoint endPoint) {
         this.httpMethod = httpMethod;
         this.queryParams = queryParams;
         this.requestBody = requestBody;
@@ -47,7 +47,7 @@ public final class DaemonCall implements Call {
     }
 
     @Override
-    public String getEndPoint() {
+    public EndPoint getEndPoint() {
         return this.endPoint;
     }
 
@@ -56,13 +56,13 @@ public final class DaemonCall implements Call {
         private Optional<Map<String, String>> queryParams = Optional.empty();
         private Optional<String> requestBody = Optional.empty();
         private Optional<String> pathParams = Optional.empty();
-        private final String endPoint;
+        private final EndPoint endPoint;
         /**
          * Public constructor, entry point for call configuration.
          * @param httpMethod - HTTP method to use.
          * @param endPoint - Request destination.
          */
-        public Builder(final Method httpMethod, final String endPoint) {
+        public Builder(final Method httpMethod, final EndPoint endPoint) {
             this.httpMethod = httpMethod;
             this.endPoint = endPoint;
         }

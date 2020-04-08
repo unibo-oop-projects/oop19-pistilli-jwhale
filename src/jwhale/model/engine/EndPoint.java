@@ -7,5 +7,19 @@ public enum EndPoint {
     /**
      * End point for container operations.
      */
-    CONTAINERS
+    LIST_CONTAINERS("/containers/json");
+
+    private String endPoint;
+
+    EndPoint(final String endPoint) {
+        this.endPoint = endPoint;
+    }
+    /**
+     * End point format according to API docs.
+     * 
+     * @return End point as string.
+     */
+    public String getURI() {
+        return this.endPoint;
+    }
 }
