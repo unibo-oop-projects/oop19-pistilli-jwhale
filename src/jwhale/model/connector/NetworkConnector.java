@@ -38,6 +38,7 @@ public class NetworkConnector implements Connector {
      * Timeout duration for HTTP client.
      */
     private static final long TIME = 5;
+    private HttpResponse<String> response;
     /**
      * NetworkConnector constructor.
      * 
@@ -56,10 +57,9 @@ public class NetworkConnector implements Connector {
     @Override
     public final void connect() throws ConnectionException, DaemonResponseException {
         final HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(urlBuilder() + "/version"))
+                .uri(URI.create(urlBuild() + "/version"))
                 .setHeader("User-Agent", "JWhale")
                 .build();
-        HttpResponse<String> response;
         try {
             response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
             connected = (response.statusCode() == OK_STATUS) ? true : false;
@@ -78,19 +78,15 @@ public class NetworkConnector implements Connector {
                 .uri(URI.create(getURI(req)))
                 .setHeader("User-Agent", "JWhale")
                 .build();
-        HttpResponse<String> response;
         try {
             response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
-            System.out.println(response.body());
-            System.out.println(getURI(req));
         } catch (IOException | InterruptedException e) {
             throw new ConnectionException();
         }
     }
     @Override
-    public void getResponse() {
-        // TODO Auto-generated method stub
-
+    public final String getResponse() {
+        return this.response.body();
     }
     @Override
     public final boolean isConnected() {
@@ -99,7 +95,7 @@ public class NetworkConnector implements Connector {
     /*
      * Used in request creation process for URL format.
      */
-    private String urlBuilder() {
+    private String urlBuild() {
         return this.url + ":" + this.port;
     }
     /*
@@ -112,9 +108,12 @@ public class NetworkConnector implements Connector {
             return req.getRequestBody().get();
         }
     }
+    /*
+     * Used to append parameters with proper separator and path parameters.
+     */
     private String getURI(final Call req) {
-        StringJoiner joiner = new StringJoiner("&");
-        final String tmp = urlBuilder() + req.getEndPoint().getURI() + "?";
+        final StringJoiner joiner = new StringJoiner("&");
+        final String tmp = urlBuild() + req.getEndPoint().getURI() + "?";
         if (req.getQueryParams().isPresent()) {
             req.getQueryParams().get().entrySet().stream().forEach(e -> {
                 joiner.add(e.getKey() + "=" + e.getValue());

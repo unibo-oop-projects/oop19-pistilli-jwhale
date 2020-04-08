@@ -23,8 +23,9 @@ public interface Connector {
     void sendRequest(Call req) throws ConnectionException;
     /**
      * Get response from Docker daemon.
+     * @return body as string.
      */
-    void getResponse();
+    String getResponse();
     /**
      * Get connection status.
      * 
