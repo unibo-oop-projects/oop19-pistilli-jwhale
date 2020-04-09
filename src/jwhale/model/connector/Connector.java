@@ -9,13 +9,13 @@ import jwhale.model.engine.Call;
  */
 public interface Connector {
     /**
-     * Connect to Docker daemon.
+     * Check daemon availability.
      * @throws ConnectionException
      * @throws DaemonResponseException
      */
-    void connect() throws ConnectionException, DaemonResponseException;
+    void init()throws ConnectionException, DaemonResponseException;
     /**
-     * Send HTTP request to Docker daemon.
+     * Send a request to Docker daemon.
      * 
      * @param req - request to send.
      * @throws ConnectionException 
@@ -27,10 +27,10 @@ public interface Connector {
      */
     String getResponse();
     /**
-     * Get connection status.
+     * Get daemon availability.
      * 
      * @return connection status, "true" if it's connected "else" otherwise.
      */
-    boolean isConnected();
+    boolean isAvailable();
 
 }

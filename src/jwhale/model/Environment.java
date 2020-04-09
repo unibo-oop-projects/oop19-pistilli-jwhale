@@ -8,6 +8,8 @@ import jwhale.model.connector.ConnectionException;
 import jwhale.model.connector.Connector;
 import jwhale.model.connector.DaemonResponseException;
 import jwhale.model.connector.NetworkConnector;
+import jwhale.model.engine.Call;
+import jwhale.model.engine.Executable;
 import jwhale.model.engine.container.ContainerList;
 
 public class Environment {
@@ -18,8 +20,10 @@ public class Environment {
     public final void setup(final String url, final String port) throws ConnectionException, 
     DaemonResponseException {
         connector = new NetworkConnector(url, port);
-        connector.connect();
+        connector.init();
         connector.sendRequest(new ContainerList().viewAll(true).buildCall());
+        connector.sendRequest(new ContainerList().viewAll(false).buildCall());
+        connector.sendRequest(new ContainerList().setLimit(1).buildCall());
         this.trackContainers(connector.getResponse());
     }
 
@@ -32,6 +36,7 @@ public class Environment {
             e.getAsJsonObject().get("State").getAsString(),
             e.getAsJsonObject().get("Status").getAsString()));
         });
+
     }
 
 

@@ -29,7 +29,7 @@ public class NetworkConnector implements Connector {
     /**
      * Connection status.
      */
-    private boolean connected;
+    private boolean available;
     /**
      * HTTP status code for successful connection.
      */
@@ -55,19 +55,19 @@ public class NetworkConnector implements Connector {
         this.httpClient = HttpClient.newBuilder()
                 .connectTimeout(Duration.ofSeconds(TIME))
                 .build();
-        this.connected = false;
+        this.available = false;
     }
 
     @Override
-    public final void connect() throws ConnectionException, DaemonResponseException {
+    public final void init() throws ConnectionException, DaemonResponseException {
         final HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(urlBuild() + "/version"))
                 .setHeader("User-Agent", "JWhale")
                 .build();
         try {
             response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
-            connected = (response.statusCode() == OK_STATUS) ? true : false;
-            if (!connected) {
+            available = (response.statusCode() == OK_STATUS) ? true : false;
+            if (!available) {
                 throw new DaemonResponseException(String.valueOf(response.statusCode()));
             }
         } catch (IOException | InterruptedException e) {
@@ -93,8 +93,8 @@ public class NetworkConnector implements Connector {
         return this.response.body();
     }
     @Override
-    public final boolean isConnected() {
-        return this.connected;
+    public final boolean isAvailable() {
+        return this.available;
     }
     /*
      * Used in request creation process for URL format.
@@ -123,6 +123,7 @@ public class NetworkConnector implements Connector {
                 joiner.add(e.getKey() + "=" + e.getValue());
             });
         }
+        System.out.println(tmp + joiner.toString());
         return tmp + joiner.toString();
     }
 }

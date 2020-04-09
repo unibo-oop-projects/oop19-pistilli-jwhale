@@ -1,18 +1,14 @@
 package jwhale.model.engine.container;
 
-import java.util.HashMap;
-import java.util.Map;
-import jwhale.model.engine.Call;
-import jwhale.model.engine.DaemonCall;
 import jwhale.model.engine.EndPoint;
 import jwhale.model.engine.Method;
 import jwhale.model.engine.Operation;
+
 /**
  * It represents list container operation. 
  */
-public class ContainerList implements Operation {
+public class ContainerList extends Operation {
 
-    private final Map<String, String> qParams = new HashMap<>();
     private static final Method METHOD = Method.GET;
     private static final EndPoint ENDPOINT = EndPoint.LIST_CONTAINERS;
     private static final String ALL = "all";
@@ -25,8 +21,8 @@ public class ContainerList implements Operation {
      * containers.
      */
     public ContainerList() {
-        //Default call will shows running containers
-        qParams.put(ALL, NOT_RUNNING);
+        super(METHOD, ENDPOINT);
+        this.setQueryParams(ALL, NOT_RUNNING);
     }
     /**
      * Set list policy according to container status.
@@ -36,9 +32,9 @@ public class ContainerList implements Operation {
      */
     public ContainerList viewAll(final boolean p) {
         if (!p) {
-            qParams.replace(ALL, RUNNING);
+            this.setQueryParams(ALL, RUNNING);
         } else {
-            qParams.replace(ALL, NOT_RUNNING);
+            this.setQueryParams(ALL, NOT_RUNNING);
         }
         return this;
     }
@@ -49,14 +45,8 @@ public class ContainerList implements Operation {
      * @return - itself
      */
     public ContainerList setLimit(final int num) {
-        qParams.put(LIMIT, String.valueOf(num));
+        this.setQueryParams(LIMIT, String.valueOf(num));
         return this;
-    }
-    @Override
-    public final Call buildCall() {
-        return new DaemonCall.Builder(METHOD, ENDPOINT)
-                .setQueryParams(qParams)
-                .build();
     }
 
 }

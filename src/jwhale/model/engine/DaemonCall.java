@@ -70,8 +70,8 @@ public final class DaemonCall implements Call {
          * @param queryParams
          * @return itself according to Builder pattern
          */
-        public Builder setQueryParams(final Map<String, String> queryParams) {
-            this.queryParams = Optional.of(queryParams);
+        public Builder setQueryParams(final Optional<Map<String, String>> queryParams) {
+            this.queryParams = queryParams;
             return this;
         }
         /**
@@ -79,8 +79,8 @@ public final class DaemonCall implements Call {
          * @param requestBody - Request body as string
          * @return itself according to Builder pattern
          */
-        public Builder setRequestBody(final String requestBody) {
-            this.requestBody = Optional.of(requestBody);
+        public Builder setRequestBody(final Optional<String> requestBody) {
+            this.requestBody = requestBody;
             return this;
         }
         /**
@@ -88,8 +88,8 @@ public final class DaemonCall implements Call {
          * @param pathParams - Path parameters as string
          * @return itself according to Builder pattern
          */
-        public Builder setPathParams(final String pathParams) {
-            this.pathParams = Optional.of(pathParams);
+        public Builder setPathParams(final Optional<String> pathParams) {
+            this.pathParams = pathParams;
             return this;
         }
         /**
