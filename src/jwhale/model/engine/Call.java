@@ -1,12 +1,11 @@
 package jwhale.model.engine;
 
-import java.util.Map;
-import java.util.Optional;
-
 /**
  * Represents the contract for objects to send to Docker daemon.
+ * @param <T> type for path parameter and request body.
+ * @param <C> all query parameters.
  */
-public interface Call {
+public interface Call<T, C> {
     /**
      * Get request's HTTP method.
      * 
@@ -18,19 +17,19 @@ public interface Call {
      * 
      * @return Map of strings representation of query parameters.
      */
-    Optional<Map<String, String>> getQueryParams();
+    C getQueryParams();
     /**
      * Get request's path parameters.
      * 
-     * @return string representation of path parameters.
+     * @return all path parameters.
      */
-    Optional<String> getPathParams();
+    T getPathParams();
     /**
      * Get request body.
      * 
-     * @return string representation of request body.
+     * @return request body.
      */
-    Optional<String> getRequestBody();
+    T getRequestBody();
     /**
      * Get request's end point.
      * @return string representation of end point name.

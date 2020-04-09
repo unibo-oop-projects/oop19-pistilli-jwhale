@@ -4,10 +4,10 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 
-public class Operation implements Executable {
+public class Operation implements Executable<Optional<String>, Optional<Map<String, String>>> {
 
-    private Method method;
-    private EndPoint endPoint;
+    private final Method method;
+    private final EndPoint endPoint;
     private Optional<Map<String, String>> queryParams = Optional.empty();
     private Optional<String> pathParam = Optional.empty();
     private Optional<String> requestBody = Optional.empty();
@@ -16,24 +16,24 @@ public class Operation implements Executable {
         this.method = method;
         this.endPoint = endPoint;
     }
-
-    public final void setQueryParams(final String var, final String value) {
+    @Override
+    public final void setQueryParam(final String var, final String value) {
         if (queryParams.isEmpty()) {
             this.queryParams = Optional.of(new HashMap<String, String>()); 
         } 
         this.addQuerySingle(var, value);
     }
-
-    public final void setPathParamh(final String param) {
+    @Override
+    public final void setPathParam(final String param) {
         this.pathParam = Optional.of(param);
     }
-
+    @Override
     public final void setBodyRequest(final String body) {
-        this.pathParam = Optional.of(body);
+        this.requestBody = Optional.of(body);
     }
 
     @Override
-    public final Call buildCall() {
+    public final Call<Optional<String>, Optional<Map<String, String>>> buildCall() {
         return new DaemonCall.Builder(method, endPoint)
                 .setQueryParams(queryParams)
                 .setPathParams(pathParam)
@@ -48,5 +48,6 @@ public class Operation implements Executable {
             this.queryParams.get().put(var, value);
         }
     }
+
 
 }

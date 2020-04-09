@@ -22,7 +22,7 @@ public class ContainerList extends Operation {
      */
     public ContainerList() {
         super(METHOD, ENDPOINT);
-        this.setQueryParams(ALL, NOT_RUNNING);
+        this.setQueryParam(ALL, NOT_RUNNING);
     }
     /**
      * Set list policy according to container status.
@@ -32,9 +32,9 @@ public class ContainerList extends Operation {
      */
     public ContainerList viewAll(final boolean p) {
         if (!p) {
-            this.setQueryParams(ALL, RUNNING);
+            this.setQueryParam(ALL, RUNNING);
         } else {
-            this.setQueryParams(ALL, NOT_RUNNING);
+            this.setQueryParam(ALL, NOT_RUNNING);
         }
         return this;
     }
@@ -45,7 +45,7 @@ public class ContainerList extends Operation {
      * @return - itself
      */
     public ContainerList setLimit(final int num) {
-        this.setQueryParams(LIMIT, String.valueOf(num));
+        this.setQueryParam(LIMIT, String.valueOf(num));
         return this;
     }
 

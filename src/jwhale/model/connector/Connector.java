@@ -4,10 +4,11 @@ import jwhale.model.engine.Call;
 
 /**
  * Connector interface. Represents the contract for functional 
- * entities that communicate with the Docker daemon. It is mandatory 
- * to instantiate the connector before calling these methods.
+ * entities that communicate with the API daemon.
+ * @param <T> data type of path parameter and request body.
+ * @param <C> data type of query parameters
  */
-public interface Connector {
+public interface Connector<T, C> {
     /**
      * Check daemon availability.
      * @throws ConnectionException
@@ -20,7 +21,7 @@ public interface Connector {
      * @param req - request to send.
      * @throws ConnectionException 
      */
-    void sendRequest(Call req) throws ConnectionException;
+    void sendRequest(Call<T, C> req) throws ConnectionException;
     /**
      * Get response from Docker daemon.
      * @return body as string.

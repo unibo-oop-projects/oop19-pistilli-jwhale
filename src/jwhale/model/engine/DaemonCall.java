@@ -7,7 +7,7 @@ import java.util.Optional;
  * 
  * Call implementation according to the Builder pattern.
  */
-public final class DaemonCall implements Call {
+public final class DaemonCall implements Call<Optional<String>, Optional<Map<String, String>>> {
 
     private final Method httpMethod;
     private final Optional<Map<String, String>> queryParams;

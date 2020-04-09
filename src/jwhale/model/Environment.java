@@ -8,8 +8,6 @@ import jwhale.model.connector.ConnectionException;
 import jwhale.model.connector.Connector;
 import jwhale.model.connector.DaemonResponseException;
 import jwhale.model.connector.NetworkConnector;
-import jwhale.model.engine.Call;
-import jwhale.model.engine.Executable;
 import jwhale.model.engine.container.ContainerList;
 
 public class Environment {

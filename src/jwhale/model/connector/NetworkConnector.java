@@ -6,6 +6,8 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
+import java.util.Map;
+import java.util.Optional;
 import java.util.StringJoiner;
 
 import jwhale.model.engine.Call;
@@ -13,7 +15,7 @@ import jwhale.model.engine.Call;
  * Connector for Docker daemons listening on TCP socket.
  *
  */
-public class NetworkConnector implements Connector {
+public class NetworkConnector implements Connector<Optional<String>, Optional<Map<String, String>>> {
     /**
      * URL of Docker daemon TCP socket.
      */
@@ -75,7 +77,7 @@ public class NetworkConnector implements Connector {
         }
     }
     @Override
-    public final void sendRequest(final Call req) throws ConnectionException {
+    public final void sendRequest(final Call<Optional<String>, Optional<Map<String, String>>> req) throws ConnectionException {
         final HttpRequest request = HttpRequest.newBuilder()
                 .method(req.getMethod().name(), 
                         HttpRequest.BodyPublishers.ofString(this.getBody(req)))
@@ -105,7 +107,7 @@ public class NetworkConnector implements Connector {
     /*
      * Used in request creation process for body format
      */
-    private String getBody(final Call req) {
+    private String getBody(final Call<Optional<String>, Optional<Map<String, String>>> req) {
         if (req.getRequestBody().isEmpty()) {
             return EMPTY_BODY;
         } else {
@@ -115,7 +117,7 @@ public class NetworkConnector implements Connector {
     /*
      * Used to append parameters with proper separator and path parameters.
      */
-    private String getURI(final Call req) {
+    private String getURI(final Call<Optional<String>, Optional<Map<String, String>>> req) {
         final StringJoiner joiner = new StringJoiner("&");
         final String tmp = urlBuild() + req.getEndPoint().getURI() + "?";
         if (req.getQueryParams().isPresent()) {
@@ -123,7 +125,6 @@ public class NetworkConnector implements Connector {
                 joiner.add(e.getKey() + "=" + e.getValue());
             });
         }
-        System.out.println(tmp + joiner.toString());
         return tmp + joiner.toString();
     }
 }
