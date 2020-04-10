@@ -1,28 +1,31 @@
 package jwhale.model.engine.container;
-
+import java.util.Map;
+import java.util.Optional;
+import jwhale.model.engine.Call;
 import jwhale.model.engine.EndPoint;
+import jwhale.model.engine.LogicExecutableWrap;
 import jwhale.model.engine.Method;
 import jwhale.model.engine.Operation;
 
 /**
  * It represents list container operation. 
  */
-public class ContainerList extends Operation {
-
-    private static final Method METHOD = Method.GET;
-    private static final EndPoint ENDPOINT = EndPoint.LIST_CONTAINERS;
-    private static final String ALL = "all";
+public class ContainerList 
+implements LogicExecutableWrap<Optional<String>, Optional<Map<String, String>>> {
+    private final Operation op;
+    private static final String ALL_PARAM = "all";
     private static final String RUNNING = "0";
     private static final String NOT_RUNNING = "1";
     private static final String LIMIT = "limit";
     /**
      * Public constructor. It creates a simple
-     * list operation for listing all running
+     * operation for listing all running
      * containers.
      */
     public ContainerList() {
-        super(METHOD, ENDPOINT);
-        this.setQueryParam(ALL, NOT_RUNNING);
+        this.op = new Operation(Method.GET, EndPoint.LIST_CONTAINERS);
+        //Set default query parameters for this operation
+        op.setQueryParam(ALL_PARAM, NOT_RUNNING);
     }
     /**
      * Set list policy according to container status.
@@ -30,11 +33,11 @@ public class ContainerList extends Operation {
      * running containers.
      * @return - itself
      */
-    public ContainerList viewAll(final boolean p) {
+    public ContainerList all(final boolean p) {
         if (!p) {
-            this.setQueryParam(ALL, RUNNING);
+            op.setQueryParam(ALL_PARAM, RUNNING);
         } else {
-            this.setQueryParam(ALL, NOT_RUNNING);
+            op.setQueryParam(ALL_PARAM, NOT_RUNNING);
         }
         return this;
     }
@@ -45,8 +48,14 @@ public class ContainerList extends Operation {
      * @return - itself
      */
     public ContainerList setLimit(final int num) {
-        this.setQueryParam(LIMIT, String.valueOf(num));
+        op.setQueryParam(LIMIT, String.valueOf(num));
         return this;
+    }
+
+    @Override
+    public final Call<Optional<String>, Optional<Map<String, String>>> toCall() {
+        return op.buildCall();
+
     }
 
 }

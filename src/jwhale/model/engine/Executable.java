@@ -7,7 +7,7 @@ package jwhale.model.engine;
  */
 public interface Executable<T, C> {
     /**
-     * Converts from operation object to Call object, suitable for Connector.
+     * Converts from logic operation object to Call object, suitable for Connector.
      * @return Call object, ready to send to Docker daemon.
      */
     Call<T, C> buildCall();
