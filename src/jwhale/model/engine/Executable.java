@@ -1,7 +1,7 @@
 package jwhale.model.engine;
 
 /**
- * Every operation class has to implement this.
+ * It represents a configurable operation.
  * @param <T> data type of path parameter and request body.
  * @param <C> data type of query parameters
  */
@@ -16,7 +16,7 @@ public interface Executable<T, C> {
      * @param var is the parameters name.
      * @param value is the parameters value.
      */
-    void setQueryParam(String var, String value);
+    void setQueryParams(String var, String value);
     /**
      * Sets path parameter.
      * @param param as string.

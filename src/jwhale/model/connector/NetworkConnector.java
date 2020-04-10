@@ -125,6 +125,8 @@ public class NetworkConnector implements Connector<Optional<String>, Optional<Ma
                 joiner.add(e.getKey() + "=" + e.getValue());
             });
         }
+        System.out.println(tmp + joiner.toString());
         return tmp + joiner.toString();
     }
+
 }

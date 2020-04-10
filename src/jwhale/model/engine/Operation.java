@@ -17,7 +17,7 @@ public class Operation implements Executable<Optional<String>, Optional<Map<Stri
         this.endPoint = endPoint;
     }
     @Override
-    public final void setQueryParam(final String var, final String value) {
+    public final void setQueryParams(final String var, final String value) {
         if (queryParams.isEmpty()) {
             this.queryParams = Optional.of(new HashMap<String, String>()); 
         } 

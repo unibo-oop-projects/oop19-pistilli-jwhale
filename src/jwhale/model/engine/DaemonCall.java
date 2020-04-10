@@ -36,7 +36,7 @@ public final class DaemonCall implements Call<Optional<String>, Optional<Map<Str
     }
 
     @Override
-    public Optional<String> getPathParams() {
+    public Optional<String> getPathParam() {
         return pathParams;
     }
 

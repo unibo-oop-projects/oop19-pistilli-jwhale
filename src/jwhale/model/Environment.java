@@ -2,6 +2,8 @@ package jwhale.model;
 
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import jwhale.model.connector.ConnectionException;
@@ -13,15 +15,14 @@ import jwhale.model.engine.container.ContainerList;
 public class Environment {
 
     private final List<Container> containers = new LinkedList<>();
-    private Connector connector;
 
     public final void setup(final String url, final String port) throws ConnectionException, 
     DaemonResponseException {
-        connector = new NetworkConnector(url, port);
+        final Connector<Optional<String>, Optional<Map<String, String>>> connector = new NetworkConnector(url, port);
         connector.init();
-        connector.sendRequest(new ContainerList().viewAll(true).buildCall());
-        connector.sendRequest(new ContainerList().viewAll(false).buildCall());
-        connector.sendRequest(new ContainerList().setLimit(1).buildCall());
+        connector.sendRequest(new ContainerList().all(true).getCall().convert());
+        connector.sendRequest(new ContainerList().all(false).getCall().convert());
+        connector.sendRequest(new ContainerList().setLimit(1).getCall().convert());
         this.trackContainers(connector.getResponse());
     }
 

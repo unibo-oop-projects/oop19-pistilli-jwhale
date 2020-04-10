@@ -15,7 +15,7 @@ public interface Call<T, C> {
     /**
      * Get request's query parameters.
      * 
-     * @return Map of strings representation of query parameters.
+     * @return Bundle of query parameters.
      */
     C getQueryParams();
     /**
@@ -23,7 +23,7 @@ public interface Call<T, C> {
      * 
      * @return all path parameters.
      */
-    T getPathParams();
+    T getPathParam();
     /**
      * Get request body.
      * 
