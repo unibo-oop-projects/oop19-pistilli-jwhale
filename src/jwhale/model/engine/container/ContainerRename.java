@@ -1,4 +1,7 @@
 package jwhale.model.engine.container;
+
+import jwhale.model.engine.Method;
+
 /**
  * It represents start container operation. 
  */
@@ -10,7 +13,7 @@ public  class ContainerRename extends ContainerRunTimeOp {
      * @param newName - new name for the container.
      */
     public ContainerRename(final String containerName, final String newName)  {
-        super(containerName, RENAME);
+        super(containerName, RENAME, Method.POST);
         this.getOperation().setQueryParams("name", newName);
     }
 }

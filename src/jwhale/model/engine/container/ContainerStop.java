@@ -1,4 +1,7 @@
 package jwhale.model.engine.container;
+
+import jwhale.model.engine.Method;
+
 /**
  * It represents start container operation. 
  */
@@ -9,7 +12,7 @@ public final class ContainerStop extends ContainerRunTimeOp {
      * @param containerName
      */
     public ContainerStop(final String containerName) {
-        super(containerName, STOP);
+        super(containerName, STOP, Method.POST);
     }
 
 }

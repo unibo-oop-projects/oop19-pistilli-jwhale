@@ -4,7 +4,10 @@ import jwhale.model.engine.EndPoint;
 import jwhale.model.engine.FunctionalCallBuilder;
 import jwhale.model.engine.Method;
 import jwhale.model.engine.Operation;
-
+/**
+ * 
+ * 
+ */
 public class ContainerRunTimeOp {
     private final Operation op;
     private final FunctionalCallBuilder call;
@@ -12,9 +15,11 @@ public class ContainerRunTimeOp {
      * Public constructor. 
      * @param containerName - container name.
      * @param operation - operation last parameter.
+     * @param method - HTTP method.
      */
-    public ContainerRunTimeOp(final String containerName, final String operation) {
-        this.op = new Operation(Method.POST, EndPoint.CONTAINER);
+    public ContainerRunTimeOp(final String containerName, final String operation, 
+            final Method method) {
+        this.op = new Operation(method, EndPoint.CONTAINER);
         op.setPathParam(containerName);
         op.setLastParam(operation);
         call = () -> op.buildCall();

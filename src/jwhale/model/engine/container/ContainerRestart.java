@@ -1,4 +1,7 @@
 package jwhale.model.engine.container;
+
+import jwhale.model.engine.Method;
+
 /**
  * It represents restart container operation. 
  */
@@ -9,7 +12,7 @@ public final class ContainerRestart extends ContainerRunTimeOp {
      * @param containerName
      */
     public ContainerRestart(final String containerName) {
-        super(containerName, RESTART);
+        super(containerName, RESTART, Method.POST);
     }
 
 }
