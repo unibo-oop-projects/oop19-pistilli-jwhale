@@ -63,7 +63,7 @@ public class NetworkConnector implements Connector<Optional<String>, Optional<Ma
     @Override
     public final void init() throws ConnectionException, DaemonResponseException {
         final HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(urlBuild() + EndPoint.VERSION.getURI()))
+                .uri(URI.create(addressBuild() + EndPoint.VERSION.getURI()))
                 .setHeader("User-Agent", "JWhale")
                 .build();
         try {
@@ -92,7 +92,7 @@ public class NetworkConnector implements Connector<Optional<String>, Optional<Ma
     }
     @Override
     public final String getResponse() {
-        return this.response.body();
+        return String.valueOf(this.response.statusCode());
     }
     @Override
     public final boolean isAvailable() {
@@ -101,7 +101,7 @@ public class NetworkConnector implements Connector<Optional<String>, Optional<Ma
     /*
      * Used in request creation process for URL format.
      */
-    private String urlBuild() {
+    private String addressBuild() {
         return this.url + ":" + this.port;
     }
     /*
@@ -115,36 +115,26 @@ public class NetworkConnector implements Connector<Optional<String>, Optional<Ma
         }
     }
     /*
-     * Used to append parameters with proper separator and path parameters.
+     * Used to append parameters with proper separator and path parameter.
      */
-    //    private String getURI(final Call<Optional<String>, Optional<Map<String, String>>> req) {
-    //        final StringJoiner joiner = new StringJoiner("&");
-    //        final String tmp = urlBuild() + req.getEndPoint().getURI() + "?";
-    //        if (req.getQueryParams().isPresent()) {
-    //            req.getQueryParams().get().entrySet().stream().forEach(e -> {
-    //                joiner.add(e.getKey() + "=" + e.getValue());
-    //            });
-    //        }
-    //        if (req.getLastParameter().isPresent()) {
-    //            
-    //        }
-    //        System.out.println(tmp + joiner.toString());
-    //        return tmp + joiner.toString();
-    //    }
     private String getURI(final Call<Optional<String>, Optional<Map<String, String>>> req) {
         final StringBuilder str = new StringBuilder();
+        //Joiner for query parameters.
         final StringJoiner joiner = new StringJoiner("&");
-        str.append(urlBuild());
+        //Base string : address + port.
+        str.append(addressBuild());
+        //Append end point
         str.append(req.getEndPoint().getURI());
+        //Append optional parameters (path, query, last).
         req.getPathParam().ifPresent(x -> str.append(x));
         req.getLastParam().ifPresent(x -> str.append(x + "?"));
         req.getQueryParams().ifPresent(x -> {
             req.getQueryParams().get().entrySet().stream().forEach(e -> {
                 joiner.add(e.getKey() + "=" + e.getValue());
             });
+            //Append query parameters, opportunely separated.
             str.append(joiner.toString());
         });
-        System.out.println(str.toString());
         return str.toString();
     }
 }

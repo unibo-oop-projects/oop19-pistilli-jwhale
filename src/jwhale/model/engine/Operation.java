@@ -48,7 +48,7 @@ public class Operation implements Executable<Optional<String>, Optional<Map<Stri
     public final Call<Optional<String>, Optional<Map<String, String>>> buildCall() {
         return new DaemonCall.Builder(method, endPoint)
                 .setQueryParams(queryParams)
-                .setPathParams(pathParam)
+                .setPathParam(pathParam)
                 .setLastParam(lastParam)
                 .setRequestBody(requestBody)
                 .build();
