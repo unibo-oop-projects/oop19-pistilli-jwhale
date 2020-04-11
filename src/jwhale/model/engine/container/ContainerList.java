@@ -49,7 +49,10 @@ public class ContainerList {
         op.setQueryParams(LIMIT, String.valueOf(num));
         return this;
     }
-
+    /**
+     * Call conversion.
+     * @return a Call object, suitable for connector.
+     */
     public final FunctionalCallBuilder getCall() {
         return this.call;
     }

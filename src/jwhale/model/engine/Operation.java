@@ -4,6 +4,10 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 
+/**
+ * Represents a configurable operation.
+ *
+ */
 public class Operation implements Executable<Optional<String>, Optional<Map<String, String>>> {
 
     private final Method method;
@@ -11,7 +15,11 @@ public class Operation implements Executable<Optional<String>, Optional<Map<Stri
     private Optional<Map<String, String>> queryParams = Optional.empty();
     private Optional<String> pathParam = Optional.empty();
     private Optional<String> requestBody = Optional.empty();
-
+    /**
+     * Public constructor.
+     * @param method - HTTP method for operation.
+     * @param endPoint - End point for operation.
+     */
     public Operation(final Method method, final EndPoint endPoint) {
         this.method = method;
         this.endPoint = endPoint;
@@ -40,7 +48,12 @@ public class Operation implements Executable<Optional<String>, Optional<Map<Stri
                 .setRequestBody(requestBody)
                 .build();
     }
-
+    /**
+     * Add to query parameters map a key/value entry. If the map already contains
+     * a key, this method updates the corresponding value.
+     * @param var
+     * @param value
+     */
     private void addQuerySingle(final String var, final String value) {
         if (this.queryParams.get().containsKey(var)) {
             this.queryParams.get().replace(var, value);
