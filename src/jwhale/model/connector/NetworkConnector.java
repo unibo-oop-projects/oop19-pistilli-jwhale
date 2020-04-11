@@ -9,8 +9,8 @@ import java.time.Duration;
 import java.util.Map;
 import java.util.Optional;
 import java.util.StringJoiner;
-
 import jwhale.model.engine.Call;
+import jwhale.model.engine.EndPoint;
 /**
  * Connector for Docker daemons listening on TCP socket.
  *
@@ -63,7 +63,7 @@ public class NetworkConnector implements Connector<Optional<String>, Optional<Ma
     @Override
     public final void init() throws ConnectionException, DaemonResponseException {
         final HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(urlBuild() + "/version"))
+                .uri(URI.create(urlBuild() + EndPoint.VERSION.getURI()))
                 .setHeader("User-Agent", "JWhale")
                 .build();
         try {
@@ -117,16 +117,36 @@ public class NetworkConnector implements Connector<Optional<String>, Optional<Ma
     /*
      * Used to append parameters with proper separator and path parameters.
      */
+    //    private String getURI(final Call<Optional<String>, Optional<Map<String, String>>> req) {
+    //        final StringJoiner joiner = new StringJoiner("&");
+    //        final String tmp = urlBuild() + req.getEndPoint().getURI() + "?";
+    //        if (req.getQueryParams().isPresent()) {
+    //            req.getQueryParams().get().entrySet().stream().forEach(e -> {
+    //                joiner.add(e.getKey() + "=" + e.getValue());
+    //            });
+    //        }
+    //        if (req.getLastParameter().isPresent()) {
+    //            
+    //        }
+    //        System.out.println(tmp + joiner.toString());
+    //        return tmp + joiner.toString();
+    //    }
     private String getURI(final Call<Optional<String>, Optional<Map<String, String>>> req) {
+        final StringBuilder str = new StringBuilder();
         final StringJoiner joiner = new StringJoiner("&");
-        final String tmp = urlBuild() + req.getEndPoint().getURI() + "?";
-        if (req.getQueryParams().isPresent()) {
+        str.append(urlBuild());
+        str.append(req.getEndPoint().getURI());
+        req.getPathParam().ifPresent(x -> str.append(x));
+        req.getLastParam().ifPresent(x -> str.append(x + "?"));
+        req.getQueryParams().ifPresent(x -> {
             req.getQueryParams().get().entrySet().stream().forEach(e -> {
                 joiner.add(e.getKey() + "=" + e.getValue());
             });
-        }
-        System.out.println(tmp + joiner.toString());
-        return tmp + joiner.toString();
+            str.append(joiner.toString());
+        });
+        System.out.println(str.toString());
+        return str.toString();
     }
-
 }
+
+

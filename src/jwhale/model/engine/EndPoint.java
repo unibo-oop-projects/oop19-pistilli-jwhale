@@ -5,13 +5,14 @@ package jwhale.model.engine;
  */
 public enum EndPoint {
     /**
-     * End point for container list operation.
+     * End point to get daemon informations.
      */
-    LIST_CONTAINERS("/containers/json"),
+    VERSION("/version"),
     /**
-     * End Point for container start operation. Substring "PATH" has to be setted.
+     * End point for container operations.
      */
-    START_CONTAINER("/containers/PATH/start");
+    CONTAINER("/containers");
+
     private String endPoint;
 
     EndPoint(final String endPoint) {

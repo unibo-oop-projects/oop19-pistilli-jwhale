@@ -14,16 +14,18 @@ public class ContainerList {
     private static final String RUNNING = "0";
     private static final String NOT_RUNNING = "1";
     private static final String LIMIT = "limit";
+    private static final String LAST = "/json";
     /**
      * Public constructor. It creates a simple
      * operation for listing all running
      * containers.
      */
     public ContainerList() {
-        this.op = new Operation(Method.GET, EndPoint.LIST_CONTAINERS);
+        this.op = new Operation(Method.GET, EndPoint.CONTAINER);
         call = () -> op.buildCall();
         //Set default query parameters for this operation
         op.setQueryParams(ALL_PARAM, NOT_RUNNING);
+        op.setLastParam(LAST);
     }
     /**
      * Set list policy according to container status.

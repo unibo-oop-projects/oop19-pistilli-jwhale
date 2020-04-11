@@ -2,7 +2,7 @@ package jwhale.model.engine;
 
 /**
  * Represents the contract for objects to send to Docker daemon.
- * @param <T> type for path parameter and request body.
+ * @param <T> type for path parameter, request body and last parameter.
  * @param <C> all query parameters.
  */
 public interface Call<T, C> {
@@ -30,6 +30,12 @@ public interface Call<T, C> {
      * @return request body.
      */
     T getRequestBody();
+    /**
+     * Get last parameter.
+     * 
+     * @return last parameter.
+     */
+    T getLastParam();
     /**
      * Get request's end point.
      * @return string representation of end point name.

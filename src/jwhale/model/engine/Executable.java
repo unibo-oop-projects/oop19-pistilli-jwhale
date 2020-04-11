@@ -27,4 +27,9 @@ public interface Executable<T, C> {
      * @param body string for request body.
      */
     void setBodyRequest(String body);
+    /**
+     * Sets last URI parameter.
+     * @param last - last URI parameter.
+     */
+    void setLastParam(String last);
 }

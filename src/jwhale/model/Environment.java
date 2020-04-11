@@ -11,6 +11,7 @@ import jwhale.model.connector.Connector;
 import jwhale.model.connector.DaemonResponseException;
 import jwhale.model.connector.NetworkConnector;
 import jwhale.model.engine.container.ContainerList;
+import jwhale.model.engine.container.ContainerStart;
 
 public class Environment {
 
@@ -23,6 +24,8 @@ public class Environment {
         connector.sendRequest(new ContainerList().all(true).getCall().convert());
         connector.sendRequest(new ContainerList().all(false).getCall().convert());
         connector.sendRequest(new ContainerList().setLimit(1).getCall().convert());
+        connector.sendRequest(new ContainerStart("/a313ff3f45aaee265c9b3275346fe5a76e95f40c0f10104f11575c7bd77687c1")
+                .getCall().convert());
         this.trackContainers(connector.getResponse());
     }
 

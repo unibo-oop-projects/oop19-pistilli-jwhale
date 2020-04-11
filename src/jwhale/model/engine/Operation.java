@@ -15,6 +15,7 @@ public class Operation implements Executable<Optional<String>, Optional<Map<Stri
     private Optional<Map<String, String>> queryParams = Optional.empty();
     private Optional<String> pathParam = Optional.empty();
     private Optional<String> requestBody = Optional.empty();
+    private Optional<String> lastParam = Optional.empty();
     /**
      * Public constructor.
      * @param method - HTTP method for operation.
@@ -39,12 +40,16 @@ public class Operation implements Executable<Optional<String>, Optional<Map<Stri
     public final void setBodyRequest(final String body) {
         this.requestBody = Optional.of(body);
     }
-
+    @Override
+    public final void setLastParam(final String last) {
+        this.lastParam = Optional.of(last);
+    }
     @Override
     public final Call<Optional<String>, Optional<Map<String, String>>> buildCall() {
         return new DaemonCall.Builder(method, endPoint)
                 .setQueryParams(queryParams)
                 .setPathParams(pathParam)
+                .setLastParam(lastParam)
                 .setRequestBody(requestBody)
                 .build();
     }
@@ -61,6 +66,4 @@ public class Operation implements Executable<Optional<String>, Optional<Map<Stri
             this.queryParams.get().put(var, value);
         }
     }
-
-
 }
