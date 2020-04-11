@@ -92,7 +92,7 @@ public class NetworkConnector implements Connector<Optional<String>, Optional<Ma
     }
     @Override
     public final String getResponse() {
-        return String.valueOf(this.response.statusCode());
+        return String.valueOf(this.response.body());
     }
     @Override
     public final boolean isAvailable() {
