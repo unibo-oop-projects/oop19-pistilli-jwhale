@@ -20,5 +20,9 @@ public enum Method {
     /**
      * PUT HTTP method.
      */
-    PUT
+    PUT,
+    /**
+     * DELETE HTTP method.
+     */
+    DELETE
 }
