@@ -4,7 +4,7 @@ import jwhale.model.engine.Method;
 /**
  * It represents delete container operation. 
  */
-public class ContainerRemove extends ContainerRunTimeOp {
+public final class ContainerRemove extends ContainerRunTimeOp {
     private static final String EMPTY = "";
     /**
      * Get an already configured object for delete a container.

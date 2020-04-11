@@ -5,7 +5,7 @@ import jwhale.model.engine.Method;
 /**
  * It represents start container operation. 
  */
-public  class ContainerRename extends ContainerRunTimeOp {
+public final class ContainerRename extends ContainerRunTimeOp {
     private static final String RENAME = "/rename";
     /**
      * Get an already configured object for rename a container.

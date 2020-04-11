@@ -83,6 +83,7 @@ public class NetworkConnector implements Connector<Optional<String>, Optional<Ma
                         HttpRequest.BodyPublishers.ofString(this.getBody(req)))
                 .uri(URI.create(getURI(req)))
                 .setHeader("User-Agent", "JWhale")
+                .setHeader("Content-Type", "application/json")
                 .build();
         try {
             response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());

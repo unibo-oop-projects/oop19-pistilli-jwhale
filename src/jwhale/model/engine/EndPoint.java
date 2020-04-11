@@ -11,7 +11,11 @@ public enum EndPoint {
     /**
      * End point for container operations.
      */
-    CONTAINER("/containers");
+    CONTAINER("/containers"),
+    /**
+     * End point to image operations.
+     */
+    IMAGE("/images");
 
     private String endPoint;
 
