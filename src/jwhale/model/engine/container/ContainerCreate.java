@@ -22,8 +22,9 @@ public class ContainerCreate {
         op.setBodyRequest(body.toString());
     }
 
-    public final void setName(final String name) {
+    public final ContainerCreate setName(final String name) {
         this.op.setQueryParams(NAME, name);
+        return this;
     }
     /**
      * Call conversion.
