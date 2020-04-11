@@ -1,0 +1,15 @@
+package jwhale.model.engine.container;
+/**
+ * It represents restart container operation. 
+ */
+public final class ContainerRestart extends ContainerRunTimeOp {
+    private static final String RESTART = "/restart";
+    /**
+     * Get an already configured object for start a container.
+     * @param containerName
+     */
+    public ContainerRestart(final String containerName) {
+        super(containerName, RESTART);
+    }
+
+}
