@@ -16,7 +16,9 @@ import jwhale.model.engine.container.ContainerRemove;
 import jwhale.model.engine.container.ContainerRename;
 import jwhale.model.engine.container.ContainerStart;
 import jwhale.model.engine.container.ContainerStop;
-import jwhale.model.engine.image.ImageCreate;
+import jwhale.model.engine.image.ImageDelete;
+import jwhale.model.engine.image.ImageList;
+import jwhale.model.engine.image.ImagePull;
 
 public class Environment {
 
@@ -26,15 +28,7 @@ public class Environment {
     DaemonResponseException {
         final Connector<Optional<String>, Optional<Map<String, String>>> connector = new NetworkConnector(url, port);
         connector.init();
-//        connector.sendRequest(new ContainerList().all(true).getCall().convert());
-//        connector.sendRequest(new ContainerList().all(false).getCall().convert());
-//        connector.sendRequest(new ContainerList().setLimit(1).getCall().convert());
-        connector.sendRequest(new ContainerStart("/nginx").getCall().convert());
-        System.out.println(connector.getResponse());
-        //connector.sendRequest(new ContainerRename("/test", "/nginx").getCall().convert());
-        //connector.sendRequest(new ContainerRemove("/core").getCall().convert());
-        //connector.sendRequest(new ContainerCreate("nginx").getCall().convert());
-        connector.sendRequest(new ImageCreate("nginx").getCall().convert());
+        connector.sendRequest(new ImageDelete("/a18").getCall().convert());
         System.out.println(connector.getResponse());
         this.trackContainers(connector.getResponse());
     }
