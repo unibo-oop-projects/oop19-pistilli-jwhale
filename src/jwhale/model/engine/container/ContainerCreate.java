@@ -16,10 +16,10 @@ public final class ContainerCreate {
     private final FunctionalCallBuilder call;
     private static final String CREATE = "/create";
     private static final String NAME = "name";
-    private JsonObject body = new JsonObject();
-    private JsonArray env = new JsonArray();
-    private JsonObject exposedPorts = new JsonObject();
-    private JsonObject hostConfig = new JsonObject();
+    private final JsonObject body = new JsonObject();
+    private final JsonArray env = new JsonArray();
+    private final JsonObject exposedPorts = new JsonObject();
+    private final JsonObject hostConfig = new JsonObject();
     private final String imageName;
     /**
      * The constructor creates a configurator for container
@@ -106,8 +106,8 @@ public final class ContainerCreate {
                 .getAsJsonObject().get(CreationParam.PORT_BIND.getParam());
     }
     private JsonArray getPortMap(final String hostPort) {
-        JsonArray out = new JsonArray();
-        JsonObject obj = new JsonObject();
+        final JsonArray out = new JsonArray();
+        final JsonObject obj = new JsonObject();
         obj.addProperty(CreationParam.HOST_PORT.getParam(), hostPort);
         out.add(obj);
         return out;
