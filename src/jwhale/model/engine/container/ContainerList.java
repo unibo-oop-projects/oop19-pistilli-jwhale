@@ -7,7 +7,7 @@ import jwhale.model.engine.Operation;
 /**
  * It represents list container operation. 
  */
-public class ContainerList {
+public final class ContainerList {
     private final Operation op;
     private final FunctionalCallBuilder call;
     private static final String ALL_PARAM = "all";
@@ -29,9 +29,9 @@ public class ContainerList {
     }
     /**
      * Set list policy according to container status.
-     * @param p - true to list all, false to list only 
+     * @param p true to list all, false to list only 
      * running containers.
-     * @return - itself
+     * @return itself
      */
     public ContainerList all(final boolean p) {
         if (!p) {
@@ -55,7 +55,7 @@ public class ContainerList {
      * Call conversion.
      * @return a Call converter.
      */
-    public final FunctionalCallBuilder getCall() {
+    public FunctionalCallBuilder getCall() {
         return this.call;
     }
 }

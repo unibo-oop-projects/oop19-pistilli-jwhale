@@ -5,8 +5,7 @@ import jwhale.model.engine.FunctionalCallBuilder;
 import jwhale.model.engine.Method;
 import jwhale.model.engine.Operation;
 /**
- * 
- * 
+ * Represents a generic runtime operation.
  */
 public class ContainerRunTimeOp {
     private final Operation op;
