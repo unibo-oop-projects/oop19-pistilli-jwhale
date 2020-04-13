@@ -76,6 +76,19 @@ public final class ContainerCreate extends Configurator {
         updateBody();
         return this;
     }
+    /**
+     * Sets a volume.
+     * @param volume Volume's name
+     * @param target Container's path.
+     * @return itself
+     */
+    public ContainerCreate setVolume(final String target, final String volume) {
+        body.get(CreationParam.HOST_CONF.getParam())
+        .getAsJsonObject()
+        .add(CreationParam.VOLUMES.getParam(), getMountArray(target, volume));
+        updateBody();
+        return this;
+    }
     private void setup() {
         getOperation().setLastParam(CREATE);
         body.addProperty("Image", imageName);
@@ -98,7 +111,16 @@ public final class ContainerCreate extends Configurator {
         obj.addProperty(CreationParam.HOST_PORT.getParam(), hostPort);
         out.add(obj);
         return out;
-     }
+    }
+    private JsonArray getMountArray(final String target, final String volume) {
+        final JsonArray out = new JsonArray();
+        final JsonObject obj = new JsonObject();
+        obj.addProperty("Target", target);
+        obj.addProperty("Source", volume);
+        obj.addProperty("Type", "volume");
+        out.add(obj);
+        return out;
+    }
     private void updateBody() {
         getOperation().setBodyRequest(body.toString());
     }

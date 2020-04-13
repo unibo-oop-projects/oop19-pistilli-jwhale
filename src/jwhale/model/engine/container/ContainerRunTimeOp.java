@@ -16,7 +16,7 @@ public class ContainerRunTimeOp extends Configurator {
     public ContainerRunTimeOp(final String containerName, final String operation, 
             final Method method) {
         super(method, EndPoint.CONTAINER);
-        getOperation().setPathParam(containerName);
+        getOperation().setPathParam("/" + containerName);
         getOperation().setLastParam(operation);
     }
 

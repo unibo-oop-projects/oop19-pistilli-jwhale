@@ -27,7 +27,11 @@ public enum CreationParam {
     /**
      * Section for exposed host port.
      */
-    HOST_PORT("HostPort");
+    HOST_PORT("HostPort"),
+    /**
+     * Section for volume configuration.
+     */
+    VOLUMES("Mounts");
 
     private String param;
 
