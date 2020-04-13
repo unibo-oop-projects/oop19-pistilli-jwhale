@@ -6,7 +6,7 @@ import jwhale.model.engine.Method;
 /**
  * It represents network list operation configurator. 
  */
-public class NetworkList extends Configurator {
+public final class NetworkList extends Configurator {
     private static final String CUSTOM = "type=[custom]";
     private static final String FILTER = "filter";
     private static final String EMPTY = "";
@@ -21,7 +21,7 @@ public class NetworkList extends Configurator {
      * Sets filter for show only user defined networks.
      * @return itself
      */
-    public final NetworkList showUserDefOnly() {
+    public NetworkList showUserDefOnly() {
         getOperation().setQueryParams(FILTER, CUSTOM);
         return this;
     }

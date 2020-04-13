@@ -6,7 +6,7 @@ import jwhale.model.engine.Method;
 /**
  * It represents volume list operation configurator. 
  */
-public class VolumeList extends Configurator {
+public final class VolumeList extends Configurator {
     private static final String LAST = "";
     /**
      * This constructor sets mandatory parameters.

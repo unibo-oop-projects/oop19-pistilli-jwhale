@@ -6,7 +6,7 @@ import jwhale.model.engine.Method;
 /**
  * Network remove operation configurator.
  */
-public class NetworkRemove extends Configurator {
+public final class NetworkRemove extends Configurator {
     /**
      * Sets mandatory parameters.
      * @param networkName Network's name to remove

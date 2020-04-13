@@ -11,7 +11,7 @@ import jwhale.model.engine.Method;
  * Configurator for image build operation.
  *
  */
-public class ImageBuild extends Configurator {
+public final class ImageBuild extends Configurator {
     private static final String EMPTY = "";
     private static final String TAG = "t";
     /**

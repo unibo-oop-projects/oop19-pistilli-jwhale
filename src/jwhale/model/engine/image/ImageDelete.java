@@ -4,7 +4,7 @@ import jwhale.model.engine.Method;
 /**
  * It represents list image operation configurator. 
  */
-public class ImageDelete extends SimpleImageOps {
+public final class ImageDelete extends SimpleImageOps {
     /**
      * The constructor sets required request parameters.
      * @param name Image's name

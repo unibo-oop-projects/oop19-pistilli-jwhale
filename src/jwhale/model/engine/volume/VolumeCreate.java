@@ -8,10 +8,10 @@ import jwhale.model.engine.Method;
 /**
  * It represents volume list operation configurator. 
  */
-public class VolumeCreate extends Configurator {
+public final class VolumeCreate extends Configurator {
     private static final String LAST = "/create";
     private static final String NAME = "Name";
-    private JsonObject bodyRequest = new JsonObject();
+    private final JsonObject bodyRequest = new JsonObject();
     /**
      * This constructor sets mandatory parameters.
      * @param volumeName Volume's name

@@ -6,7 +6,7 @@ import jwhale.model.engine.Method;
 /**
  * Volume remove operation configurator.
  */
-public class VolumeRemove extends Configurator {
+public final class VolumeRemove extends Configurator {
     /**
      * Sets mandatory parameters.
      * @param volumeName Volume's name to remove

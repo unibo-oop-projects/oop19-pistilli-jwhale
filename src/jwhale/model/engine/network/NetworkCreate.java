@@ -7,11 +7,11 @@ import jwhale.model.engine.Method;
 /**
  * Network creation operation configurator.
  */
-public class NetworkCreate extends Configurator {
+public final class NetworkCreate extends Configurator {
     private static final String LAST = "/create";
     private static final String NAME = "name";
     private static final String DRIVER = "driver";
-    private JsonObject bodyRequest = new JsonObject();
+    private final JsonObject bodyRequest = new JsonObject();
     /**
      * Sets mandatory parameters. 
      * @param name Network's name
