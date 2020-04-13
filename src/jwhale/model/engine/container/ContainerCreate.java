@@ -12,6 +12,7 @@ import jwhale.model.engine.Method;
 public final class ContainerCreate extends Configurator {
     private static final String CREATE = "/create";
     private static final String NAME = "name";
+    private static final String EXT_STORAGE = "volume";
     private final JsonObject body = new JsonObject();
     private final JsonArray env = new JsonArray();
     private final JsonObject exposedPorts = new JsonObject();
@@ -115,9 +116,9 @@ public final class ContainerCreate extends Configurator {
     private JsonArray getMountArray(final String target, final String volume) {
         final JsonArray out = new JsonArray();
         final JsonObject obj = new JsonObject();
-        obj.addProperty("Target", target);
-        obj.addProperty("Source", volume);
-        obj.addProperty("Type", "volume");
+        obj.addProperty(CreationParam.VOL_TARGET.getParam(), target);
+        obj.addProperty(CreationParam.VOL_SOURCE.getParam(), volume);
+        obj.addProperty(CreationParam.VOL_TYPE.getParam(), EXT_STORAGE);
         out.add(obj);
         return out;
     }

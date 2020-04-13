@@ -31,8 +31,19 @@ public enum CreationParam {
     /**
      * Section for volume configuration.
      */
-    VOLUMES("Mounts");
-
+    VOLUMES("Mounts"),
+    /**
+     * Path value to export into volume.
+     */
+    VOL_TARGET("Target"),
+    /**
+     * Volume name value.
+     */
+    VOL_SOURCE("Source"),
+    /**
+     * External storage type.
+     */
+    VOL_TYPE("Type");
     private String param;
 
     CreationParam(final String param) {
