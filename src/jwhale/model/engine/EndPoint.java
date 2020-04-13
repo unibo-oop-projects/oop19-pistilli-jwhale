@@ -13,6 +13,10 @@ public enum EndPoint {
      */
     CONTAINER("/containers"),
     /**
+     * End point to build an image from archive.
+     */
+    BUILD("/build"),
+    /**
      * End point to image operations.
      */
     IMAGE("/images"),
