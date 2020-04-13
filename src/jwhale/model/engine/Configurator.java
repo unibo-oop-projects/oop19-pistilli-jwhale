@@ -1,26 +1,19 @@
-package jwhale.model.engine.container;
-
-import jwhale.model.engine.EndPoint;
-import jwhale.model.engine.Executable;
+package jwhale.model.engine;
 
 import java.util.Map;
 import java.util.Optional;
-
-import jwhale.model.engine.Call;
-import jwhale.model.engine.Method;
-import jwhale.model.engine.Operation;
 /**
  * Represents a configurator for an Operation.
  */
 //Concrete command
-public class Command implements Executable<Optional<String>, Optional<Map<String, String>>> {
+public class Configurator implements Configurable<Optional<String>, Optional<Map<String, String>>> {
     private final Operation op;
     /**
      * It initialize operation instance with mandatory parameters.
      * @param method HTTP method
      * @param endPoint End point operation
      */
-    public Command(final Method method, final EndPoint endPoint) {
+    public Configurator(final Method method, final EndPoint endPoint) {
         this.op = new Operation(method, endPoint);
     }
     /**

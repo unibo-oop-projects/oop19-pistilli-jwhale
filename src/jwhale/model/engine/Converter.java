@@ -2,21 +2,19 @@ package jwhale.model.engine;
 
 import java.util.Map;
 import java.util.Optional;
-
-import jwhale.model.engine.container.Command;
 //Invoker
 /**
  * Class for converter object, from configured operation create immutable Call
  * suitable for Connector.
  */
 public class Converter {
-    private Command configurator;
+    private Configurator configurator;
     /**
      * Set configured operation to convert.
-     * @param command
+     * @param configurator
      */
-    public final void setConfigurator(final Command command) {
-         configurator = command;
+    public final void setConfigurator(final Configurator configurator) {
+         this.configurator = configurator;
     }
     /**
      * Converts from logic operation object configurator to Call object, suitable for Connector.

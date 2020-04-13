@@ -6,7 +6,7 @@ package jwhale.model.engine;
  * @param <C> data type of query parameters
  */
 @FunctionalInterface
-public interface Executable<T, C> {
+public interface Configurable<T, C> {
     /**
      * Converts from logic operation object configurator to Call object, suitable for Connector.
      * @return Call object, ready to send to Docker daemon.

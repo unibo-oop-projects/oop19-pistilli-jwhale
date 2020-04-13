@@ -1,11 +1,12 @@
 package jwhale.model.engine.container;
 
+import jwhale.model.engine.Configurator;
 import jwhale.model.engine.EndPoint;
 import jwhale.model.engine.Method;
 /**
  * It represents list container operation configurator. 
  */
-public final class ContainerList extends Command {
+public final class ContainerList extends Configurator {
     private static final String ALL_PARAM = "all";
     private static final String RUNNING = "0";
     private static final String NOT_RUNNING = "1";

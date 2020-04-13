@@ -1,11 +1,12 @@
 package jwhale.model.engine.container;
 
+import jwhale.model.engine.Configurator;
 import jwhale.model.engine.EndPoint;
 import jwhale.model.engine.Method;
 /**
  * Represents a generic runtime operation configurator for container.
  */
-public class ContainerRunTimeOp extends Command {
+public class ContainerRunTimeOp extends Configurator {
     /**
      * Public constructor. 
      * @param containerName - container name.

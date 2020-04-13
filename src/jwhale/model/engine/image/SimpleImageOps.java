@@ -1,12 +1,12 @@
 package jwhale.model.engine.image;
 
+import jwhale.model.engine.Configurator;
 import jwhale.model.engine.EndPoint;
 import jwhale.model.engine.Method;
-import jwhale.model.engine.container.Command;
 /**
  * Represents a simple operation configurator for images.
  */
-public class SimpleImageOps extends Command {
+public class SimpleImageOps extends Configurator {
     /**
      * The constructor sets required request parameters.
      * @param method HTTP method.

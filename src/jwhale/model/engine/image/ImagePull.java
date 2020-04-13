@@ -1,12 +1,12 @@
 package jwhale.model.engine.image;
 
+import jwhale.model.engine.Configurator;
 import jwhale.model.engine.EndPoint;
 import jwhale.model.engine.Method;
-import jwhale.model.engine.container.Command;
 /**
  * Pull image operation configurator.
  */
-public final class ImagePull extends Command {
+public final class ImagePull extends Configurator {
     //Default tag
     private static final String DEFAULT = "latest";
     /**

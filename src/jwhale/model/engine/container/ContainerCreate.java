@@ -3,12 +3,13 @@ package jwhale.model.engine.container;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import jwhale.model.engine.Configurator;
 import jwhale.model.engine.EndPoint;
 import jwhale.model.engine.Method;
 /**
  * Container creation operation configurator.
  */
-public final class ContainerCreate extends Command {
+public final class ContainerCreate extends Configurator {
     private static final String CREATE = "/create";
     private static final String NAME = "name";
     private final JsonObject body = new JsonObject();
