@@ -4,7 +4,7 @@ import jwhale.model.engine.Configurator;
 import jwhale.model.engine.EndPoint;
 import jwhale.model.engine.Method;
 /**
- * It represents network image operation configurator. 
+ * It represents network list operation configurator. 
  */
 public class NetworkList extends Configurator {
     private static final String CUSTOM = "type=[custom]";

@@ -10,7 +10,7 @@ public final class ImagePull extends Configurator {
     //Default tag
     private static final String DEFAULT = "latest";
     /**
-     * The constructor sets required request parameters.
+     * The constructor sets mandatory request parameters.
      * @param name Imagine's name
      */
     public ImagePull(final String name) {

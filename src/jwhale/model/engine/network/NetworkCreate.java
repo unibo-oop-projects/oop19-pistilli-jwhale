@@ -17,11 +17,11 @@ public class NetworkCreate extends Configurator {
      * @param name Network's name
      * @param driver Network's driver.
      */
-    public NetworkCreate(final String name, final String driver) {
+    public NetworkCreate(final String name, final NetworkDriver driver) {
         super(Method.POST, EndPoint.NETWORK);
         getOperation().setLastParam(LAST);
         bodyRequest.addProperty(NAME, name);
-        bodyRequest.addProperty(DRIVER, driver);
+        bodyRequest.addProperty(DRIVER, driver.toString());
         getOperation().setBodyRequest(bodyRequest.toString());
     }
 

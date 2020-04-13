@@ -99,7 +99,10 @@ public class Operation {
     public final void setLastParam(final String last) {
         this.lastParam = Optional.of(last);
     }
-
+    /**
+     * Build a Call object.
+     * @return Call object, suitable for Connector.
+     */
     public final Call<Optional<String>, Optional<Map<String, String>>> getCall() {
         return new DaemonCall.Builder(method, endPoint)
                 .setQueryParams(queryParams)

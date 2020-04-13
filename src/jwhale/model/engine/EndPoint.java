@@ -15,7 +15,15 @@ public enum EndPoint {
     /**
      * End point to image operations.
      */
-    IMAGE("/images");
+    IMAGE("/images"),
+    /**
+     * End point to network operations.
+     */
+    NETWORK("/networks"),
+    /**
+     * End point to volume operations.
+     */
+    VOLUME("/volumes");
 
     private String endPoint;
 
