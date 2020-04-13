@@ -4,16 +4,11 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import jwhale.model.engine.EndPoint;
-import jwhale.model.engine.FunctionalCallBuilder;
 import jwhale.model.engine.Method;
-import jwhale.model.engine.Operation;
 /**
- * Container creation operation.
- *
+ * Container creation operation configurator.
  */
-public final class ContainerCreate {
-    private final Operation op;
-    private final FunctionalCallBuilder call;
+public final class ContainerCreate extends Command {
     private static final String CREATE = "/create";
     private static final String NAME = "name";
     private final JsonObject body = new JsonObject();
@@ -27,8 +22,7 @@ public final class ContainerCreate {
      * @param image Image name from which instantiate the container
      */
     public ContainerCreate(final String image) {
-        this.op = new Operation(Method.POST, EndPoint.CONTAINER);
-        call = () -> op.buildCall();
+        super(Method.POST, EndPoint.CONTAINER);
         this.imageName = image;
         setup();
     }
@@ -39,7 +33,7 @@ public final class ContainerCreate {
      * @return itself
      */
     public ContainerCreate setName(final String name) {
-        this.op.setQueryParams(NAME, name);
+        getOperation().setQueryParams(NAME, name);
         return this;
     }
     /**
@@ -81,16 +75,8 @@ public final class ContainerCreate {
         updateBody();
         return this;
     }
-    /**
-     * Call conversion.
-     * @return a Call converter.
-     */
-    public FunctionalCallBuilder getCall() {
-        return this.call;
-    }
-
     private void setup() {
-        op.setLastParam(CREATE);
+        getOperation().setLastParam(CREATE);
         body.addProperty("Image", imageName);
         body.add(CreationParam.ENV.getParam(), env);
         body.add(CreationParam.EXP.getParam(), exposedPorts);
@@ -113,7 +99,7 @@ public final class ContainerCreate {
         return out;
      }
     private void updateBody() {
-        op.setBodyRequest(body.toString());
+        getOperation().setBodyRequest(body.toString());
     }
 
 }

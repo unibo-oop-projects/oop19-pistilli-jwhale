@@ -3,7 +3,7 @@ package jwhale.model.engine.container;
 import jwhale.model.engine.Method;
 
 /**
- * It represents restart container operation. 
+ * It represents restart container operation configurator. 
  */
 public final class ContainerRestart extends ContainerRunTimeOp {
     private static final String RESTART = "/restart";

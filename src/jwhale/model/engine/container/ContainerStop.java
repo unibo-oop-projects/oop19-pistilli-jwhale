@@ -3,7 +3,7 @@ package jwhale.model.engine.container;
 import jwhale.model.engine.Method;
 
 /**
- * It represents start container operation. 
+ * It represents start container operation configurator. 
  */
 public final class ContainerStop extends ContainerRunTimeOp {
     private static final String STOP = "/stop";

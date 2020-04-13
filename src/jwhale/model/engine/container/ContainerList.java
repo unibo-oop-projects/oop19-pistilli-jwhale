@@ -1,15 +1,11 @@
 package jwhale.model.engine.container;
 
 import jwhale.model.engine.EndPoint;
-import jwhale.model.engine.FunctionalCallBuilder;
 import jwhale.model.engine.Method;
-import jwhale.model.engine.Operation;
 /**
- * It represents list container operation. 
+ * It represents list container operation configurator. 
  */
-public final class ContainerList {
-    private final Operation op;
-    private final FunctionalCallBuilder call;
+public final class ContainerList extends Command {
     private static final String ALL_PARAM = "all";
     private static final String RUNNING = "0";
     private static final String NOT_RUNNING = "1";
@@ -21,11 +17,10 @@ public final class ContainerList {
      * containers.
      */
     public ContainerList() {
-        this.op = new Operation(Method.GET, EndPoint.CONTAINER);
-        call = () -> op.buildCall();
+        super(Method.GET, EndPoint.CONTAINER);
         //Set default query parameters for this operation
-        op.setQueryParams(ALL_PARAM, NOT_RUNNING);
-        op.setLastParam(LAST);
+        getOperation().setQueryParams(ALL_PARAM, NOT_RUNNING);
+        getOperation().setLastParam(LAST);
     }
     /**
      * Set list policy according to container status.
@@ -35,9 +30,9 @@ public final class ContainerList {
      */
     public ContainerList all(final boolean p) {
         if (!p) {
-            op.setQueryParams(ALL_PARAM, RUNNING);
+            getOperation().setQueryParams(ALL_PARAM, RUNNING);
         } else {
-            op.setQueryParams(ALL_PARAM, NOT_RUNNING);
+            getOperation().setQueryParams(ALL_PARAM, NOT_RUNNING);
         }
         return this;
     }
@@ -48,14 +43,7 @@ public final class ContainerList {
      * @return - itself
      */
     public ContainerList setLimit(final int num) {
-        op.setQueryParams(LIMIT, String.valueOf(num));
+        getOperation().setQueryParams(LIMIT, String.valueOf(num));
         return this;
-    }
-    /**
-     * Call conversion.
-     * @return a Call converter.
-     */
-    public FunctionalCallBuilder getCall() {
-        return this.call;
     }
 }

@@ -15,6 +15,7 @@ import jwhale.model.engine.EndPoint;
  * Connector for Docker daemons listening on TCP socket.
  *
  */
+//Invoker
 public class NetworkConnector implements Connector<Optional<String>, Optional<Map<String, String>>> {
     /**
      * URL of Docker daemon TCP socket.

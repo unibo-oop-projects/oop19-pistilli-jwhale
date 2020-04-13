@@ -8,8 +8,8 @@ import java.util.Optional;
  * Represents a configurable operation.
  *
  */
-public class Operation implements Executable<Optional<String>, Optional<Map<String, String>>> {
-
+//Recevier object
+public class Operation {
     private final Method method;
     private final EndPoint endPoint;
     private Optional<Map<String, String>> queryParams = Optional.empty();
@@ -25,27 +25,82 @@ public class Operation implements Executable<Optional<String>, Optional<Map<Stri
         this.method = method;
         this.endPoint = endPoint;
     }
-    @Override
+    /**
+     * Get HTTP Method.
+     * @return HTTP method
+     */
+    public final Method getMethod() {
+        return method;
+    }
+    /**
+     * Get operation end point.
+     * @return Operation end point
+     */
+    public final EndPoint getEndPoint() {
+        return endPoint;
+    }
+    /**
+     * Get query parameters if present.
+     * @return query parameters
+     */
+    public final Optional<Map<String, String>> getQueryParams() {
+        return queryParams;
+    }
+    /**
+     * Get path parameter, if present.
+     * @return path parameters
+     */
+    public final Optional<String> getPathParam() {
+        return pathParam;
+    }
+    /**
+     * Get request body, if present.
+     * @return request body
+     */
+    public final Optional<String> getRequestBody() {
+        return requestBody;
+    }
+    /**
+     * Get last parameter, if present.
+     * @return last parameter
+     */
+    public final Optional<String> getLastParam() {
+        return lastParam;
+    }
+    /** 
+     * Sets query parameter.
+     * @param var is the parameters name.
+     * @param value is the parameters value.
+     */
     public final void setQueryParams(final String var, final String value) {
         if (queryParams.isEmpty()) {
             this.queryParams = Optional.of(new HashMap<String, String>()); 
         } 
         this.addQuerySingle(var, value);
     }
-    @Override
+    /**
+     * Sets path parameter.
+     * @param param as string.
+     */
     public final void setPathParam(final String param) {
         this.pathParam = Optional.of(param);
     }
-    @Override
+    /**
+     * Sets request body.
+     * @param body string for request body.
+     */
     public final void setBodyRequest(final String body) {
         this.requestBody = Optional.of(body);
     }
-    @Override
+    /**
+     * Sets last URI parameter.
+     * @param last - last URI parameter.
+     */
     public final void setLastParam(final String last) {
         this.lastParam = Optional.of(last);
     }
-    @Override
-    public final Call<Optional<String>, Optional<Map<String, String>>> buildCall() {
+
+    public final Call<Optional<String>, Optional<Map<String, String>>> getCall() {
         return new DaemonCall.Builder(method, endPoint)
                 .setQueryParams(queryParams)
                 .setPathParam(pathParam)

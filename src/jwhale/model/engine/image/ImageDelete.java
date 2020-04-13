@@ -2,7 +2,7 @@ package jwhale.model.engine.image;
 
 import jwhale.model.engine.Method;
 /**
- * It represents list image operation. 
+ * It represents list image operation configurator. 
  */
 public class ImageDelete extends SimpleImageOps {
     /**

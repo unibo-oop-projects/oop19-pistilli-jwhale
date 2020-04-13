@@ -1,15 +1,12 @@
 package jwhale.model.engine.image;
 
 import jwhale.model.engine.EndPoint;
-import jwhale.model.engine.FunctionalCallBuilder;
 import jwhale.model.engine.Method;
-import jwhale.model.engine.Operation;
+import jwhale.model.engine.container.Command;
 /**
- * Pull image operation.
+ * Pull image operation configurator.
  */
-public final class ImagePull {
-    private final Operation op;
-    private final FunctionalCallBuilder call;
+public final class ImagePull extends Command {
     //Default tag
     private static final String DEFAULT = "latest";
     /**
@@ -17,12 +14,11 @@ public final class ImagePull {
      * @param name Imagine's name
      */
     public ImagePull(final String name) {
-        this.op = new Operation(Method.POST, EndPoint.IMAGE);
-        call = () -> op.buildCall();
+        super(Method.POST, EndPoint.IMAGE);
         //Set default query parameters for this operation
-        op.setQueryParams("fromImage", name);
-        op.setQueryParams("tag", DEFAULT);
-        op.setLastParam("/create");
+        getOperation().setQueryParams("fromImage", name);
+        getOperation().setQueryParams("tag", DEFAULT);
+        getOperation().setLastParam("/create");
     }
     /**
      * Sets a specific image version. If not used, it will be
@@ -31,15 +27,8 @@ public final class ImagePull {
      * @return itself
      */
     public ImagePull setVersion(final String version) {
-        op.setQueryParams("tag", version);
+        getOperation().setQueryParams("tag", version);
         return this;
-    }
-    /**
-     * Call conversion.
-     * @return a Call converter.
-     */
-    public FunctionalCallBuilder getCall() {
-        return this.call;
     }
 
 }

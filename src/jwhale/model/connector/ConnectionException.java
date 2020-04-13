@@ -5,7 +5,6 @@ package jwhale.model.connector;
  * connection is refused. It wraps IOException and InterruptedException.
  */
 public class ConnectionException extends Exception {
-
     /**
      * Generated serial version.
      */
