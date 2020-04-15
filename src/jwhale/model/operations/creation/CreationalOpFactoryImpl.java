@@ -6,27 +6,38 @@ public class CreationalOpFactoryImpl implements CreationalOpFactory {
 
     @Override
     public final ContainerCreate containerCreate(final String imageName) {
-        return new ContainerCreate().setupExecutable(imageName);
+        final ContainerCreate out = new ContainerCreate();
+        out.setupExecutable(imageName);
+        return out;
     }
 
     @Override
     public final NetworkCreate networkCreate(final String networkName) {
-        return new NetworkCreate().setupExecutable(networkName);
+        final NetworkCreate out = new NetworkCreate();
+        out.setupExecutable(networkName);
+        return out;
     }
 
     @Override
     public final VolumeCreate volumeCreate(final String volumeName) {
-        return new VolumeCreate().setupExecutable(volumeName);
+        final VolumeCreate out = new VolumeCreate();
+        out.setupExecutable(volumeName);
+        return out;
     }
 
     @Override
     public final ImagePull imagePull(final String imageName) {
-        return new ImagePull().setupExecutable(imageName);
+        final ImagePull out = new ImagePull();
+        out.setupExecutable(imageName);
+        return out;
     }
 
     @Override
     public final ImageBuild imageBuild(final String imageTag, final String archivePath) throws IOException {
-        return new ImageBuild().setupExecutable(imageTag).getArchive(archivePath);
+        final ImageBuild out = new ImageBuild();
+        out.setupExecutable(imageTag);
+        out.getArchive(archivePath);
+        return out;
     }
 
 }

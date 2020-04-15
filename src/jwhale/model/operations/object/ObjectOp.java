@@ -2,9 +2,9 @@ package jwhale.model.operations.object;
 
 import jwhale.model.engine.Call;
 
-public interface ObjectOp<T> {
+public interface ObjectOp {
 
-    T setupExecutable(String mandatoryParam);
+    void setupExecutable(String mandatoryParam);
 
     Call buildCall();
 

@@ -2,20 +2,16 @@ package jwhale.model.operations.object;
 
 public interface ObjectOpFactory {
 
-    ObjectOp<ContainerStart> containerStart(String containerName);
+    ObjectOp containerPlayback(String containerName);
 
-    ObjectOp<ContainerRemove> containerRemove(String containerName);
+    ObjectOp containerRemove(String containerName);
 
-    ObjectOp<ContainerStop> containerStop(String containerName);
+    ObjectOp containerRename(String containerName, String newName);
 
-    ObjectOp<ContainerRestart> containerRestart(String containerName);
+    ObjectOp imageDelete(String imageName);
 
-    ObjectOp<ContainerRename> containerRename(String containerName, String newName);
+    ObjectOp networkRemove(String networkName);
 
-    ObjectOp<ImageDelete> imageDelete(String imageName);
-
-    ObjectOp<NetworkRemove> networkRemove(String networkName);
-
-    ObjectOp<VolumeRemove> volumeRemove(String newtorkName);
+    ObjectOp volumeRemove(String newtorkName);
 
 }

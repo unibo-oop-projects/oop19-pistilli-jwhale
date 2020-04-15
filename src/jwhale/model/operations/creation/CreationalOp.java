@@ -2,9 +2,9 @@ package jwhale.model.operations.creation;
 
 import jwhale.model.engine.Call;
 
-public interface CreationalOp<T> {
+public interface CreationalOp {
 
-    T setupExecutable(String mandatoryParam);
+    void setupExecutable(String mandatoryParam);
 
     Call buildCall();
 }

@@ -1,27 +1,17 @@
 package jwhale.model.operations.object;
 
-import jwhale.model.engine.Call;
 import jwhale.model.engine.EndPoint;
 import jwhale.model.engine.Method;
-import jwhale.model.engine.Operation;
 /**
  * Volume remove operation configurator.
  */
-public final class VolumeRemove implements ObjectOp<VolumeRemove> {
-    private final Operation op = new Operation(Method.DELETE, EndPoint.VOLUME);
-    private boolean setup;
-    @Override
-    public VolumeRemove setupExecutable(final String mandatoryParam) {
-        op.setPathParam("/" + mandatoryParam);
-        setup = true;
-        return this;
+public final class VolumeRemove extends AbstractObjectOpImpl {
+    public VolumeRemove() {
+        super(Method.DELETE, EndPoint.VOLUME);
     }
     @Override
-    public Call buildCall() {
-        if (!setup) {
-            throw new IllegalStateException("Missing setup state");
-        }
-        return op.buildCall();
+    public void setupExecutable(final String mandatoryParam) {
+        getOperation().setPathParam("/" + mandatoryParam);
+        setSetup();
     }
-
 }

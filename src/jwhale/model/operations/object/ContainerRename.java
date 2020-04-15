@@ -1,26 +1,17 @@
 package jwhale.model.operations.object;
 
-import jwhale.model.engine.Call;
 import jwhale.model.engine.EndPoint;
 import jwhale.model.engine.Method;
-import jwhale.model.engine.Operation;
-
 /**
  * It represents start container operation configurator. 
  */
-public final class ContainerRename implements ObjectOp<ContainerRename> {
+public final class ContainerRename extends AbstractObjectOpImpl {
     private static final String RENAME = "/rename";
     private static final String DEF_NAME = "";
     private static final String NAME = "name";
-    private boolean setup;
-    private final Operation op = new Operation(Method.POST, EndPoint.CONTAINER);
-    @Override
-    public ContainerRename setupExecutable(final String mandatoryParam) {
-        op.setPathParam("/" + mandatoryParam);
-        op.setQueryParams(NAME, DEF_NAME);
-        op.setLastParam(RENAME);
-        setup = true;
-        return this;
+
+    public ContainerRename() {
+        super(Method.POST, EndPoint.CONTAINER);
     }
     /**
      * Sets a new name for selected container.
@@ -28,14 +19,14 @@ public final class ContainerRename implements ObjectOp<ContainerRename> {
      * @return itself
      */
     public ContainerRename setNewName(final String newName) {
-        op.setQueryParams(NAME, newName);
+        getOperation().setQueryParams(NAME, newName);
         return this;
     }
     @Override
-    public Call buildCall() {
-        if (!setup) {
-            throw new IllegalStateException("Missing setup state");
-        }
-        return op.buildCall();
+    public void setupExecutable(final String mandatoryParam) {
+        getOperation().setQueryParams(NAME, DEF_NAME);
+        getOperation().setLastParam(RENAME);
+        getOperation().setPathParam("/" + mandatoryParam);
+        setSetup();
     }
 }

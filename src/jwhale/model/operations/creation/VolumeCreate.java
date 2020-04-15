@@ -1,35 +1,24 @@
 package jwhale.model.operations.creation;
 
 import com.google.gson.JsonObject;
-
-import jwhale.model.engine.Call;
 import jwhale.model.engine.EndPoint;
 import jwhale.model.engine.Method;
-import jwhale.model.engine.Operation;
 /**
  * It represents volume list operation configurator. 
  */
-public final class VolumeCreate implements CreationalOp<VolumeCreate> {
-    private static final String LAST = "/create";
+public final class VolumeCreate extends AbstractCreationalOpImpl {
+    private static final String CREATE = "/create";
     private static final String NAME = "Name";
-    private boolean setup;
     private final JsonObject bodyRequest = new JsonObject();
-    private final Operation op = new Operation(Method.POST, EndPoint.VOLUME);
 
+    public VolumeCreate() {
+        super(Method.POST, EndPoint.VOLUME);
+    }
     @Override
-    public VolumeCreate setupExecutable(final String mandatoryParam) {
-        op.setLastParam(LAST);
+    public void setupExecutable(final String mandatoryParam) {
+        getOperation().setLastParam(CREATE);
+        getOperation().setBodyRequest(bodyRequest.toString());
         bodyRequest.addProperty(NAME, mandatoryParam);
-        op.setBodyRequest(bodyRequest.toString());
-        setup = true;
-        return this;
+        setSetup();
     }
-    @Override
-    public Call buildCall() {
-        if (!setup) {
-            throw new IllegalStateException("Missing setup state");
-        }
-        return op.buildCall();
-    }
-
 }

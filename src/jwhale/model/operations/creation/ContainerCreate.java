@@ -3,15 +3,12 @@ package jwhale.model.operations.creation;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-
-import jwhale.model.engine.Call;
 import jwhale.model.engine.EndPoint;
 import jwhale.model.engine.Method;
-import jwhale.model.engine.Operation;
 /**
  * Container creation operation configurator.
  */
-public final class ContainerCreate implements CreationalOp<ContainerCreate> {
+public final class ContainerCreate extends AbstractCreationalOpImpl {
     private static final String CREATE = "/create";
     private static final String NAME = "name";
     private static final String EXT_STORAGE = "volume";
@@ -19,24 +16,17 @@ public final class ContainerCreate implements CreationalOp<ContainerCreate> {
     private final JsonArray env = new JsonArray();
     private final JsonObject exposedPorts = new JsonObject();
     private final JsonObject hostConfig = new JsonObject();
-    private final Operation op = new Operation(Method.POST, EndPoint.CONTAINER);
-    private boolean setup;
     private String imageName;
 
-    @Override
-    public ContainerCreate setupExecutable(final String mandatoryParam) {
-        imageName = mandatoryParam;
-        init();
-        setup = true;
-        return this;
+    public ContainerCreate() {
+        super(Method.POST, EndPoint.CONTAINER);
     }
 
     @Override
-    public Call buildCall() {
-        if (!setup) {
-            throw new IllegalStateException("Missing setup state");
-        }
-        return op.buildCall();
+    public void setupExecutable(final String mandatoryParam) {
+        imageName = mandatoryParam;
+        init();
+        setSetup();
     }
     /**
      * Sets container custom name. If not used, Docker daemon will
@@ -45,7 +35,7 @@ public final class ContainerCreate implements CreationalOp<ContainerCreate> {
      * @return itself
      */
     public ContainerCreate setName(final String name) {
-        op.setQueryParams(NAME, name);
+        getOperation().setQueryParams(NAME, name);
         return this;
     }
     /**
@@ -101,7 +91,7 @@ public final class ContainerCreate implements CreationalOp<ContainerCreate> {
         return this;
     }
     private void init() {
-        op.setLastParam(CREATE);
+        getOperation().setLastParam(CREATE);
         body.addProperty("Image", imageName);
         body.add(CreationParam.ENV.getParam(), env);
         body.add(CreationParam.EXP.getParam(), exposedPorts);
@@ -133,7 +123,7 @@ public final class ContainerCreate implements CreationalOp<ContainerCreate> {
         return out;
     }
     private void updateBody() {
-        op.setBodyRequest(body.toString());
+        getOperation().setBodyRequest(body.toString());
     }
 
 }

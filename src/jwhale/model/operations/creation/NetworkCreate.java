@@ -1,36 +1,26 @@
 package jwhale.model.operations.creation;
 
 import com.google.gson.JsonObject;
-
-import jwhale.model.engine.Call;
 import jwhale.model.engine.EndPoint;
 import jwhale.model.engine.Method;
-import jwhale.model.engine.Operation;
 /**
  * Network creation operation configurator.
  */
-public final class NetworkCreate implements CreationalOp<NetworkCreate> {
+public final class NetworkCreate extends AbstractCreationalOpImpl {
     private static final String LAST = "/create";
     private static final String NAME = "name";
     private static final String DRIVER = "driver";
-    private boolean setup;
     private final JsonObject bodyRequest = new JsonObject();
-    private final Operation op = new Operation(Method.POST, EndPoint.NETWORK);
 
-    @Override
-    public NetworkCreate setupExecutable(final String mandatoryParam) {
-        op.setLastParam(LAST);
-        bodyRequest.addProperty(NAME, mandatoryParam);
-        op.setBodyRequest(bodyRequest.toString());
-        setup = true;
-        return this;
+    public NetworkCreate() {
+        super(Method.POST, EndPoint.NETWORK);
     }
     @Override
-    public Call buildCall() {
-        if (!setup) {
-            throw new IllegalStateException("Missing setup state");
-        }
-        return op.buildCall();
+    public void setupExecutable(final String mandatoryParam) {
+        getOperation().setLastParam(LAST);
+        bodyRequest.addProperty(NAME, mandatoryParam);
+        getOperation().setBodyRequest(bodyRequest.toString());
+        setSetup();
     }
     /**
      * Sets network driver. If not used network will have "bridge" driver.
