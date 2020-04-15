@@ -6,8 +6,6 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
-import java.util.Map;
-import java.util.Optional;
 import java.util.StringJoiner;
 import jwhale.model.engine.Call;
 import jwhale.model.engine.EndPoint;
@@ -16,7 +14,7 @@ import jwhale.model.engine.EndPoint;
  *
  */
 //Invoker
-public class NetworkConnector implements Connector<Optional<String>, Optional<Map<String, String>>> {
+public class NetworkConnector implements Connector {
     /**
      * URL of Docker daemon TCP socket.
      */
@@ -78,7 +76,7 @@ public class NetworkConnector implements Connector<Optional<String>, Optional<Ma
         }
     }
     @Override
-    public final void sendRequest(final Call<Optional<String>, Optional<Map<String, String>>> req) throws ConnectionException {
+    public final void sendRequest(final Call req) throws ConnectionException {
         final HttpRequest request = HttpRequest.newBuilder()
                 .method(req.getMethod().name(), 
                         HttpRequest.BodyPublishers.ofString(this.getBody(req)))
@@ -109,7 +107,7 @@ public class NetworkConnector implements Connector<Optional<String>, Optional<Ma
     /*
      * Used in request creation process for body format
      */
-    private String getBody(final Call<Optional<String>, Optional<Map<String, String>>> req) {
+    private String getBody(final Call req) {
         if (req.getRequestBody().isEmpty()) {
             return EMPTY_BODY;
         } else {
@@ -119,7 +117,7 @@ public class NetworkConnector implements Connector<Optional<String>, Optional<Ma
     /*
      * Used to append parameters with proper separator and path parameter.
      */
-    private String getURI(final Call<Optional<String>, Optional<Map<String, String>>> req) {
+    private String getURI(final Call req) {
         final StringBuilder str = new StringBuilder();
         //Joiner for query parameters.
         final StringJoiner joiner = new StringJoiner("&");

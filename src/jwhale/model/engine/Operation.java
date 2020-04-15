@@ -3,13 +3,11 @@ package jwhale.model.engine;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
-
 /**
  * Represents a configurable operation.
  *
  */
-//Recevier object
-public class Operation {
+public class Operation implements Executable {
     private final Method method;
     private final EndPoint endPoint;
     private Optional<Map<String, String>> queryParams = Optional.empty();
@@ -68,15 +66,16 @@ public class Operation {
         return lastParam;
     }
     /** 
-     * Sets query parameter.
+     * Sets query parameter. If key has already a value, it update it.
      * @param var is the parameters name.
      * @param value is the parameters value.
      */
     public final void setQueryParams(final String var, final String value) {
-        if (queryParams.isEmpty()) {
-            this.queryParams = Optional.of(new HashMap<String, String>()); 
-        } 
-        this.addQuerySingle(var, value);
+        queryParams.ifPresentOrElse(e -> e.merge(var, value, (x, y) -> value), 
+                () -> {
+                    queryParams = Optional.of(new HashMap<>());
+                    queryParams.get().put(var, value);
+                });
     }
     /**
      * Sets path parameter.
@@ -99,29 +98,13 @@ public class Operation {
     public final void setLastParam(final String last) {
         this.lastParam = Optional.of(last);
     }
-    /**
-     * Build a Call object.
-     * @return Call object, suitable for Connector.
-     */
-    public final Call<Optional<String>, Optional<Map<String, String>>> getCall() {
+    @Override
+    public final Call buildCall() {
         return new DaemonCall.Builder(method, endPoint)
                 .setQueryParams(queryParams)
                 .setPathParam(pathParam)
                 .setLastParam(lastParam)
                 .setRequestBody(requestBody)
                 .build();
-    }
-    /**
-     * Add to query parameters map a key/value entry. If the map already contains
-     * a key, this method updates the corresponding value.
-     * @param var
-     * @param value
-     */
-    private void addQuerySingle(final String var, final String value) {
-        if (this.queryParams.get().containsKey(var)) {
-            this.queryParams.get().replace(var, value);
-        } else {
-            this.queryParams.get().put(var, value);
-        }
     }
 }
