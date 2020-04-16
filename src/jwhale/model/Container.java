@@ -1,44 +1,60 @@
 package jwhale.model;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import jwhale.model.engine.Operation;
+import jwhale.model.operations.creation.ContainerCreate;
+import jwhale.model.operations.creation.CreationalOp;
+import jwhale.model.operations.object.ContainerPlayback;
+import jwhale.model.operations.object.ContainerRemove;
+import jwhale.model.operations.object.ContainerRename;
+import jwhale.model.operations.object.ObjectOp;
+import jwhale.model.operations.object.Playback;
 /**
  * It represents container entity.
- * 
  */
 public class Container {
-    private final String id;
     private final String name;
     private final long creationTime;
-    private String state;
-    private String status;
+    private Map<Integer, Integer> ports = new HashMap<>();
+    private Map<String, String> env = new HashMap<>();
+    private final ObjectOp<ContainerPlayback> playBackConfig;
+    private final CreationalOp<ContainerCreate> createConfig;
+    private boolean sync;
 
-    public Container(final String id, final String name, final long creationTime, final String state, 
-            final String status) {
-        this.id = id;
+    public Container(final String name, final long creationTime) {
         this.name = name;
         this.creationTime = creationTime;
-        this.state = state;
-        this.status = status;
+        playBackConfig = new ContainerPlayback();
+        createConfig = new ContainerCreate();
     }
 
-    public final String getId() {
-        return id;
-    }
     public final String getName() {
         return name;
     }
-    public final long getCreationTime() {
-        return creationTime;
-    }
-    public final String getState() {
-        return state;
-    }
-    public final void setState(final String state) {
-        this.state = state;
-    }
-    public final String getStatus() {
-        return status;
-    }
-    public final void setStatus(final String status) {
-        this.status = status;
+    public final String getCreationTime() {
+        return String.valueOf(creationTime);
     }
 
+    public final Operation playback(final Playback operation) {
+        return playBackConfig.target(name)
+                .setOperation(operation)
+                .configOperation();
+    }
+
+    public final Operation remove() {
+        return new ContainerRemove().target(name)
+                .configOperation();
+    }
+
+    public final Operation rename(final String newName) {
+        return new ContainerRename().target(name)
+                .setNewName(newName)
+                .configOperation();
+    }
+
+    private void remote() {
+        sync = true;
+    }
 }

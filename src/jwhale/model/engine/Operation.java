@@ -7,7 +7,7 @@ import java.util.Optional;
  * Represents a configurable operation.
  *
  */
-public class Operation implements Executable, Call {
+public class Operation implements Executable {
     private final Method method;
     private final EndPoint endPoint;
     private Optional<Map<String, String>> queryParams = Optional.empty();
