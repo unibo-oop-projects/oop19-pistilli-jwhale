@@ -1,11 +1,9 @@
 package jwhale.model;
 
-import java.util.HashMap;
+import java.time.Instant;
 import java.util.Map;
-
+import java.util.Optional;
 import jwhale.model.engine.Operation;
-import jwhale.model.operations.creation.ContainerCreate;
-import jwhale.model.operations.creation.CreationalOp;
 import jwhale.model.operations.object.ContainerPlayback;
 import jwhale.model.operations.object.ContainerRemove;
 import jwhale.model.operations.object.ContainerRename;
@@ -14,47 +12,115 @@ import jwhale.model.operations.object.Playback;
 /**
  * It represents container entity.
  */
-public class Container {
+public final class Container {
     private final String name;
-    private final long creationTime;
-    private Map<Integer, Integer> ports = new HashMap<>();
-    private Map<String, String> env = new HashMap<>();
+    private final String creationTime;
+    private final Optional<Map<Integer, Integer>> ports;
+    private final Optional<Map<String, String>> env;
+    private final Image image;
+    private final Volume volume;
+    private final Network network;
     private final ObjectOp<ContainerPlayback> playBackConfig;
-    private final CreationalOp<ContainerCreate> createConfig;
-    private boolean sync;
 
-    public Container(final String name, final long creationTime) {
+    private Container(final String name, final String creationTime, 
+            final Optional<Map<Integer, Integer>> ports, final Optional<Map<String, String>> env,
+            final Image image, final Volume volume, final Network network) {
         this.name = name;
         this.creationTime = creationTime;
+        this.ports = ports;
+        this.env = env;
+        this.image = image;
+        this.volume = volume;
+        this.network = network;
         playBackConfig = new ContainerPlayback();
-        createConfig = new ContainerCreate();
     }
 
-    public final String getName() {
+    public String getName() {
         return name;
     }
-    public final String getCreationTime() {
+    public String getCreationTime() {
         return String.valueOf(creationTime);
     }
 
-    public final Operation playback(final Playback operation) {
+    public Image getImage() {
+        return image;
+    }
+
+    public Volume getVolume() {
+        return volume;
+    }
+
+    public Network getNetwork() {
+        return network;
+    }
+
+    public Optional<Map<String, String>> getEnv() {
+        return env;
+    }
+
+    public Optional<Map<Integer, Integer>> getPorts() {
+        return ports;
+    }
+    public Operation playback(final Playback operation) {
         return playBackConfig.target(name)
                 .setOperation(operation)
                 .configOperation();
     }
 
-    public final Operation remove() {
+    public Operation remove() {
         return new ContainerRemove().target(name)
                 .configOperation();
     }
 
-    public final Operation rename(final String newName) {
+    public Operation rename(final String newName) {
         return new ContainerRename().target(name)
                 .setNewName(newName)
                 .configOperation();
     }
 
-    private void remote() {
-        sync = true;
+    public static class Builder {
+
+        private final String name;
+        private final String creationTime;
+        private Optional<Map<Integer, Integer>> ports = Optional.empty();
+        private Optional<Map<String, String>> env = Optional.empty();
+        private Image image;
+        private Volume volume;
+        private Network network;
+
+        public Builder(final String name, final long creationTime) {
+            this.name = name;
+            this.creationTime = Instant.ofEpochMilli(creationTime).toString();
+        }
+
+        public final Builder setImage(final Image imageName) {
+            this.image = imageName;
+            return this;
+        }
+
+        public final Builder setVolume(final Volume volumeName) {
+            this.volume = volumeName;
+            return this;
+        }
+
+        public final Builder setNetwork(final Network networkName) {
+            this.network = networkName;
+            return this;
+        }
+
+        public final Builder setEnv(final Map<String, String> env) {
+            this.env = Optional.of(env);
+            return this;
+        }
+
+        public final Builder setPorts(final Map<Integer, Integer> ports) {
+            this.ports = Optional.of(ports);
+            return this;
+        }
+
+        public final Container build() {
+            return new Container(name, creationTime, ports, env, image, volume, network);
+        }
+
     }
 }

@@ -4,7 +4,6 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * 
  * Call implementation according to the Builder pattern.
  */
 public final class DaemonCall implements Call {

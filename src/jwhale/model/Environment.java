@@ -10,13 +10,13 @@ import jwhale.model.connector.Connector;
 import jwhale.model.connector.DaemonResponseException;
 import jwhale.model.connector.NetworkConnector;
 import jwhale.model.connector.OperationResponseException;
-import jwhale.model.engine.Operation;
+import jwhale.model.operations.list.ContainerList;
 import jwhale.model.operations.list.ImageList;
 import jwhale.model.operations.list.ListOp;
 import jwhale.model.operations.list.NetworkList;
 import jwhale.model.operations.list.VolumeList;
 
-public class Environment {
+public final class Environment {
 
     private final List<Container> containers = new LinkedList<>();
     private final List<Network> networks = new LinkedList<>();
@@ -25,38 +25,43 @@ public class Environment {
     private final Connector connector;
 
 
-    public Environment(final String url, final String port) {
+    public Environment(final String url, final String port) throws ConnectionException, 
+    OperationResponseException, DaemonResponseException {
         connector = new NetworkConnector(url, port);
+        connector.init();
+        sync();
     }
 
-    public final void listEntities() throws ConnectionException, 
+    private void sync() throws ConnectionException, 
     OperationResponseException, DaemonResponseException {
-        connector.init();
-        //Get all networks
         final ListOp<NetworkList> nList = new NetworkList().baseSetup();
+        final ListOp<ImageList> iList = new ImageList().baseSetup();
+        final ListOp<VolumeList> vList = new VolumeList().baseSetup();
+        final ListOp<ContainerList> cList = new ContainerList().baseSetup();
+        //Get all networks
         connector.sendRequest(nList.configOperation().buildCall());
         trackNetworks(connector.getResponse());
         //Get all images
-        final ListOp<ImageList> iList = new ImageList().baseSetup();
         connector.sendRequest(iList.configOperation().buildCall());
         trackImages(connector.getResponse());
         //Get all volumes
-        final ListOp<VolumeList> vList = new VolumeList().baseSetup();
         connector.sendRequest(vList.configOperation().buildCall());
         trackVolumes(connector.getResponse());
-        volumes.forEach(e -> System.out.println(e.getVolumeName() + " -> " + e.getMountPoint()));
+        //Get all containers
+        connector.sendRequest(cList.configOperation().buildCall());
+        trackContainers(connector.getResponse());
     }
 
-    private void trackNetworks(final String response) {
-        final JsonArray jsonArray = new Gson().fromJson(response, JsonArray.class);
+    private void trackNetworks(final String networkResponse) {
+        final JsonArray jsonArray = new Gson().fromJson(networkResponse, JsonArray.class);
         jsonArray.forEach(e -> {
             final JsonObject obj = e.getAsJsonObject();
             networks.add(new Network(obj.get("Name").getAsString(), obj.get("Driver").getAsString()));
         });
     }
 
-    private void trackImages(final String response) {
-        final JsonArray jsonArray = new Gson().fromJson(response, JsonArray.class);
+    private void trackImages(final String imageResponse) {
+        final JsonArray jsonArray = new Gson().fromJson(imageResponse, JsonArray.class);
         jsonArray.forEach(e -> {
             final String name = e.getAsJsonObject().get("RepoTags")
                     .getAsJsonArray()
@@ -67,17 +72,16 @@ public class Environment {
         });
     }
 
-    private void trackVolumes(final String response) {
-        final JsonObject jsonObject = new Gson().fromJson(response, JsonObject.class);
+    private void trackVolumes(final String volumeResponse) {
+        final JsonObject jsonObject = new Gson().fromJson(volumeResponse, JsonObject.class);
         jsonObject.get("Volumes").getAsJsonArray().forEach(e -> {
             volumes.add(new Volume(e.getAsJsonObject().get("Name").getAsString(), 
                     e.getAsJsonObject().get("Mountpoint").getAsString()));
         });
     }
 
-    public final void conteinerOperation(final Operation op) throws ConnectionException {
-        connector.sendRequest(op.buildCall());
+    private void trackContainers(final String containerResponse) {
+        final JsonArray jsonArray = new Gson().fromJson(containerResponse, JsonArray.class);
+        jsonArray.forEach(e -> System.out.println(e.getAsJsonObject().toString()));
     }
-
-
 }
