@@ -9,9 +9,10 @@ public final class ContainerPlayback extends AbstractObjectOpImpl<ContainerPlayb
     public ContainerPlayback() {
         super(Method.POST, EndPoint.CONTAINER);
     }
-    public void setOperation(final Playback operation) {
+    public ContainerPlayback setOperation(final Playback operation) {
         getOperation().setLastParam(operation.toString());
         setSetup();
+        return this;
     }
     @Override
     public ContainerPlayback target(final String mandatoryParam) {

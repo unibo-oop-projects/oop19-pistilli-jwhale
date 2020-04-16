@@ -9,7 +9,7 @@ import jwhale.model.engine.Method;
  * Container creation operation configurator.
  */
 public final class ContainerCreate extends AbstractCreationalOpImpl<ContainerCreate> {
-    private static final String CREATE = "/create";
+    private static final String LAST = "/create";
     private static final String NAME = "name";
     private static final String EXT_STORAGE = "volume";
     private final JsonObject body = new JsonObject();
@@ -92,7 +92,7 @@ public final class ContainerCreate extends AbstractCreationalOpImpl<ContainerCre
         return this;
     }
     private void init() {
-        getOperation().setLastParam(CREATE);
+        getOperation().setLastParam(LAST);
         body.addProperty("Image", imageName);
         body.add(CreationParam.ENV.getParam(), env);
         body.add(CreationParam.EXP.getParam(), exposedPorts);

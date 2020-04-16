@@ -7,7 +7,7 @@ import jwhale.model.engine.Method;
  * It represents volume list operation configurator. 
  */
 public final class VolumeCreate extends AbstractCreationalOpImpl<VolumeCreate> {
-    private static final String CREATE = "/create";
+    private static final String LAST = "/create";
     private static final String NAME = "Name";
     private final JsonObject bodyRequest = new JsonObject();
 
@@ -16,7 +16,7 @@ public final class VolumeCreate extends AbstractCreationalOpImpl<VolumeCreate> {
     }
     @Override
     public VolumeCreate create(final String mandatoryParam) {
-        getOperation().setLastParam(CREATE);
+        getOperation().setLastParam(LAST);
         getOperation().setBodyRequest(bodyRequest.toString());
         bodyRequest.addProperty(NAME, mandatoryParam);
         setSetup();
