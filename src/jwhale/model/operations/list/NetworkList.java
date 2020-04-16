@@ -5,14 +5,13 @@ import jwhale.model.engine.Method;
 /**
  * It represents network list operation configurator. 
  */
-public final class NetworkList extends AbstractListOpImpl {
+public final class NetworkList extends AbstractListOpImpl<NetworkList> {
     private static final String CUSTOM = "type=[custom]";
     private static final String FILTER = "filter";
     private static final String EMPTY = "";
 
     public NetworkList() {
         super(Method.GET, EndPoint.NETWORK);
-        // TODO Auto-generated constructor stub
     }
 
     /**
@@ -24,8 +23,9 @@ public final class NetworkList extends AbstractListOpImpl {
         return this;
     }
     @Override
-    public void setupExecutable() {
+    public NetworkList baseSetup() {
         getOperation().setLastParam(EMPTY);
         setSetup();
+        return this;
     }
 }

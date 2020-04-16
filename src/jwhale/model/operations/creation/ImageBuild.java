@@ -9,7 +9,7 @@ import jwhale.model.engine.Method;
  * Configurator for image build operation.
  *
  */
-public final class ImageBuild extends AbstractCreationalOpImpl {
+public final class ImageBuild extends AbstractCreationalOpImpl<ImageBuild> {
     private static final String EMPTY = "";
     private static final String TAG = "t";
 
@@ -19,11 +19,13 @@ public final class ImageBuild extends AbstractCreationalOpImpl {
 
     public ImageBuild getArchive(final String archivePath) throws IOException {
         getOperation().setBodyRequest(Files.readString(Paths.get(archivePath)));
+        setSetup();
         return this;
     }
     @Override
-    public void setupExecutable(final String mandatoryParam) {
+    public ImageBuild create(final String mandatoryParam) {
         getOperation().setLastParam(EMPTY);
         getOperation().setQueryParams(TAG, mandatoryParam);
+        return this;
     }
 }

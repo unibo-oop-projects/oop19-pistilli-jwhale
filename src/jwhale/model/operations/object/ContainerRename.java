@@ -5,7 +5,7 @@ import jwhale.model.engine.Method;
 /**
  * It represents start container operation configurator. 
  */
-public final class ContainerRename extends AbstractObjectOpImpl {
+public final class ContainerRename extends AbstractObjectOpImpl<ContainerRename> {
     private static final String RENAME = "/rename";
     private static final String DEF_NAME = "";
     private static final String NAME = "name";
@@ -20,13 +20,14 @@ public final class ContainerRename extends AbstractObjectOpImpl {
      */
     public ContainerRename setNewName(final String newName) {
         getOperation().setQueryParams(NAME, newName);
+        setSetup();
         return this;
     }
     @Override
-    public void setupExecutable(final String mandatoryParam) {
+    public ContainerRename target(final String mandatoryParam) {
         getOperation().setQueryParams(NAME, DEF_NAME);
         getOperation().setLastParam(RENAME);
         getOperation().setPathParam("/" + mandatoryParam);
-        setSetup();
+        return this;
     }
 }

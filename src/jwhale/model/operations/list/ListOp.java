@@ -1,10 +1,10 @@
 package jwhale.model.operations.list;
 
-import jwhale.model.engine.Call;
+import jwhale.model.engine.Operation;
 
-public interface ListOp {
+public interface ListOp<T>  {
 
-    Call buildCall();
+    Operation configOperation();
 
-    void setupExecutable();
+    T baseSetup();
 }

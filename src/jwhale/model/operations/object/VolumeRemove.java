@@ -5,13 +5,14 @@ import jwhale.model.engine.Method;
 /**
  * Volume remove operation configurator.
  */
-public final class VolumeRemove extends AbstractObjectOpImpl {
+public final class VolumeRemove extends AbstractObjectOpImpl<VolumeRemove> {
     public VolumeRemove() {
         super(Method.DELETE, EndPoint.VOLUME);
     }
     @Override
-    public void setupExecutable(final String mandatoryParam) {
+    public VolumeRemove target(final String mandatoryParam) {
         getOperation().setPathParam("/" + mandatoryParam);
         setSetup();
+        return this;
     }
 }

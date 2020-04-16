@@ -5,7 +5,7 @@ import jwhale.model.engine.Method;
 /**
  * It represents list container operation configurator. 
  */
-public final class ContainerList extends AbstractListOpImpl {
+public final class ContainerList extends AbstractListOpImpl<ContainerList> {
     private static final String ALL_PARAM = "all";
     private static final String RUNNING = "0";
     private static final String NOT_RUNNING = "1";
@@ -17,11 +17,12 @@ public final class ContainerList extends AbstractListOpImpl {
     }
 
     @Override
-    public void setupExecutable() {
+    public ContainerList baseSetup() {
         //Set default query parameters for this operation
         getOperation().setQueryParams(ALL_PARAM, NOT_RUNNING);
         getOperation().setLastParam(LAST);
         setSetup();
+        return this;
     }
     /**
      * Set list policy according to container status.
@@ -47,5 +48,6 @@ public final class ContainerList extends AbstractListOpImpl {
         getOperation().setQueryParams(LIMIT, String.valueOf(num));
         return this;
     }
+
 
 }

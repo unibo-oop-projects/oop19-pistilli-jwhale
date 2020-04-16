@@ -1,11 +1,10 @@
 package jwhale.model.operations.object;
 
-import jwhale.model.engine.Call;
 import jwhale.model.engine.EndPoint;
 import jwhale.model.engine.Method;
 import jwhale.model.engine.Operation;
 
-public abstract class AbstractObjectOpImpl implements ObjectOp {
+public abstract class AbstractObjectOpImpl<T extends AbstractObjectOpImpl<T>> implements ObjectOp<T> {
     private boolean setup;
     private final Operation op;
 
@@ -13,14 +12,14 @@ public abstract class AbstractObjectOpImpl implements ObjectOp {
         op = new Operation(method, endPoint);
     }
     @Override
-    public abstract void setupExecutable(String mandatoryParam);
+    public abstract T target(String mandatoryParam);
 
     @Override
-    public final Call buildCall() {
+    public final Operation configOperation() {
         if (!setup) {
             throw new IllegalStateException();
         }
-        return op.buildCall();
+        return op;
     }
 
     protected final Operation getOperation() {

@@ -1,11 +1,11 @@
 package jwhale.model.operations.object;
 
-import jwhale.model.engine.Call;
+import jwhale.model.engine.Operation;
 
-public interface ObjectOp {
+public interface ObjectOp<T> {
 
-    void setupExecutable(String mandatoryParam);
+    T target(String mandatoryParam);
 
-    Call buildCall();
+    Operation configOperation();
 
 }

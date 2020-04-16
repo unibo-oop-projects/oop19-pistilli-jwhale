@@ -5,8 +5,8 @@ import jwhale.model.engine.Method;
 /**
  * It represents play back container operation configurator. 
  */
-public final class ContainerStart extends AbstractObjectOpImpl {
-    public ContainerStart() {
+public final class ContainerPlayback extends AbstractObjectOpImpl<ContainerPlayback> {
+    public ContainerPlayback() {
         super(Method.POST, EndPoint.CONTAINER);
     }
     public void setOperation(final Playback operation) {
@@ -14,7 +14,8 @@ public final class ContainerStart extends AbstractObjectOpImpl {
         setSetup();
     }
     @Override
-    public void setupExecutable(final String mandatoryParam) {
+    public ContainerPlayback target(final String mandatoryParam) {
         getOperation().setPathParam("/" + mandatoryParam);
+        return this;
     }
 }

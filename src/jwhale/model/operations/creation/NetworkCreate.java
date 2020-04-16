@@ -6,7 +6,7 @@ import jwhale.model.engine.Method;
 /**
  * Network creation operation configurator.
  */
-public final class NetworkCreate extends AbstractCreationalOpImpl {
+public final class NetworkCreate extends AbstractCreationalOpImpl<NetworkCreate> {
     private static final String LAST = "/create";
     private static final String NAME = "name";
     private static final String DRIVER = "driver";
@@ -16,11 +16,12 @@ public final class NetworkCreate extends AbstractCreationalOpImpl {
         super(Method.POST, EndPoint.NETWORK);
     }
     @Override
-    public void setupExecutable(final String mandatoryParam) {
+    public NetworkCreate create(final String mandatoryParam) {
         getOperation().setLastParam(LAST);
         bodyRequest.addProperty(NAME, mandatoryParam);
         getOperation().setBodyRequest(bodyRequest.toString());
         setSetup();
+        return this;
     }
     /**
      * Sets network driver. If not used network will have "bridge" driver.

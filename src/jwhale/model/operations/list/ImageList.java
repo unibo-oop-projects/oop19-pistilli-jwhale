@@ -5,15 +5,16 @@ import jwhale.model.engine.Method;
 /**
  * It represents list image operation configurator. 
  */
-public final class ImageList extends AbstractListOpImpl {
+public final class ImageList extends AbstractListOpImpl<ImageList> {
     private static final String LAST = "/json";
 
     public ImageList() {
         super(Method.GET, EndPoint.IMAGE);
     }
     @Override
-    public void setupExecutable() {
+    public ImageList baseSetup() {
         getOperation().setLastParam(LAST);
         setSetup();
+        return this;
     }
 }

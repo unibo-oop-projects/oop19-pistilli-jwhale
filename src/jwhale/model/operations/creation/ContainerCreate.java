@@ -8,7 +8,7 @@ import jwhale.model.engine.Method;
 /**
  * Container creation operation configurator.
  */
-public final class ContainerCreate extends AbstractCreationalOpImpl {
+public final class ContainerCreate extends AbstractCreationalOpImpl<ContainerCreate> {
     private static final String CREATE = "/create";
     private static final String NAME = "name";
     private static final String EXT_STORAGE = "volume";
@@ -23,10 +23,11 @@ public final class ContainerCreate extends AbstractCreationalOpImpl {
     }
 
     @Override
-    public void setupExecutable(final String mandatoryParam) {
+    public ContainerCreate create(final String mandatoryParam) {
         imageName = mandatoryParam;
         init();
         setSetup();
+        return this;
     }
     /**
      * Sets container custom name. If not used, Docker daemon will

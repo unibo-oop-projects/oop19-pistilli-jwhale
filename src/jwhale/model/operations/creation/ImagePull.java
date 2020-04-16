@@ -5,7 +5,7 @@ import jwhale.model.engine.Method;
 /**
  * Pull image operation configurator.
  */
-public final class ImagePull extends AbstractCreationalOpImpl {
+public final class ImagePull extends AbstractCreationalOpImpl<ImagePull> {
     //Default tag
     private static final String DEFAULT = "latest";
     public ImagePull() {
@@ -22,12 +22,13 @@ public final class ImagePull extends AbstractCreationalOpImpl {
         return this;
     }
     @Override
-    public void setupExecutable(final String mandatoryParam) {
+    public ImagePull create(final String mandatoryParam) {
         getOperation().setQueryParams("fromImage", mandatoryParam);
         //Set default query parameters for this operation
         getOperation().setQueryParams("tag", DEFAULT);
         getOperation().setLastParam("/create");
         setSetup();
+        return this;
     }
 
 }

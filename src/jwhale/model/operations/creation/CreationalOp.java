@@ -1,10 +1,10 @@
 package jwhale.model.operations.creation;
 
-import jwhale.model.engine.Call;
+import jwhale.model.engine.Operation;
 
-public interface CreationalOp {
+public interface CreationalOp<T> {
 
-    void setupExecutable(String mandatoryParam);
+    T create(String mandatoryParam);
 
-    Call buildCall();
+    Operation configOperation();
 }
