@@ -1,10 +1,7 @@
 package jwhale.model;
 
-import java.util.LinkedList;
-import java.util.List;
-import com.google.gson.Gson;
-import com.google.gson.JsonArray;
-import com.google.gson.JsonObject;
+import java.util.HashSet;
+import java.util.Set;
 import jwhale.model.connector.ConnectionException;
 import jwhale.model.connector.Connector;
 import jwhale.model.connector.DaemonResponseException;
@@ -18,10 +15,10 @@ import jwhale.model.operations.list.VolumeList;
 
 public final class Environment {
 
-    private final List<Container> containers = new LinkedList<>();
-    private final List<Network> networks = new LinkedList<>();
-    private final List<Image> images = new LinkedList<>();
-    private final List<Volume> volumes = new LinkedList<>();
+    private final Set<Container> containers = new HashSet<>();
+    private final Set<Item> networks = new HashSet<>();
+    private final Set<Item> images = new HashSet<>();
+    private final Set<Item> volumes = new HashSet<>();
     private final Connector connector;
 
 
@@ -29,10 +26,10 @@ public final class Environment {
     OperationResponseException, DaemonResponseException {
         connector = new NetworkConnector(url, port);
         connector.init();
-        sync();
+        fetchEnv();
     }
 
-    private void sync() throws ConnectionException, 
+    private void fetchEnv() throws ConnectionException, 
     OperationResponseException, DaemonResponseException {
         final ListOp<NetworkList> nList = new NetworkList().baseSetup();
         final ListOp<ImageList> iList = new ImageList().baseSetup();
@@ -40,48 +37,15 @@ public final class Environment {
         final ListOp<ContainerList> cList = new ContainerList().baseSetup();
         //Get all networks
         connector.sendRequest(nList.configOperation().buildCall());
-        trackNetworks(connector.getResponse());
+        EnvUtils.trackNetworks(connector.getResponse(), networks);
         //Get all images
         connector.sendRequest(iList.configOperation().buildCall());
-        trackImages(connector.getResponse());
+        EnvUtils.trackImages(connector.getResponse(), images);
         //Get all volumes
         connector.sendRequest(vList.configOperation().buildCall());
-        trackVolumes(connector.getResponse());
+        EnvUtils.trackVolumes(connector.getResponse(), volumes);
         //Get all containers
         connector.sendRequest(cList.configOperation().buildCall());
-        trackContainers(connector.getResponse());
-    }
-
-    private void trackNetworks(final String networkResponse) {
-        final JsonArray jsonArray = new Gson().fromJson(networkResponse, JsonArray.class);
-        jsonArray.forEach(e -> {
-            final JsonObject obj = e.getAsJsonObject();
-            networks.add(new Network(obj.get("Name").getAsString(), obj.get("Driver").getAsString()));
-        });
-    }
-
-    private void trackImages(final String imageResponse) {
-        final JsonArray jsonArray = new Gson().fromJson(imageResponse, JsonArray.class);
-        jsonArray.forEach(e -> {
-            final String name = e.getAsJsonObject().get("RepoTags")
-                    .getAsJsonArray()
-                    .get(0)
-                    .getAsString();
-            final String[] out = name.split(":");
-            images.add(new Image(out[0], out[1]));
-        });
-    }
-
-    private void trackVolumes(final String volumeResponse) {
-        final JsonObject jsonObject = new Gson().fromJson(volumeResponse, JsonObject.class);
-        jsonObject.get("Volumes").getAsJsonArray().forEach(e -> {
-            volumes.add(new Volume(e.getAsJsonObject().get("Name").getAsString(), 
-                    e.getAsJsonObject().get("Mountpoint").getAsString()));
-        });
-    }
-
-    private void trackContainers(final String containerResponse) {
-        final JsonArray jsonArray = new Gson().fromJson(containerResponse, JsonArray.class);
-        jsonArray.forEach(e -> System.out.println(e.getAsJsonObject().toString()));
+        EnvUtils.trackContainers(connector.getResponse(), containers, networks, images, volumes);
     }
 }

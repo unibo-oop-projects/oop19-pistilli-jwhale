@@ -15,6 +15,7 @@ import jwhale.model.operations.object.Playback;
 public final class Container {
     private final String name;
     private final String creationTime;
+    private String status;
     private final Optional<Map<Integer, Integer>> ports;
     private final Optional<Map<String, String>> env;
     private final Image image;
@@ -22,11 +23,12 @@ public final class Container {
     private final Network network;
     private final ObjectOp<ContainerPlayback> playBackConfig;
 
-    private Container(final String name, final String creationTime, 
+    private Container(final String name, final String creationTime, final String status,
             final Optional<Map<Integer, Integer>> ports, final Optional<Map<String, String>> env,
             final Image image, final Volume volume, final Network network) {
         this.name = name;
         this.creationTime = creationTime;
+        this.status = status;
         this.ports = ports;
         this.env = env;
         this.image = image;
@@ -41,7 +43,9 @@ public final class Container {
     public String getCreationTime() {
         return String.valueOf(creationTime);
     }
-
+    public String getStatus() {
+        return status;
+    }
     public Image getImage() {
         return image;
     }
@@ -60,6 +64,9 @@ public final class Container {
 
     public Optional<Map<Integer, Integer>> getPorts() {
         return ports;
+    }
+    public void updateStauts(final String status) {
+        this.status = status;
     }
     public Operation playback(final Playback operation) {
         return playBackConfig.target(name)
@@ -81,6 +88,7 @@ public final class Container {
     public static class Builder {
 
         private final String name;
+        private String status = "Created";
         private final String creationTime;
         private Optional<Map<Integer, Integer>> ports = Optional.empty();
         private Optional<Map<String, String>> env = Optional.empty();
@@ -90,7 +98,12 @@ public final class Container {
 
         public Builder(final String name, final long creationTime) {
             this.name = name;
-            this.creationTime = Instant.ofEpochMilli(creationTime).toString();
+            this.creationTime = Instant.ofEpochSecond(creationTime).toString();
+        }
+
+        public final Builder setStatus(final String status) {
+            this.status = status;
+            return this;
         }
 
         public final Builder setImage(final Image imageName) {
@@ -108,18 +121,18 @@ public final class Container {
             return this;
         }
 
-        public final Builder setEnv(final Map<String, String> env) {
-            this.env = Optional.of(env);
+        public final Builder setEnv(final Optional<Map<String, String>> env) {
+            this.env = env;
             return this;
         }
 
-        public final Builder setPorts(final Map<Integer, Integer> ports) {
-            this.ports = Optional.of(ports);
+        public final Builder setPorts(final Optional<Map<Integer, Integer>> ports) {
+            this.ports = ports;
             return this;
         }
 
         public final Container build() {
-            return new Container(name, creationTime, ports, env, image, volume, network);
+            return new Container(name, creationTime, status, ports, env, image, volume, network);
         }
 
     }

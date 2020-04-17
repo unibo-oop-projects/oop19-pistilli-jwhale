@@ -4,7 +4,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
-public class Network {
+public class Network implements Item {
 
     private final String networkName;
     private final String driver;
@@ -14,8 +14,8 @@ public class Network {
         this.networkName = name;
         this.driver = driver;
     }
-
-    public final String getNetworkName() {
+    @Override
+    public final String getName() {
         return networkName;
     }
 

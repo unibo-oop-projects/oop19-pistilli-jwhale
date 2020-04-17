@@ -4,7 +4,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
-public class Volume {
+public class Volume implements Item {
 
     private final String volumeName;
     private final String mountPoint;
@@ -14,8 +14,8 @@ public class Volume {
         this.volumeName = volumeName;
         this.mountPoint = mountPoint;
     }
-
-    public final String getVolumeName() {
+    @Override
+    public final String getName() {
         return volumeName;
     }
 

@@ -4,7 +4,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
-public class Image {
+public class Image implements Item {
     private final String imageName;
     private final String imageVersion;
     private final Set<Container> derivated = new HashSet<>();
@@ -13,8 +13,8 @@ public class Image {
         this.imageName = imageName;
         this.imageVersion = imageVersion;
     }
-
-    public final String getImageName() {
+    @Override
+    public final String getName() {
         return imageName;
     }
 
