@@ -18,7 +18,7 @@ public class Image implements Item {
         return imageName;
     }
     @Override
-    public final String getCharacter() {
+    public final String getFeature() {
         return imageVersion;
     }
 

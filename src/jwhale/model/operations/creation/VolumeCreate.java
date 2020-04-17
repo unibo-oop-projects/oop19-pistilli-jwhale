@@ -17,9 +17,9 @@ public final class VolumeCreate extends AbstractCreationalOpImpl<VolumeCreate> {
     @Override
     public VolumeCreate create(final String mandatoryParam) {
         getOperation().setLastParam(LAST);
-        getOperation().setBodyRequest(bodyRequest.toString());
         bodyRequest.addProperty(NAME, mandatoryParam);
         setSetup();
+        getOperation().setBodyRequest(bodyRequest.toString());
         return this;
     }
 }

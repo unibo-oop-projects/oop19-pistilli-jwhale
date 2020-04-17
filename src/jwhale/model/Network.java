@@ -14,12 +14,17 @@ public class Network implements Item {
         this.networkName = name;
         this.driver = driver;
     }
+
+    public Network(final String name) {
+        this.networkName = name;
+        driver = "bridge";
+    }
     @Override
     public final String getName() {
         return networkName;
     }
     @Override
-    public final String getCharacter() {
+    public final String getFeature() {
         return driver;
     }
 

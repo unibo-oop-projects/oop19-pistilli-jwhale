@@ -66,7 +66,7 @@ public final class EnvUtils {
         jsonArray.forEach(e -> {
             final JsonObject obj = e.getAsJsonObject();
             networks.add(factory
-                    .networkCreate(obj.getAsJsonObject().get("Name").getAsString(), 
+                    .definedNetworkCreate(obj.getAsJsonObject().get("Name").getAsString(), 
                             obj.getAsJsonObject().get("Driver").getAsString()));
         });
     }

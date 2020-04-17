@@ -19,7 +19,7 @@ public class Volume implements Item {
         return volumeName;
     }
     @Override
-    public final String getCharacter() {
+    public final String getFeature() {
         return mountPoint;
     }
 

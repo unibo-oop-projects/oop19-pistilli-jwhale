@@ -4,5 +4,5 @@ public interface Item {
 
     String getName();
 
-    String getCharacter();
+    String getFeature();
 }

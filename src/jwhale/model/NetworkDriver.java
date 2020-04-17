@@ -11,17 +11,9 @@ public enum NetworkDriver {
     /**
      * Host network without isolation.
      */
-    HOST("host"),
-    /**
-     * Overlay network to connect multiple Docker daemon.
-     */
     OVERLAY("overlay"),
     /**
      * Macvlan for mac address asignation to container.
-     */
-    MACVLAN("macvlan"),
-    /**
-     * None network capabilties.
      */
     NONE("none");
     private String driver;

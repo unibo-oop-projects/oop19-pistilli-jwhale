@@ -8,10 +8,13 @@ public class ItemFactoryImpl implements ItemFactory {
     }
 
     @Override
-    public final Item networkCreate(final String networkName, final String driver) {
+    public final Item defaultNetworkCreate(final String networkName) {
+        return new Network(networkName);
+    }
+    @Override
+    public final Item definedNetworkCreate(final String networkName, final String driver) {
         return new Network(networkName, driver);
     }
-
     @Override
     public final Item volumeCreate(final String volumeName, final String mountPoint) {
         return new Volume(volumeName, mountPoint);

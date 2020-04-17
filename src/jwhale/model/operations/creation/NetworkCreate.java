@@ -10,8 +10,8 @@ import jwhale.model.engine.Method;
  */
 public final class NetworkCreate extends AbstractCreationalOpImpl<NetworkCreate> {
     private static final String LAST = "/create";
-    private static final String NAME = "name";
-    private static final String DRIVER = "driver";
+    private static final String NAME = "Name";
+    private static final String DRIVER = "Driver";
     private final JsonObject bodyRequest = new JsonObject();
 
     public NetworkCreate() {
@@ -32,6 +32,7 @@ public final class NetworkCreate extends AbstractCreationalOpImpl<NetworkCreate>
      */
     public NetworkCreate setDriver(final NetworkDriver driver) {
         bodyRequest.addProperty(DRIVER, driver.toString());
+        System.out.println(bodyRequest);
         return this;
     }
 }
