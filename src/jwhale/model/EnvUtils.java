@@ -6,11 +6,15 @@ import java.util.Optional;
 import java.util.Set;
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 
 public final class EnvUtils {
 
     private static Optional<Map<Integer, Integer>> portMapping = Optional.empty();
+    private static final String DEF_NET = "bridge";
+    private static final String DEF_VOLUME = "bridge";
+    private static ItemFactory factory = new ItemFactoryImpl();
 
     private EnvUtils() {
     }
@@ -23,14 +27,14 @@ public final class EnvUtils {
                     .get(0)
                     .getAsString();
             final String[] out = name.split(":");
-            images.add(new Image(out[0], out[1]));
+            images.add(factory.imageCreate(out[0], out[1]));
         });
     }
 
     public static void trackVolumes(final String volumeResponse, final Set<Item> volumes) {
         final JsonObject jsonObject = new Gson().fromJson(volumeResponse, JsonObject.class);
         jsonObject.get("Volumes").getAsJsonArray().forEach(e -> {
-            volumes.add(new Volume(e.getAsJsonObject().get("Name").getAsString(), 
+            volumes.add(factory.volumeCreate(e.getAsJsonObject().get("Name").getAsString(), 
                     e.getAsJsonObject().get("Mountpoint").getAsString()));
         });
     }
@@ -39,22 +43,20 @@ public final class EnvUtils {
             final Set<Item> networks, final Set<Item> images, final Set<Item> volumes) {
         final JsonArray jsonArray = new Gson().fromJson(containerResponse, JsonArray.class);
         jsonArray.forEach(e -> {
-            final String name = e.getAsJsonObject().get("Names").getAsJsonArray().get(0).getAsString();
-            final String image = e.getAsJsonObject().get("Image").getAsString();
-            final long creationTime = e.getAsJsonObject().get("Created").getAsLong();
-            final JsonArray ports = e.getAsJsonObject().get("Ports").getAsJsonArray();
-            final String status = e.getAsJsonObject().get("Status").getAsString();
-            String network = e.getAsJsonObject().get("HostConfig").getAsJsonObject()
-                    .get("NetworkMode").getAsString();
-            if (network.equals("default")) {
-                network = "bridge";
-            }
+            final String name = nameParser(e);
+            final String image = imageNameParser(e);
+            final long creationTime = creationTimeParser(e);
+            final JsonArray ports = portsParser(e);
+            final String status = statusParser(e);
+            final String network = networkParser(e);
+            final String volume = volumeParser(e);
             portMap(ports);
             containers.add(new Container.Builder(name, creationTime)
                     .setStatus(status)
                     .setPorts(portMapping)
-                    .setImage(searchSet(image, images))
-                    .setNetwork(searchSet(network, networks))
+                    .setImage(searchItem(image, images))
+                    .setNetwork(searchItem(network, networks))
+                    .setVolume(searchItem(volume, volumes))
                     .build());
         });
     }
@@ -63,7 +65,9 @@ public final class EnvUtils {
         final JsonArray jsonArray = new Gson().fromJson(networkResponse, JsonArray.class);
         jsonArray.forEach(e -> {
             final JsonObject obj = e.getAsJsonObject();
-            networks.add(new Network(obj.get("Name").getAsString(), obj.get("Driver").getAsString()));
+            networks.add(factory
+                    .networkCreate(obj.getAsJsonObject().get("Name").getAsString(), 
+                            obj.getAsJsonObject().get("Driver").getAsString()));
         });
     }
 
@@ -82,8 +86,44 @@ public final class EnvUtils {
     }
 
     @SuppressWarnings("unchecked")
-    private static <T extends Item> T searchSet(final String name, final Set<Item> set) {
-       return (T) set.stream().filter(e -> e.getName().equals(name)).findFirst().get();
+    private static <T extends Item> T searchItem(final String name, final Set<Item> set) {
+        return (T) set.stream().filter(e -> e.getName().equals(name)).findFirst().get();
     }
 
+    private static String nameParser(final JsonElement element)  {
+        return element.getAsJsonObject().get("Names").getAsJsonArray().get(0).getAsString(); 
+    }
+
+    private static String imageNameParser(final JsonElement element)  {
+        return element.getAsJsonObject().get("Image").getAsString();
+    }
+
+    private static long creationTimeParser(final JsonElement element) {
+        return element.getAsJsonObject().get("Created").getAsLong();
+    }
+
+    private static JsonArray portsParser(final JsonElement element) {
+        return element.getAsJsonObject().get("Ports").getAsJsonArray();
+    }
+
+    private static String statusParser(final JsonElement element) {
+        return element.getAsJsonObject().get("Status").getAsString();
+    }
+
+    private static String networkParser(final JsonElement element) {
+        String out = element.getAsJsonObject().get("HostConfig").getAsJsonObject()
+                .get("NetworkMode").getAsString();
+        if (out.equals("default")) {
+            out = DEF_NET;
+        }
+        return out;
+    }
+    private static String volumeParser(final JsonElement element) {
+        final JsonArray j = element.getAsJsonObject().get("Mounts").getAsJsonArray();
+        if (j.size() != 0) {
+            return j.get(0).getAsJsonObject().get("Name").getAsString();
+        } else {
+            return DEF_VOLUME;
+        }
+    }
 }
