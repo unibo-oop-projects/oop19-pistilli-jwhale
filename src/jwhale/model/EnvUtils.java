@@ -13,7 +13,7 @@ public final class EnvUtils {
 
     private static Optional<Map<Integer, Integer>> portMapping = Optional.empty();
     private static final String DEF_NET = "bridge";
-    private static final String DEF_VOLUME = "bridge";
+    private static final String DEF_VOLUME = "data";
     private static ItemFactory factory = new ItemFactoryImpl();
 
     private EnvUtils() {
@@ -71,6 +71,15 @@ public final class EnvUtils {
         });
     }
 
+    @SuppressWarnings("unchecked")
+    public static <T extends Item> T searchItem(final String name, final Set<Item> set) {
+        return (T) set.stream().filter(e -> e.getName().equals(name)).findFirst().get();
+    }
+
+    public static Container searchContainer(final String name, final Set<Container> containers) {
+        return containers.stream().filter(e -> e.getContainerName().equals(name)).findFirst().get();
+    }
+
     private static String optionalJsonField(final JsonObject obj, final String memberName) {
         return obj.get(memberName).getAsString();
     }
@@ -83,11 +92,6 @@ public final class EnvUtils {
                         "PrivatePort")), Integer.parseInt(optionalJsonField(f.getAsJsonObject(), "PublicPort")));
             });
         }
-    }
-
-    @SuppressWarnings("unchecked")
-    private static <T extends Item> T searchItem(final String name, final Set<Item> set) {
-        return (T) set.stream().filter(e -> e.getName().equals(name)).findFirst().get();
     }
 
     private static String nameParser(final JsonElement element)  {

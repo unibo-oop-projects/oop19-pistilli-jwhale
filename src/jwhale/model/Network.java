@@ -1,9 +1,14 @@
 package jwhale.model;
 
+import jwhale.model.engine.Operation;
+import jwhale.model.operations.object.NetworkRemove;
+import jwhale.model.operations.object.ObjectOp;
+
 public class Network implements Item {
 
     private final String networkName;
     private final String driver;
+    private final ObjectOp<NetworkRemove> removerConfig = new NetworkRemove();
 
     public Network(final String name, final String driver) {
         this.networkName = name;
@@ -16,6 +21,11 @@ public class Network implements Item {
     @Override
     public final String getCharacter() {
         return driver;
+    }
+
+    public final Operation remove() {
+        return removerConfig.target(networkName)
+                .configOperation();
     }
 
 }

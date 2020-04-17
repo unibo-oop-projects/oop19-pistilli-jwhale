@@ -13,7 +13,7 @@ import jwhale.model.operations.object.Playback;
  * It represents container entity.
  */
 public final class Container {
-    private final String name;
+    private String name;
     private final String creationTime;
     private String status;
     private final Optional<Map<Integer, Integer>> ports;
@@ -22,11 +22,13 @@ public final class Container {
     private final Volume volume;
     private final Network network;
     private final ObjectOp<ContainerPlayback> playBackConfig;
+    private final ObjectOp<ContainerRemove> removerConfig;
+    private final ObjectOp<ContainerRename> renamerConfig;
 
     private Container(final String name, final String creationTime, final String status,
             final Optional<Map<Integer, Integer>> ports, final Optional<Map<String, String>> env,
             final Image image, final Volume volume, final Network network) {
-        this.name = name;
+        this.name = name.substring(1);
         this.creationTime = creationTime;
         this.status = status;
         this.ports = ports;
@@ -35,9 +37,11 @@ public final class Container {
         this.volume = volume;
         this.network = network;
         playBackConfig = new ContainerPlayback();
+        removerConfig = new ContainerRemove();
+        renamerConfig = new ContainerRename();
     }
 
-    public String getName() {
+    public String getContainerName() {
         return name;
     }
     public String getCreationTime() {
@@ -75,12 +79,14 @@ public final class Container {
     }
 
     public Operation remove() {
-        return new ContainerRemove().target(name)
+        return removerConfig.target(name)
                 .configOperation();
     }
 
+
     public Operation rename(final String newName) {
-        return new ContainerRename().target(name)
+        this.name = newName;
+        return renamerConfig.target(name)
                 .setNewName(newName)
                 .configOperation();
     }

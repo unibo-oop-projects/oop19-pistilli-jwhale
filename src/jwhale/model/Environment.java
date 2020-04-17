@@ -12,6 +12,7 @@ import jwhale.model.operations.list.ImageList;
 import jwhale.model.operations.list.ListOp;
 import jwhale.model.operations.list.NetworkList;
 import jwhale.model.operations.list.VolumeList;
+import jwhale.model.operations.object.Playback;
 
 public final class Environment {
 
@@ -27,6 +28,42 @@ public final class Environment {
         connector = new NetworkConnector(url, port);
         connector.init();
         fetchEnv();
+        imageDelete("ubuntu");
+        images.forEach(e -> System.out.println(e.getName()));
+    }
+
+    public void playBackContainer(final String containerName, final Playback op) throws ConnectionException {
+        final Container container = EnvUtils.searchContainer(containerName, containers);
+        connector.sendRequest(container.playback(op).buildCall());
+    }
+
+    public void removeContainer(final String containerName) throws ConnectionException {
+        final Container target = EnvUtils.searchContainer(containerName, containers);
+        connector.sendRequest(target.remove().buildCall());
+        containers.remove(target);
+    }
+
+    public void renameContainer(final String containerName, final String newName) throws ConnectionException {
+        final Container target = EnvUtils.searchContainer(containerName, containers);
+        connector.sendRequest(target.rename(newName).buildCall());
+    }
+
+    public void removeNetwork(final String networkName) throws ConnectionException {
+        final Network target = EnvUtils.searchItem(networkName, networks);
+        connector.sendRequest(target.remove().buildCall());
+        networks.remove(target);
+    }
+
+    public void removeVolume(final String volumeName) throws ConnectionException {
+        final Volume target = EnvUtils.searchItem(volumeName, volumes);
+        connector.sendRequest(target.remove().buildCall());
+        volumes.remove(target);
+    }
+
+    public void imageDelete(final String imageName) throws ConnectionException {
+        final Image target = EnvUtils.searchItem(imageName, images);
+        connector.sendRequest(target.remove().buildCall());
+        images.remove(target);
     }
 
     private void fetchEnv() throws ConnectionException, 
