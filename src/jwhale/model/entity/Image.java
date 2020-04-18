@@ -26,7 +26,7 @@ public class Image implements Item {
     public final String getFeature() {
         return imageVersion;
     }
-
+    @Override
     public final Operation remove() {
         return removerConfig.target("/" + imageName + ":" + imageVersion)
                 .configOperation();

@@ -1,7 +1,6 @@
 package jwhale.model;
 
 import java.net.http.HttpResponse;
-import jwhale.model.connector.DaemonResponseException;
 
 public class ResponseValidator {
     private static final int DEF_OK = 200;
@@ -11,10 +10,8 @@ public class ResponseValidator {
         this.okStatusCode = okStatusCode;
     }
 
-    public final void validate(final HttpResponse<String> response) throws DaemonResponseException {
-        if (response.statusCode() != okStatusCode) {
-                throw new DaemonResponseException(String.valueOf(response.statusCode()));
-        }
+    public final boolean validate(final HttpResponse<String> response) {
+        return !(response.statusCode() != okStatusCode);
     }
 
 }

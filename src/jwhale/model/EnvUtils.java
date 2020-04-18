@@ -8,11 +8,11 @@ import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-
 import jwhale.model.entity.Container;
 import jwhale.model.entity.Item;
 import jwhale.model.entity.ItemFactory;
 import jwhale.model.entity.ItemFactoryImpl;
+
 
 public final class EnvUtils {
 
@@ -26,6 +26,7 @@ public final class EnvUtils {
 
     public static void trackImages(final String imageResponse, final Set<Item> images) {
         final JsonArray jsonArray = new Gson().fromJson(imageResponse, JsonArray.class);
+        images.clear();
         jsonArray.forEach(e -> {
             final String name = e.getAsJsonObject().get("RepoTags")
                     .getAsJsonArray()
@@ -38,6 +39,7 @@ public final class EnvUtils {
 
     public static void trackVolumes(final String volumeResponse, final Set<Item> volumes) {
         final JsonObject jsonObject = new Gson().fromJson(volumeResponse, JsonObject.class);
+        volumes.clear();
         jsonObject.get("Volumes").getAsJsonArray().forEach(e -> {
             volumes.add(factory.volumeCreate(e.getAsJsonObject().get("Name").getAsString(), 
                     e.getAsJsonObject().get("Mountpoint").getAsString()));
@@ -46,6 +48,7 @@ public final class EnvUtils {
 
     public static void trackContainers(final String containerResponse, final Set<Container> containers,
             final Set<Item> networks, final Set<Item> images, final Set<Item> volumes) {
+        containers.clear();
         final JsonArray jsonArray = new Gson().fromJson(containerResponse, JsonArray.class);
         jsonArray.forEach(e -> {
             final String name = nameParser(e);
@@ -68,6 +71,7 @@ public final class EnvUtils {
 
     public static void trackNetworks(final String networkResponse, final Set<Item> networks) {
         final JsonArray jsonArray = new Gson().fromJson(networkResponse, JsonArray.class);
+        networks.clear();
         jsonArray.forEach(e -> {
             final JsonObject obj = e.getAsJsonObject();
             networks.add(factory

@@ -62,11 +62,18 @@ public final class Container {
         return network;
     }
 
+    public Optional<Map<String, String>> getEnv() {
+        return env;
+    }
+
     public Optional<Map<Integer, Integer>> getPorts() {
         return ports;
     }
-    public void updateStauts(final String status) {
+    public void updateStatus(final String status) {
         this.status = status;
+    }
+    public void updateName(final String name) {
+        this.name = name;
     }
     public Operation playback(final Playback operation) {
         return playBackConfig.target(name)
