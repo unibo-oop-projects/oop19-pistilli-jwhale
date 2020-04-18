@@ -9,6 +9,11 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 
+import jwhale.model.entity.Container;
+import jwhale.model.entity.Item;
+import jwhale.model.entity.ItemFactory;
+import jwhale.model.entity.ItemFactoryImpl;
+
 public final class EnvUtils {
 
     private static Optional<Map<Integer, Integer>> portMapping = Optional.empty();
@@ -27,7 +32,7 @@ public final class EnvUtils {
                     .get(0)
                     .getAsString();
             final String[] out = name.split(":");
-            images.add(factory.imageCreate(out[0], out[1]));
+            images.add(factory.specificImageCreate(out[0], out[1]));
         });
     }
 

@@ -1,5 +1,7 @@
 package jwhale.model.connector;
 
+import java.net.http.HttpResponse;
+
 import jwhale.model.engine.Call;
 
 /**
@@ -24,7 +26,7 @@ public interface Connector {
      * Get response from Docker daemon.
      * @return body as string.
      */
-    String getResponse();
+    HttpResponse<String> getResponse();
     /**
      * Get daemon availability.
      * 

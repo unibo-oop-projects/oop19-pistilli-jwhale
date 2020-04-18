@@ -91,8 +91,8 @@ public class NetworkConnector implements Connector {
         }
     }
     @Override
-    public final String getResponse() {
-        return String.valueOf(this.response.body());
+    public final HttpResponse<String> getResponse() {
+        return this.response;
     }
     @Override
     public final boolean isAvailable() {
