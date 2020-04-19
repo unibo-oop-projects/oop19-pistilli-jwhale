@@ -1,28 +1,20 @@
 package jwhale.model.entity;
 
+import jwhale.model.ItemType;
+
 public class ItemFactoryImpl implements ItemFactory {
 
     @Override
-    public final Item specificImageCreate(final String imageName, final String imageVersion) {
-        return new Image(imageName, imageVersion);
+    public final Item specificItemCreate(final String itemName, final String feature, final ItemType type) {
+        return type.toString().equals("Network") ? new Network(itemName, feature)
+                : (type.toString().equals("Image") ? new Image(itemName, feature) 
+                        : new Volume(itemName, feature));
     }
 
     @Override
-    public final Item latestImageCreate(final String imageName) {
-        return new Image(imageName);
+    public final Item defaultItemCreate(final String itemName, final ItemType type)  {
+        return type.toString().equals("Network") ? new Network(itemName) : new Image(itemName);
     }
 
-    @Override
-    public final Item defaultNetworkCreate(final String networkName) {
-        return new Network(networkName);
-    }
-    @Override
-    public final Item definedNetworkCreate(final String networkName, final String driver) {
-        return new Network(networkName, driver);
-    }
-    @Override
-    public final Item volumeCreate(final String volumeName, final String mountPoint) {
-        return new Volume(volumeName, mountPoint);
-    }
 
 }

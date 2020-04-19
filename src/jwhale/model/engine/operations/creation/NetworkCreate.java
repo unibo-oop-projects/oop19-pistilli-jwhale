@@ -1,10 +1,8 @@
 package jwhale.model.engine.operations.creation;
 
 import com.google.gson.JsonObject;
-
 import jwhale.model.engine.EndPoint;
 import jwhale.model.engine.Method;
-import jwhale.model.entity.NetworkDriver;
 /**
  * Network creation operation configurator.
  */
@@ -30,9 +28,9 @@ public final class NetworkCreate extends AbstractCreationalOpImpl<NetworkCreate>
      * @param driver
      * @return itself
      */
-    public NetworkCreate setDriver(final NetworkDriver driver) {
-        bodyRequest.addProperty(DRIVER, driver.toString());
-        System.out.println(bodyRequest);
+    public NetworkCreate setDriver(final String driver) {
+        bodyRequest.addProperty(DRIVER, driver);
+        getOperation().setBodyRequest(bodyRequest.toString());
         return this;
     }
 }

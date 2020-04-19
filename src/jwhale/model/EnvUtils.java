@@ -33,7 +33,7 @@ public final class EnvUtils {
                     .get(0)
                     .getAsString();
             final String[] out = name.split(":");
-            images.add(factory.specificImageCreate(out[0], out[1]));
+            images.add(factory.specificItemCreate(out[0], out[1], ItemType.IMAGE));
         });
     }
 
@@ -41,8 +41,8 @@ public final class EnvUtils {
         final JsonObject jsonObject = new Gson().fromJson(volumeResponse, JsonObject.class);
         volumes.clear();
         jsonObject.get("Volumes").getAsJsonArray().forEach(e -> {
-            volumes.add(factory.volumeCreate(e.getAsJsonObject().get("Name").getAsString(), 
-                    e.getAsJsonObject().get("Mountpoint").getAsString()));
+            volumes.add(factory.specificItemCreate(e.getAsJsonObject().get("Name").getAsString(), 
+                    e.getAsJsonObject().get("Mountpoint").getAsString(), ItemType.VOLUME));
         });
     }
 
@@ -75,8 +75,8 @@ public final class EnvUtils {
         jsonArray.forEach(e -> {
             final JsonObject obj = e.getAsJsonObject();
             networks.add(factory
-                    .definedNetworkCreate(obj.getAsJsonObject().get("Name").getAsString(), 
-                            obj.getAsJsonObject().get("Driver").getAsString()));
+                    .specificItemCreate(obj.getAsJsonObject().get("Name").getAsString(), 
+                            obj.getAsJsonObject().get("Driver").getAsString(), ItemType.NETWORK));
         });
     }
 

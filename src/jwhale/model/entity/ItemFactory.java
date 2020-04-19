@@ -1,14 +1,10 @@
 package jwhale.model.entity;
 
+import jwhale.model.ItemType;
+
 public interface ItemFactory {
 
-    Item specificImageCreate(String imageName, String imageVersion);
+    Item specificItemCreate(String itemName, String feature, ItemType type);
 
-    Item latestImageCreate(String imageName);
-
-    Item defaultNetworkCreate(String networkName);
-
-    Item definedNetworkCreate(String networkName, String driver);
-
-    Item volumeCreate(String volumeName, String mountPoint);
+    Item defaultItemCreate(String itemName, ItemType type);
 }

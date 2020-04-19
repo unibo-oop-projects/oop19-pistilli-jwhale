@@ -1,7 +1,7 @@
 package jwhale.model;
 
+import java.net.http.HttpResponse;
 import java.util.Set;
-
 import jwhale.model.connector.ConnectionException;
 import jwhale.model.connector.Connector;
 import jwhale.model.connector.DaemonResponseException;
@@ -13,6 +13,7 @@ import jwhale.model.entity.Item;
 import jwhale.model.entity.ItemFactory;
 import jwhale.model.entity.ItemFactoryImpl;
 import jwhale.model.entity.Network;
+import jwhale.model.entity.Volume;
 
 public class ItemHandler {
 
@@ -32,6 +33,8 @@ public class ItemHandler {
     DaemonResponseException {
         if (!set.stream().anyMatch(e -> e instanceof Image)) {
             v.setStatusCode(OP_CODE);
+        } else {
+            v.setStatusCode(DEF_CREATION);
         }
         connector.sendRequest(name.remove().buildCall());
         if (v.validate(connector.getResponse())) {
@@ -43,56 +46,61 @@ public class ItemHandler {
 
     public final void createOperation(final String itemName, final ItemType t, final Set<Item> set) 
             throws ConnectionException, DaemonResponseException {
-        final Item item = t.toString().equals("Network") ? factory.defaultNetworkCreate(itemName) 
-                        : (t.toString().equals("Image") ? factory.latestImageCreate(itemName) 
-                                : factory.volumeCreate(itemName, getMountPoint(itemName)));
+        final Item item = factory.defaultItemCreate(itemName, t);
         if (item instanceof Network) {
-            netCreateSupport(set, item);
-        } else if (item instanceof Image) {
-            imagePullSupport(set, item);
+            v.setStatusCode(ALT_CREATION);
+            connector.sendRequest(new NetworkCreate().create(item.getName())
+                    .configOperation()
+                    .buildCall());
         } else {
-            volumeCreateSupport(set, item);
+            v.setStatusCode(DEF_CREATION);
+            connector.sendRequest(new ImagePull().create(item.getName())
+                    .configOperation()
+                    .buildCall());
         }
+        itemCreateSupport(connector.getResponse(), set, item);
+    }
+
+    public final void createOperation(final String itemName, final String feature, final ItemType t, final Set<Item> set) 
+            throws ConnectionException, DaemonResponseException {
+        final Item item = factory.specificItemCreate(itemName, feature, t);
+        if (item instanceof Network) {
+            v.setStatusCode(ALT_CREATION);
+            connector.sendRequest(new NetworkCreate().create(item.getName())
+                    .setDriver(item.getFeature())
+                    .configOperation()
+                    .buildCall());
+            System.out.println(connector.getResponse().body());
+        } else if (item instanceof Volume) {
+            v.setStatusCode(ALT_CREATION);
+            connector.sendRequest(new VolumeCreate().create(item.getName())
+                    .configOperation()
+                    .buildCall());
+        } else {
+            v.setStatusCode(DEF_CREATION);
+            connector.sendRequest(new ImagePull().create(item.getName())
+                    .setVersion(item.getFeature())
+                    .configOperation()
+                    .buildCall());
+        }
+        itemCreateSupport(connector.getResponse(), set, item);
     }
 
     public final void setDefMountPoint(final String def) {
         this.defMountPoint = def;
     }
 
-    private String getMountPoint(final String name) {
+    public final String getMountPointPath(final String name) {
         return defMountPoint.replace("/data/", "/" + name + "/");
     }
 
-    private void netCreateSupport(final Set<Item> set, final Item item) throws ConnectionException, 
-    DaemonResponseException {
-        v.setStatusCode(ALT_CREATION);
-        connector.sendRequest(new NetworkCreate().create(item.getName()).configOperation().buildCall());
-        if (v.validate(connector.getResponse())) {
-            set.add(factory.defaultNetworkCreate(item.getName()));
+    private void itemCreateSupport(final HttpResponse<String> res, final Set<Item> set, final Item item) 
+            throws ConnectionException, DaemonResponseException {
+        if (v.validate(res)) {
+            set.add(item);
         } else {
-            throw new DaemonResponseException(String.valueOf(connector.getResponse().statusCode()));
+            throw new DaemonResponseException(String.valueOf(res.statusCode()));
         }
     }
 
-    private void imagePullSupport(final Set<Item> set, final Item item) throws ConnectionException, 
-    DaemonResponseException {
-        v.setStatusCode(DEF_CREATION);
-        connector.sendRequest(new ImagePull().create(item.getName()).configOperation().buildCall());
-        if (v.validate(connector.getResponse())) {
-            set.add(factory.volumeCreate(item.getName(), defMountPoint));
-        } else {
-            throw new DaemonResponseException(String.valueOf(connector.getResponse().statusCode()));
-        }
-    }
-
-    private void volumeCreateSupport(final Set<Item> set, final Item item) throws ConnectionException, 
-    DaemonResponseException {
-        v.setStatusCode(ALT_CREATION);
-        connector.sendRequest(new VolumeCreate().create(item.getName()).configOperation().buildCall());
-        if (v.validate(connector.getResponse())) {
-            set.add(factory.latestImageCreate(item.getName()));
-        } else {
-            throw new DaemonResponseException(String.valueOf(connector.getResponse().statusCode()));
-        }
-    }
 }

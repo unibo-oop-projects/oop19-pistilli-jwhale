@@ -8,22 +8,15 @@ import jwhale.model.connector.Connector;
 import jwhale.model.connector.DaemonResponseException;
 import jwhale.model.connector.NetworkConnector;
 import jwhale.model.engine.operations.creation.ImageBuild;
-import jwhale.model.engine.operations.creation.ImagePull;
-import jwhale.model.engine.operations.creation.NetworkCreate;
-import jwhale.model.engine.operations.creation.VolumeCreate;
 import jwhale.model.engine.operations.list.ContainerList;
 import jwhale.model.engine.operations.list.ImageList;
 import jwhale.model.engine.operations.list.NetworkList;
 import jwhale.model.engine.operations.list.VolumeList;
 import jwhale.model.engine.operations.object.Playback;
 import jwhale.model.entity.Container;
-import jwhale.model.entity.Image;
 import jwhale.model.entity.Item;
 import jwhale.model.entity.ItemFactory;
 import jwhale.model.entity.ItemFactoryImpl;
-import jwhale.model.entity.Network;
-import jwhale.model.entity.NetworkDriver;
-import jwhale.model.entity.Volume;
 
 public final class Environment {
     private static final int LIST_CODE = 200;
@@ -68,47 +61,31 @@ public final class Environment {
 
     public void removeItem(final String itemName, final ItemType t) throws ConnectionException, 
     DaemonResponseException {
-        Set<Item> set = t.toString().equals("Network") ? networks : (t.toString().equals("Image") ? images : volumes);
+        final Set<Item> set = t.toString().equals("Network") ? networks 
+                : (t.toString().equals("Image") ? images : volumes);
         final Item target = EnvUtils.searchItem(itemName, set);
         itemHandler.removeOperation(target, set);
     }
 
     public void createItem(final String itemName, final ItemType t) throws ConnectionException, 
     DaemonResponseException {
-        Set<Item> set = t.toString().equals("Network") ? networks : (t.toString().equals("Image") ? images : volumes);
+        final Set<Item> set = t.toString().equals("Network") ? networks : images;
         itemHandler.createOperation(itemName, t, set);
     }
-//
-//    public void createNetwork(final String networkName, final NetworkDriver driver) throws ConnectionException {
-//        connector.sendRequest(new NetworkCreate().create(networkName).setDriver(driver)
-//                .configOperation().buildCall());
-//        networks.add(factory.definedNetworkCreate(networkName, driver.toString()));
-//    }
-//
-//    public void createVolume(final String volumeName) throws ConnectionException {
-//        connector.sendRequest(new VolumeCreate().create(volumeName)
-//                .configOperation().buildCall());
-//        volumes.add(factory.volumeCreate(volumeName, getMountPoint(volumeName)));
-//    }
-//
-//    public void imagePull(final String imageName) throws ConnectionException {
-//        connector.sendRequest(new ImagePull().create(imageName)
-//                .configOperation().buildCall());
-//        images.add(factory.latestImageCreate("imageName"));
-//    }
-//
-//    public void imagePull(final String imageName, final String version) throws ConnectionException {
-//        connector.sendRequest(new ImagePull().create(imageName).setVersion(version)
-//                .configOperation().buildCall());
-//        images.add(factory.specificImageCreate(imageName, version));
-//    }
-//
-//    public void imageBuild(final String tag, final String archivePath) throws ConnectionException, 
-//    IOException {
-//        connector.sendRequest(new ImageBuild().create(tag).getArchive(archivePath)
-//                .configOperation().buildCall());
-//        images.add(factory.latestImageCreate(tag));
-//    }
+
+    public void createItem(final String itemName, final String feature, final ItemType t) throws ConnectionException, 
+    DaemonResponseException {
+        final Set<Item> set = t.toString().equals("Network") ? networks 
+                : (t.toString().equals("Image") ? images : volumes);
+        itemHandler.createOperation(itemName, feature, t, set);
+    }
+
+    public void imageBuild(final String tag, final String archivePath) throws ConnectionException, 
+    IOException {
+        connector.sendRequest(new ImageBuild().create(tag).getArchive(archivePath)
+                .configOperation().buildCall());
+        images.add(factory.defaultItemCreate(tag, ItemType.IMAGE));
+    }
 
     private void fetchEnv() throws ConnectionException, DaemonResponseException {
         v.setStatusCode(LIST_CODE);

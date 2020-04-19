@@ -11,7 +11,7 @@ public class ResponseValidator {
     }
 
     public final boolean validate(final HttpResponse<String> response) {
-        return !(response.statusCode() != okStatusCode);
+        return response.statusCode() == okStatusCode;
     }
 
 }
