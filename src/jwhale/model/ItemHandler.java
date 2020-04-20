@@ -4,6 +4,8 @@ import java.io.IOException;
 import java.net.http.HttpResponse;
 import java.util.HashSet;
 import java.util.Set;
+
+import jwhale.commons.ItemType;
 import jwhale.model.connector.ConnectionException;
 import jwhale.model.connector.Connector;
 import jwhale.model.connector.DaemonResponseException;

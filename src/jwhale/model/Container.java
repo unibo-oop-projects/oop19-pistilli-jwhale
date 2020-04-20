@@ -151,8 +151,7 @@ public final class Container {
         }
 
         public final Builder addPorts(final Integer privatePort, final Integer publicPort) {
-            this.ports.ifPresentOrElse(e -> e.put(privatePort, privatePort), 
-                    () -> {
+            this.ports.ifPresentOrElse(e -> e.put(privatePort, privatePort),  () -> {
                         ports = Optional.of(new HashMap<>());
                         ports.get().put(privatePort, publicPort);
                     });

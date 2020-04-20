@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.util.Collections;
 import java.util.Set;
 
+import jwhale.commons.ItemType;
 import jwhale.model.Container.Builder;
 import jwhale.model.connector.ConnectionException;
 import jwhale.model.connector.Connector;
@@ -82,5 +83,6 @@ public final class Environment {
         validator.validate(connector.getResponse());
         EnvUtils.trackContainers(connector.getResponse().body(), containers, networks, images, volumes);
         builder = new Container.Builder(networks, volumes, images);
+        itemHandler.setDefMountPoint(EnvUtils.searchItem("data", volumes).getFeature());
     }
 }
