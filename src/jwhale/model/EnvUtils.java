@@ -8,10 +8,6 @@ import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import jwhale.model.entity.Container;
-import jwhale.model.entity.Item;
-import jwhale.model.entity.ItemFactory;
-import jwhale.model.entity.ItemFactoryImpl;
 
 
 public final class EnvUtils {
@@ -48,30 +44,24 @@ public final class EnvUtils {
 
     public static void trackContainers(final String containerResponse, final Set<Container> containers,
             final Set<Item> networks, final Set<Item> images, final Set<Item> volumes) {
-        containers.clear();
         final JsonArray jsonArray = new Gson().fromJson(containerResponse, JsonArray.class);
         jsonArray.forEach(e -> {
-            final String name = nameParser(e);
-            final String image = imageNameParser(e);
-            final long creationTime = creationTimeParser(e);
             final JsonArray ports = portsParser(e);
-            final String status = statusParser(e);
-            final String network = networkParser(e);
-            final String volume = volumeParser(e);
             portMap(ports);
-            containers.add(new Container.Builder(name, creationTime)
-                    .setStatus(status)
+            containers.add(new Container.Builder(networks, volumes, images)
+                    .setName(nameParser(e))
+                    .setStatus(statusParser(e))
+                    .setCreationTime(creationTimeParser(e))
                     .setPorts(portMapping)
-                    .setImage(searchItem(image, images))
-                    .setNetwork(searchItem(network, networks))
-                    .setVolume(searchItem(volume, volumes))
+                    .setImage(imageNameParser(e))
+                    .setNetwork(networkParser(e))
+                    .setVolume(volumeParser(e))
                     .build());
         });
     }
 
     public static void trackNetworks(final String networkResponse, final Set<Item> networks) {
         final JsonArray jsonArray = new Gson().fromJson(networkResponse, JsonArray.class);
-        networks.clear();
         jsonArray.forEach(e -> {
             final JsonObject obj = e.getAsJsonObject();
             networks.add(factory
@@ -85,10 +75,6 @@ public final class EnvUtils {
         return (T) set.stream().filter(e -> e.getName().equals(name)).findFirst().get();
     }
 
-    public static Container searchContainer(final String name, final Set<Container> containers) {
-        return containers.stream().filter(e -> e.getContainerName().equals(name)).findFirst().get();
-    }
-
     private static String optionalJsonField(final JsonObject obj, final String memberName) {
         return obj.get(memberName).getAsString();
     }
@@ -97,8 +83,8 @@ public final class EnvUtils {
         if (array.size() != 0) {
             portMapping = Optional.of(new HashMap<>());
             array.forEach(f -> {
-                portMapping.get().put(Integer.parseInt(optionalJsonField(f.getAsJsonObject(), 
-                        "PrivatePort")), Integer.parseInt(optionalJsonField(f.getAsJsonObject(), "PublicPort")));
+                portMapping.get().put(Integer.parseInt(optionalJsonField(f.getAsJsonObject(), "PrivatePort")), 
+                        Integer.parseInt(optionalJsonField(f.getAsJsonObject(), "PublicPort")));
             });
         }
     }
@@ -111,8 +97,8 @@ public final class EnvUtils {
         return element.getAsJsonObject().get("Image").getAsString();
     }
 
-    private static long creationTimeParser(final JsonElement element) {
-        return element.getAsJsonObject().get("Created").getAsLong();
+    private static String creationTimeParser(final JsonElement element) {
+        return element.getAsJsonObject().get("Created").getAsString();
     }
 
     private static JsonArray portsParser(final JsonElement element) {
@@ -120,7 +106,7 @@ public final class EnvUtils {
     }
 
     private static String statusParser(final JsonElement element) {
-        return element.getAsJsonObject().get("Status").getAsString();
+        return element.getAsJsonObject().get("Status").getAsString().split(" ")[0];
     }
 
     private static String networkParser(final JsonElement element) {

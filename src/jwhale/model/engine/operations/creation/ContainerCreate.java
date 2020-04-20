@@ -13,7 +13,6 @@ public final class ContainerCreate extends AbstractCreationalOpImpl<ContainerCre
     private static final String NAME = "name";
     private static final String EXT_STORAGE = "volume";
     private final JsonObject body = new JsonObject();
-    private final JsonArray env = new JsonArray();
     private final JsonObject exposedPorts = new JsonObject();
     private final JsonObject hostConfig = new JsonObject();
     private String imageName;
@@ -40,25 +39,13 @@ public final class ContainerCreate extends AbstractCreationalOpImpl<ContainerCre
         return this;
     }
     /**
-     * Sets environment variable.
-     * @param key Variable's name.
-     * @param value Variable's value.
-     * @return itself
-     */
-    public ContainerCreate setEnv(final String key, final String value) {
-        body.get(CreationParam.ENV.getParam()).getAsJsonArray().add(key + "=" + value);
-        updateBody();
-        return this;
-    }
-    /**
      * Exposes local port, mapping it to one of the host.
      * @param localPort Container port
      * @param hostPort Host port
      * @param protocol Network protocol (TCP/UDP).
      * @return itself
      */
-    public ContainerCreate exposePort(final String localPort, final String hostPort, 
-            final String protocol) {
+    public ContainerCreate exposePort(final String localPort, final String hostPort, final String protocol) {
         body.get(CreationParam.EXP.getParam()).getAsJsonObject()
             .add(localPort, new JsonObject());
         this.getBindSection().getAsJsonObject()
@@ -86,15 +73,14 @@ public final class ContainerCreate extends AbstractCreationalOpImpl<ContainerCre
      */
     public ContainerCreate setVolume(final String target, final String volume) {
         body.get(CreationParam.HOST_CONF.getParam())
-        .getAsJsonObject()
-        .add(CreationParam.VOLUMES.getParam(), getMountArray(target, volume));
+            .getAsJsonObject()
+            .add(CreationParam.VOLUMES.getParam(), getMountArray(target, volume));
         updateBody();
         return this;
     }
     private void init() {
         getOperation().setLastParam(LAST);
         body.addProperty("Image", imageName);
-        body.add(CreationParam.ENV.getParam(), env);
         body.add(CreationParam.EXP.getParam(), exposedPorts);
         body.add(CreationParam.HOST_CONF.getParam(), hostConfig);
         body.get(CreationParam.HOST_CONF.getParam())

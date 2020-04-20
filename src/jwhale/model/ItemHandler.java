@@ -1,19 +1,16 @@
 package jwhale.model;
 
+import java.io.IOException;
 import java.net.http.HttpResponse;
+import java.util.HashSet;
 import java.util.Set;
 import jwhale.model.connector.ConnectionException;
 import jwhale.model.connector.Connector;
 import jwhale.model.connector.DaemonResponseException;
+import jwhale.model.engine.operations.creation.ImageBuild;
 import jwhale.model.engine.operations.creation.ImagePull;
 import jwhale.model.engine.operations.creation.NetworkCreate;
 import jwhale.model.engine.operations.creation.VolumeCreate;
-import jwhale.model.entity.Image;
-import jwhale.model.entity.Item;
-import jwhale.model.entity.ItemFactory;
-import jwhale.model.entity.ItemFactoryImpl;
-import jwhale.model.entity.Network;
-import jwhale.model.entity.Volume;
 
 public class ItemHandler {
 
@@ -23,31 +20,39 @@ public class ItemHandler {
     private final Connector connector;
     private final ResponseValidator v = new ResponseValidator();
     private final ItemFactory factory = new ItemFactoryImpl();
+    private final Set<Item> networks = new HashSet<>();
+    private final Set<Item> images = new HashSet<>();
+    private final Set<Item> volumes = new HashSet<>();
     private String defMountPoint;
 
     public ItemHandler(final Connector connector) {
         this.connector = connector;
     }
 
-    public final void removeOperation(final Item name, final Set<Item> set) throws ConnectionException, 
+    public final Set<Item> getSet(final ItemType type) {
+        return type.toString().equals("Network") ? networks 
+                : (type.toString().equals("Image") ? images : volumes); 
+    }
+
+    public final void removeOperation(final String itemName, final ItemType t) throws ConnectionException, 
     DaemonResponseException {
-        if (!set.stream().anyMatch(e -> e instanceof Image)) {
-            v.setStatusCode(OP_CODE);
-        } else {
-            v.setStatusCode(DEF_CREATION);
-        }
-        connector.sendRequest(name.remove().buildCall());
+        final Set<Item> set = t.toString().equals("Network") ? networks 
+                : (t.toString().equals("Image") ? images : volumes);
+        final Item target = EnvUtils.searchItem(itemName, set);
+        v.setStatusCode(t.toString().equals("Image") ? DEF_CREATION : OP_CODE);
+        connector.sendRequest(target.remove().buildCall());
         if (v.validate(connector.getResponse())) {
-            set.remove(name);
+            set.remove(target);
         } else {
             throw new DaemonResponseException(String.valueOf(connector.getResponse().statusCode()));
         }
     }
 
-    public final void createOperation(final String itemName, final ItemType t, final Set<Item> set) 
+    public final void createOperation(final String itemName, final ItemType t) 
             throws ConnectionException, DaemonResponseException {
-        final Item item = factory.defaultItemCreate(itemName, t);
-        if (item instanceof Network) {
+        Item item = factory.defaultItemCreate(itemName, t);
+        final Set<Item> set = t.toString().equals("Network") ? networks : images;
+        if (t.toString().equals("Network")) {
             v.setStatusCode(ALT_CREATION);
             connector.sendRequest(new NetworkCreate().create(item.getName())
                     .configOperation()
@@ -61,16 +66,17 @@ public class ItemHandler {
         itemCreateSupport(connector.getResponse(), set, item);
     }
 
-    public final void createOperation(final String itemName, final String feature, final ItemType t, final Set<Item> set) 
+    public final void createOperation(final String itemName, final String feature, final ItemType t) 
             throws ConnectionException, DaemonResponseException {
         final Item item = factory.specificItemCreate(itemName, feature, t);
+        final Set<Item> set = t.toString().equals("Network") ? networks 
+                : (t.toString().equals("Image") ? images : volumes);
         if (item instanceof Network) {
             v.setStatusCode(ALT_CREATION);
             connector.sendRequest(new NetworkCreate().create(item.getName())
                     .setDriver(item.getFeature())
                     .configOperation()
                     .buildCall());
-            System.out.println(connector.getResponse().body());
         } else if (item instanceof Volume) {
             v.setStatusCode(ALT_CREATION);
             connector.sendRequest(new VolumeCreate().create(item.getName())
@@ -84,6 +90,18 @@ public class ItemHandler {
                     .buildCall());
         }
         itemCreateSupport(connector.getResponse(), set, item);
+    }
+
+    public final void imageBuild(final String tag, final String archivePath) throws ConnectionException, 
+    IOException, DaemonResponseException {
+        v.setStatusCode(DEF_CREATION);
+        connector.sendRequest(new ImageBuild().create(tag).getArchive(archivePath)
+                .configOperation().buildCall());
+        if (v.validate(connector.getResponse())) {
+            images.add(factory.defaultItemCreate(tag, ItemType.IMAGE));
+        } else {
+            throw new DaemonResponseException(String.valueOf(connector.getResponse().statusCode()));
+        }
     }
 
     public final void setDefMountPoint(final String def) {

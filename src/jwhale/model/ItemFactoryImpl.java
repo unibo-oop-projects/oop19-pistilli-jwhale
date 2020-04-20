@@ -1,6 +1,4 @@
-package jwhale.model.entity;
-
-import jwhale.model.ItemType;
+package jwhale.model;
 
 public class ItemFactoryImpl implements ItemFactory {
 

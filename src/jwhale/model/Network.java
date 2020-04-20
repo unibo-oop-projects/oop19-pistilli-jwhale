@@ -1,4 +1,4 @@
-package jwhale.model.entity;
+package jwhale.model;
 
 import jwhale.model.engine.Operation;
 import jwhale.model.engine.operations.object.NetworkRemove;

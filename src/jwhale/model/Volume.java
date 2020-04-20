@@ -1,4 +1,4 @@
-package jwhale.model.entity;
+package jwhale.model;
 
 import jwhale.model.engine.Operation;
 import jwhale.model.engine.operations.object.ObjectOp;
@@ -22,7 +22,7 @@ public class Volume implements Item {
     public final String getFeature() {
         return mountPoint;
     }
-
+    @Override
     public final Operation remove() {
         return removerConfig.target(volumeName)
                 .configOperation();

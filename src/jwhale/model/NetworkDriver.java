@@ -1,4 +1,4 @@
-package jwhale.model.entity;
+package jwhale.model;
 /**
  * Constants for network types.
  * 
