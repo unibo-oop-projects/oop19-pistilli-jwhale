@@ -1,9 +1,7 @@
 package jwhale.model;
 
-import java.io.IOException;
 import java.util.Collections;
 import java.util.Set;
-
 import jwhale.commons.ItemType;
 import jwhale.model.Container.Builder;
 import jwhale.model.connector.ConnectionException;
@@ -30,7 +28,7 @@ public final class Environment {
 
 
     public Environment(final String url, final String port, final String name) throws ConnectionException, 
-    DaemonResponseException, IOException {
+    DaemonResponseException {
         connector = new NetworkConnector(url, port);
         connector.init();
         this.name = name;
@@ -63,6 +61,10 @@ public final class Environment {
 
     public Builder getContainerBuilder() {
         return builder;
+    }
+
+    public void cleanBuilder() {
+        builder = new Container.Builder(networks, volumes, images);
     }
     private void fetchEnv() throws ConnectionException, DaemonResponseException {
         validator.setStatusCode(LIST_CODE);

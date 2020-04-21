@@ -86,7 +86,7 @@ public final class Container {
                 .configOperation();
     }
 
-    protected Operation push() {
+    public Operation push() {
         final ContainerCreate o = new ContainerCreate()
               .create(image.getName())
               .setName(name)

@@ -17,16 +17,23 @@ import jwhale.model.engine.operations.object.Playback;
 
 public class EnvController {
 
+    private final String name;
+    private final Environment env;
     private final ItemHandler itemHandler;
     private final ContainerHandler containerHandler;
     private final Builder containerBuilder;
 
     public EnvController(final Environment env) {
+        this.env = env;
+        this.name = env.getEnvName();
         itemHandler = env.getItemHandler();
         containerHandler = env.getContainerHandler();
         containerBuilder = env.getContainerBuilder();
     }
 
+    public final String getControllerName() {
+        return name;
+    }
     public final Set<Container> getContainers() {
         return Collections.unmodifiableSet(containerHandler.getContainers());
     }
@@ -97,5 +104,6 @@ public class EnvController {
     public final void pushContainer() throws ConnectionException {
         containerBuilder.setCreationTime(String.valueOf(Instant.now().getEpochSecond()));
         containerHandler.pushContainer(containerBuilder.build());
+        env.cleanBuilder();
     }
 }

@@ -19,6 +19,8 @@ public class ItemHandler {
     private static final int OP_CODE = 204;
     private static final int DEF_CREATION = 200;
     private static final int ALT_CREATION = 201;
+    private static final String NETWORK = "Network";
+    private static final String IMAGE = "Image";
     private final Connector connector;
     private final ResponseValidator v = new ResponseValidator();
     private final ItemFactory factory = new ItemFactoryImpl();
@@ -32,16 +34,16 @@ public class ItemHandler {
     }
 
     public final Set<Item> getSet(final ItemType type) {
-        return type.toString().equals("Network") ? networks 
-                : (type.toString().equals("Image") ? images : volumes); 
+        return type.toString().equals(NETWORK) ? networks 
+                : (type.toString().equals(IMAGE) ? images : volumes); 
     }
 
     public final void removeOperation(final String itemName, final ItemType t) throws ConnectionException, 
     DaemonResponseException {
-        final Set<Item> set = t.toString().equals("Network") ? networks 
-                : (t.toString().equals("Image") ? images : volumes);
+        final Set<Item> set = t.toString().equals(NETWORK) ? networks 
+                : (t.toString().equals(IMAGE) ? images : volumes);
         final Item target = EnvUtils.searchItem(itemName, set);
-        v.setStatusCode(t.toString().equals("Image") ? DEF_CREATION : OP_CODE);
+        v.setStatusCode(t.toString().equals(IMAGE) ? DEF_CREATION : OP_CODE);
         connector.sendRequest(target.remove().buildCall());
         if (v.validate(connector.getResponse())) {
             set.remove(target);
@@ -52,9 +54,9 @@ public class ItemHandler {
 
     public final void createOperation(final String itemName, final ItemType t) 
             throws ConnectionException, DaemonResponseException {
-        Item item = factory.defaultItemCreate(itemName, t);
-        final Set<Item> set = t.toString().equals("Network") ? networks : images;
-        if (t.toString().equals("Network")) {
+        final Item item = factory.defaultItemCreate(itemName, t);
+        final Set<Item> set = t.toString().equals(NETWORK) ? networks : images;
+        if (t.toString().equals(NETWORK)) {
             v.setStatusCode(ALT_CREATION);
             connector.sendRequest(new NetworkCreate().create(item.getName())
                     .configOperation()
@@ -71,8 +73,8 @@ public class ItemHandler {
     public final void createOperation(final String itemName, final String feature, final ItemType t) 
             throws ConnectionException, DaemonResponseException {
         final Item item = factory.specificItemCreate(itemName, feature, t);
-        final Set<Item> set = t.toString().equals("Network") ? networks 
-                : (t.toString().equals("Image") ? images : volumes);
+        final Set<Item> set = t.toString().equals(NETWORK) ? networks 
+                : (t.toString().equals(IMAGE) ? images : volumes);
         if (item instanceof Network) {
             v.setStatusCode(ALT_CREATION);
             connector.sendRequest(new NetworkCreate().create(item.getName())

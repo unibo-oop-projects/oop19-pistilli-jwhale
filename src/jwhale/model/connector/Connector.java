@@ -14,7 +14,7 @@ public interface Connector {
      * @throws ConnectionException
      * @throws DaemonResponseException
      */
-    void init()throws ConnectionException, DaemonResponseException;
+    void init() throws ConnectionException, DaemonResponseException;
     /**
      * Send a request to Docker daemon.
      * 

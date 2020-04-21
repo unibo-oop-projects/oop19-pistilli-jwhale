@@ -1,17 +1,14 @@
 package jwhale.model;
 
-import java.io.IOException;
-import java.util.List;
-
 import jwhale.model.connector.ConnectionException;
 import jwhale.model.connector.DaemonResponseException;
 
 public interface Model {
 
     void createEnv(String url, String port, String name) 
-            throws ConnectionException, DaemonResponseException, IOException;
+            throws ConnectionException, DaemonResponseException;
 
-    List<Environment> getEnvs();
+    void removeEnv(String envName);
 
     Environment getEnv(String envName);
 

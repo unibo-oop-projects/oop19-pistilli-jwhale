@@ -1,26 +1,23 @@
 package jwhale.model;
 
-import java.io.IOException;
-import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
-
 import jwhale.model.connector.ConnectionException;
 import jwhale.model.connector.DaemonResponseException;
 
 public class ModelImpl implements Model {
 
-    private List<Environment> envs = new LinkedList<>();
+    private final List<Environment> envs = new LinkedList<>();
 
     @Override
     public final void createEnv(final String url, final String port, final String name) 
-            throws ConnectionException, DaemonResponseException, IOException {
+            throws ConnectionException, DaemonResponseException {
         envs.add(new Environment(url, port, name));
     }
 
     @Override
-    public final List<Environment> getEnvs() {
-       return Collections.unmodifiableList(envs);
+    public final void removeEnv(final String envName) {
+        envs.remove(getEnv(envName));
     }
 
     @Override
@@ -30,5 +27,4 @@ public class ModelImpl implements Model {
                 .findFirst()
                 .orElse(null);
     }
-
 }
