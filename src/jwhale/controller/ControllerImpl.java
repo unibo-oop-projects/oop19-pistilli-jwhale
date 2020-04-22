@@ -1,6 +1,8 @@
 package jwhale.controller;
 
+import java.io.File;
 import java.io.IOException;
+import java.io.PrintWriter;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.Collections;
@@ -9,13 +11,14 @@ import java.util.List;
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import jwhale.model.Model;
 import jwhale.model.connector.ConnectionException;
 import jwhale.model.connector.DaemonResponseException;
 
 public class ControllerImpl implements Controller {
 
-    private static final String SAVED_PATH = "./res/data.json";
+    private static final String DATA = "data.json";
     private static final String URL = "url";
     private static final String PORT = "port";
     private static final String NAME = "name";
@@ -47,25 +50,23 @@ public class ControllerImpl implements Controller {
     @Override
     public final void loadEnv(final String url, final String port, final String name) 
             throws ConnectionException, DaemonResponseException, IOException {
-        if (envControllers.stream().findFirst().filter(e -> e.getControllerName().equals(name)).isPresent()) {
-            model.createEnv(url, port, name);
-            envControllers.add(new EnvController(model.getEnv(name)));
-            final JsonObject newEnv = new JsonObject();
-            newEnv.addProperty(URL, url);
-            newEnv.addProperty(PORT, port);
-            newEnv.addProperty(NAME, name);
-            savedEnvs.getAsJsonArray().add(newEnv);
-            updateEnvsFile();
-        }
+        model.createEnv(url, port, name);
+        envControllers.add(new EnvController(model.getEnv(name)));
+        final JsonObject newEnv = new JsonObject();
+        newEnv.addProperty(URL, url);
+        newEnv.addProperty(PORT, port);
+        newEnv.addProperty(NAME, name);
+        loadableEnvs.add(new EnvPreView(url, port, name));
+        savedEnvs.getAsJsonArray().add(newEnv);
+        updateEnvsFile();
     }
+
 
     @Override
     public final void removeEnv(final String envName) throws IOException {
-        if (envControllers.stream().findFirst().filter(e -> e.getControllerName().equals(envName)).isPresent()) {
-            model.removeEnv(envName);
-            envControllers.removeIf(f -> f.getControllerName().equals(envName));
-        }
-        removeFromEnvsFile(envName);
+        model.removeEnv(envName);
+        envControllers.removeIf(f -> f.getControllerName().equals(envName));
+        removeFromEnvsArray(envName);
         loadableEnvs.removeIf(f -> f.getName().equals(envName));
         updateEnvsFile();
     }
@@ -76,8 +77,9 @@ public class ControllerImpl implements Controller {
     }
 
     private void getEnvsFromFile() throws IOException {
-        final String content = Files.readString(Paths.get(SAVED_PATH));
-        if (!content.isEmpty()) {
+        final JsonArray content = new JsonParser().parse(fromInputStream()).getAsJsonArray();
+        System.out.println(content.size());
+        if (!content.isJsonNull()) {
             savedEnvs = parser.fromJson(content, JsonArray.class); 
             savedEnvs.forEach(e -> {
                 loadableEnvs.add(new EnvPreView(e.getAsJsonObject().get("url").getAsString(), 
@@ -88,16 +90,25 @@ public class ControllerImpl implements Controller {
     }
 
     private void updateEnvsFile() throws IOException {
-        Files.write(Paths.get(SAVED_PATH), parser.toJson(savedEnvs).getBytes());
+        Files.write(Paths.get(DATA), parser.toJson(savedEnvs).getBytes());
     }
 
-    private void removeFromEnvsFile(final String toRemoveName) {
-        final JsonArray copy = savedEnvs.deepCopy();
-        copy.forEach(e -> {
+    private void removeFromEnvsArray(final String toRemoveName) {
+        savedEnvs.deepCopy().forEach(e -> {
             if (e.getAsJsonObject().get("name").getAsString().equals(toRemoveName)) {
                 savedEnvs.remove(e.getAsJsonObject());
             }
         });
+    }
+
+    private String fromInputStream() throws IOException {
+        if (!new File(DATA).exists()) {
+            try (PrintWriter fileWriter = new PrintWriter(DATA, "UTF-8")) {
+                fileWriter.println("[]");
+                fileWriter.close();
+            }
+        }
+        return Files.readString(Paths.get(DATA));
     }
 
 }
