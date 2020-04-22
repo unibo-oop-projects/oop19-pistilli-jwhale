@@ -14,47 +14,51 @@ import jwhale.model.engine.operations.creation.VolumeCreate;
 
 public class CreationalOperationTest {
 
+    private static final String IMAGE = "imageName";
+    private static final String VOLUME = "volumeName";
+    private static final String NETWORK = "networkName";
+
     @Test
     public void createContainerTest() {
         final CreationalOp<ContainerCreate> container = new ContainerCreate();
         assertThrows(IllegalStateException.class, () -> container.configOperation());
-        assertEquals(Method.POST, container.create("imageName").configOperation().getMethod());
+        assertEquals(Method.POST, container.create(IMAGE).configOperation().getMethod());
         assertNotEquals(Optional.empty(), 
-                container.create("imageName").setNetwork("rete").configOperation().getRequestBody());
+                container.create(IMAGE).setNetwork("rete").configOperation().getRequestBody());
         assertEquals(Optional.empty(), container.configOperation().getQueryParams());
         assertEquals(1, 
-                container.create("imageName").setName("contName").configOperation().getQueryParams().get().size());
+                container.create(IMAGE).setName("contName").configOperation().getQueryParams().get().size());
     }
 
     @Test
     public void createNetworkTest() {
         final CreationalOp<NetworkCreate> network = new NetworkCreate();
         assertThrows(IllegalStateException.class, () -> network.configOperation());
-        assertEquals(Method.POST, network.create("networkName").configOperation().getMethod());
+        assertEquals(Method.POST, network.create(NETWORK).configOperation().getMethod());
         assertNotEquals(Optional.empty(), 
-                network.create("networkName").setDriver("bridge").configOperation().getRequestBody());
+                network.create(NETWORK).setDriver("bridge").configOperation().getRequestBody());
         assertEquals(Optional.empty(), network.configOperation().getQueryParams());
-        assertEquals(Optional.empty(), network.create("netorkName").configOperation().getQueryParams());
+        assertEquals(Optional.empty(), network.create(NETWORK).configOperation().getQueryParams());
     }
 
     @Test
     public void createVolumeTest() {
         final CreationalOp<VolumeCreate> volume = new VolumeCreate();
         assertThrows(IllegalStateException.class, () -> volume.configOperation());
-        assertEquals(Method.POST, volume.create("volumeName").configOperation().getMethod());
-        assertNotEquals(Optional.empty(), volume.create("volumeName").configOperation().getRequestBody());
+        assertEquals(Method.POST, volume.create(VOLUME).configOperation().getMethod());
+        assertNotEquals(Optional.empty(), volume.create(VOLUME).configOperation().getRequestBody());
         assertEquals(Optional.empty(), volume.configOperation().getQueryParams());
-        assertEquals(Optional.empty(), volume.create("volumeName").configOperation().getQueryParams());
+        assertEquals(Optional.empty(), volume.create(VOLUME).configOperation().getQueryParams());
     }
 
     @Test
     public void imagePullTest() {
         final CreationalOp<ImagePull> pull = new ImagePull();
         assertThrows(IllegalStateException.class, () -> pull.configOperation());
-        assertEquals(Method.POST, pull.create("imageName").configOperation().getMethod());
-        assertEquals(Optional.empty(), pull.create("imageName").setVersion("3.10").configOperation().getRequestBody());
+        assertEquals(Method.POST, pull.create(IMAGE).configOperation().getMethod());
+        assertEquals(Optional.empty(), pull.create(IMAGE).setVersion("3.10").configOperation().getRequestBody());
         assertNotEquals(Optional.empty(), pull.configOperation().getQueryParams());
-        assertEquals(2, pull.create("netorkName").configOperation().getQueryParams().get().size());
+        assertEquals(2, pull.create(IMAGE).configOperation().getQueryParams().get().size());
     }
 
 

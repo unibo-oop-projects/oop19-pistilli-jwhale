@@ -15,6 +15,9 @@ import jwhale.model.connector.DaemonResponseException;
 public class ControllerImpl implements Controller {
 
     private static final String SAVED_PATH = "./res/data.json";
+    private static final String URL = "url";
+    private static final String PORT = "port";
+    private static final String NAME = "name";
     private final List<EnvController> envControllers = new LinkedList<>();
     private final Gson parser = new Gson();
     private final String operatingSystem;
@@ -27,20 +30,19 @@ public class ControllerImpl implements Controller {
         this.model = model;
     }
     @Override
-    public final void loadEnvs() throws ConnectionException, DaemonResponseException {
-        if (savedEnvs.isJsonNull()) {
+    public final void loadEnvs() {
+        if (!savedEnvs.isJsonNull()) {
             savedEnvs.forEach(e -> {
-                final JsonObject obj = savedEnvs.getAsJsonObject();
                 try {
-                    model.createEnv(obj.get("url").getAsString(), 
-                            obj.get("port").getAsString(), 
-                            obj.get("name").getAsString());
-                    envControllers.add(new EnvController(model.getEnv(obj.get("name").getAsString())));
+                    model.createEnv(e.getAsJsonObject().get(URL).getAsString(), 
+                            e.getAsJsonObject().get(PORT).getAsString(), 
+                            e.getAsJsonObject().get(NAME).getAsString());
                 } catch (ConnectionException e1) {
                     e1.printStackTrace();
                 } catch (DaemonResponseException e1) {
                     e1.printStackTrace();
                 }
+                envControllers.add(new EnvController(model.getEnv(e.getAsJsonObject().get(NAME).getAsString())));
             });
         }
     }
@@ -59,9 +61,9 @@ public class ControllerImpl implements Controller {
         model.createEnv(url, port, name);
         envControllers.add(new EnvController(model.getEnv(name)));
         final JsonObject newEnv = new JsonObject();
-        newEnv.addProperty("url", url);
-        newEnv.addProperty("port", port);
-        newEnv.addProperty("name", name);
+        newEnv.addProperty(URL, url);
+        newEnv.addProperty(PORT, port);
+        newEnv.addProperty(NAME, name);
         savedEnvs.getAsJsonArray().add(newEnv);
         updateEnvsFile();
     }
@@ -70,6 +72,7 @@ public class ControllerImpl implements Controller {
     public final void removeEnv(final String envName) throws IOException {
         model.removeEnv(envName);
         envControllers.removeIf(f -> f.getControllerName().equals(envName));
+        removeFromEnvsFile(envName);
         updateEnvsFile();
     }
 
@@ -87,6 +90,15 @@ public class ControllerImpl implements Controller {
 
     private void updateEnvsFile() throws IOException {
         Files.write(Paths.get(SAVED_PATH), parser.toJson(savedEnvs).getBytes());
+    }
+
+    private void removeFromEnvsFile(final String toRemoveName) {
+        final JsonArray copy = savedEnvs.deepCopy();
+        copy.forEach(e -> {
+            if (e.getAsJsonObject().get("name").getAsString().equals(toRemoveName)) {
+                savedEnvs.remove(e.getAsJsonObject());
+            }
+        });
     }
 
 }

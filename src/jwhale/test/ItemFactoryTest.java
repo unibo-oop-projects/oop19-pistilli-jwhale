@@ -13,10 +13,12 @@ import jwhale.model.Volume;
 
 public class ItemFactoryTest {
 
+    private static final String NAME = "name";
+
     @Test
     public void imageFactoryTest() {
-        Item item = new ItemFactoryImpl().defaultItemCreate("name", ItemType.IMAGE);
-        Item item1 = new ItemFactoryImpl().specificItemCreate("name", "3.10", ItemType.IMAGE);
+        final Item item = new ItemFactoryImpl().defaultItemCreate(NAME, ItemType.IMAGE);
+        final Item item1 = new ItemFactoryImpl().specificItemCreate(NAME, "3.10", ItemType.IMAGE);
         assertTrue(item instanceof Image);
         assertTrue(item1 instanceof Image);
         assertEquals("name", item.getName());
@@ -26,20 +28,20 @@ public class ItemFactoryTest {
 
     @Test
     public void networkFactoryTest() {
-        Item item = new ItemFactoryImpl().defaultItemCreate("name", ItemType.NETWORK);
-        Item item1 = new ItemFactoryImpl().specificItemCreate("name", "driver", ItemType.NETWORK);
+        final Item item = new ItemFactoryImpl().defaultItemCreate(NAME, ItemType.NETWORK);
+        final Item item1 = new ItemFactoryImpl().specificItemCreate(NAME, "driver", ItemType.NETWORK);
         assertTrue(item instanceof Network);
         assertFalse(item1 instanceof Image);
-        assertEquals("name", item.getName());
+        assertEquals(NAME, item.getName());
         assertEquals("bridge", item.getFeature());
         assertEquals("driver", item1.getFeature());
     }
 
     @Test
     public void volumeFactoryTest() {
-        Item item = new ItemFactoryImpl().specificItemCreate("name", "mountPath", ItemType.VOLUME);
+        final Item item = new ItemFactoryImpl().specificItemCreate(NAME, "mountPath", ItemType.VOLUME);
         assertTrue(item instanceof Volume);
-        assertEquals("name", item.getName());
+        assertEquals(NAME, item.getName());
         assertEquals("mountPath", item.getFeature());
     }
 
