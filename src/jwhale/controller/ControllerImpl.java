@@ -3,6 +3,7 @@ package jwhale.controller;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 import com.google.gson.Gson;
@@ -19,6 +20,7 @@ public class ControllerImpl implements Controller {
     private static final String PORT = "port";
     private static final String NAME = "name";
     private final List<EnvController> envControllers = new LinkedList<>();
+    private final List<EnvPreView> loadableEnvs = new LinkedList<>();
     private final Gson parser = new Gson();
     private final String operatingSystem;
     private final Model model;
@@ -30,21 +32,8 @@ public class ControllerImpl implements Controller {
         this.model = model;
     }
     @Override
-    public final void loadEnvs() {
-        if (!savedEnvs.isJsonNull()) {
-            savedEnvs.forEach(e -> {
-                try {
-                    model.createEnv(e.getAsJsonObject().get(URL).getAsString(), 
-                            e.getAsJsonObject().get(PORT).getAsString(), 
-                            e.getAsJsonObject().get(NAME).getAsString());
-                } catch (ConnectionException e1) {
-                    e1.printStackTrace();
-                } catch (DaemonResponseException e1) {
-                    e1.printStackTrace();
-                }
-                envControllers.add(new EnvController(model.getEnv(e.getAsJsonObject().get(NAME).getAsString())));
-            });
-        }
+    public final List<EnvPreView> getEnvsList() {
+        return Collections.unmodifiableList(loadableEnvs);
     }
 
     @Override
@@ -56,23 +45,28 @@ public class ControllerImpl implements Controller {
     }
 
     @Override
-    public final void createEnv(final String url, final String port, final String name) 
+    public final void loadEnv(final String url, final String port, final String name) 
             throws ConnectionException, DaemonResponseException, IOException {
-        model.createEnv(url, port, name);
-        envControllers.add(new EnvController(model.getEnv(name)));
-        final JsonObject newEnv = new JsonObject();
-        newEnv.addProperty(URL, url);
-        newEnv.addProperty(PORT, port);
-        newEnv.addProperty(NAME, name);
-        savedEnvs.getAsJsonArray().add(newEnv);
-        updateEnvsFile();
+        if (envControllers.stream().findFirst().filter(e -> e.getControllerName().equals(name)).isPresent()) {
+            model.createEnv(url, port, name);
+            envControllers.add(new EnvController(model.getEnv(name)));
+            final JsonObject newEnv = new JsonObject();
+            newEnv.addProperty(URL, url);
+            newEnv.addProperty(PORT, port);
+            newEnv.addProperty(NAME, name);
+            savedEnvs.getAsJsonArray().add(newEnv);
+            updateEnvsFile();
+        }
     }
 
     @Override
     public final void removeEnv(final String envName) throws IOException {
-        model.removeEnv(envName);
-        envControllers.removeIf(f -> f.getControllerName().equals(envName));
+        if (envControllers.stream().findFirst().filter(e -> e.getControllerName().equals(envName)).isPresent()) {
+            model.removeEnv(envName);
+            envControllers.removeIf(f -> f.getControllerName().equals(envName));
+        }
         removeFromEnvsFile(envName);
+        loadableEnvs.removeIf(f -> f.getName().equals(envName));
         updateEnvsFile();
     }
 
@@ -85,6 +79,11 @@ public class ControllerImpl implements Controller {
         final String content = Files.readString(Paths.get(SAVED_PATH));
         if (!content.isEmpty()) {
             savedEnvs = parser.fromJson(content, JsonArray.class); 
+            savedEnvs.forEach(e -> {
+                loadableEnvs.add(new EnvPreView(e.getAsJsonObject().get("url").getAsString(), 
+                        e.getAsJsonObject().get("port").getAsString(), 
+                        e.getAsJsonObject().get("name").getAsString()));
+            });
         }
     }
 

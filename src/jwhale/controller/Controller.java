@@ -1,17 +1,17 @@
 package jwhale.controller;
 
 import java.io.IOException;
-
+import java.util.List;
 import jwhale.model.connector.ConnectionException;
 import jwhale.model.connector.DaemonResponseException;
 
 public interface Controller  {
 
-    void loadEnvs() throws DaemonResponseException, ConnectionException;
+    List<EnvPreView> getEnvsList();
 
     EnvController getEnvController(String envName);
 
-    void createEnv(String url, String port, String envName) 
+    void loadEnv(String url, String port, String envName) 
             throws ConnectionException, DaemonResponseException, IOException;
 
     void removeEnv(String envName) throws IOException;
