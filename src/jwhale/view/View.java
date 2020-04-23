@@ -1,10 +1,8 @@
 package jwhale.view;
 
-import jwhale.controller.Controller;
-
 public interface View {
 
-    void launch(Controller controller);
+    void launch();
 
     void loadScene(AppScene scene);
 

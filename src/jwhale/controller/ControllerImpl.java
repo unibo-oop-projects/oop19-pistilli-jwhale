@@ -78,7 +78,6 @@ public class ControllerImpl implements Controller {
 
     private void getEnvsFromFile() throws IOException {
         final JsonArray content = new JsonParser().parse(fromInputStream()).getAsJsonArray();
-        System.out.println(content.size());
         if (!content.isJsonNull()) {
             savedEnvs = parser.fromJson(content, JsonArray.class); 
             savedEnvs.forEach(e -> {
