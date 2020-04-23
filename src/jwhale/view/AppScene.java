@@ -9,6 +9,7 @@ public enum AppScene {
      * Env scene fxml.
      */
     ENV_WORK("EnvScene");
+
     private static final String PATH = "scenes/";
     private static final String EXT = ".fxml";
     private final String fileName;

@@ -50,15 +50,19 @@ public class ControllerImpl implements Controller {
     @Override
     public final void loadEnv(final String url, final String port, final String name) 
             throws ConnectionException, DaemonResponseException, IOException {
-        model.createEnv(url, port, name);
-        envControllers.add(new EnvController(model.getEnv(name)));
+        if (!envControllers.stream().anyMatch(e -> e.getControllerName().equals(name))) {
+            model.createEnv(url, port, name);
+            envControllers.add(new EnvController(model.getEnv(name)));
+        }
         final JsonObject newEnv = new JsonObject();
         newEnv.addProperty(URL, url);
         newEnv.addProperty(PORT, port);
         newEnv.addProperty(NAME, name);
-        loadableEnvs.add(new EnvPreView(url, port, name));
-        savedEnvs.getAsJsonArray().add(newEnv);
-        updateEnvsFile();
+        if (!savedEnvs.contains(newEnv)) {
+            loadableEnvs.add(new EnvPreView(url, port, name));
+            savedEnvs.getAsJsonArray().add(newEnv);
+            updateEnvsFile(); 
+        }
     }
 
 
