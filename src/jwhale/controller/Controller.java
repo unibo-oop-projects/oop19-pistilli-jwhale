@@ -19,6 +19,4 @@ public interface Controller  {
     String getCurrentEnvName();
 
     void setCurrentEnvName(String name);
-
-    void updateEnv() throws ConnectionException, DaemonResponseException;
 }

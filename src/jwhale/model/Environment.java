@@ -16,6 +16,8 @@ import jwhale.model.engine.operations.list.VolumeList;
 public final class Environment {
     private static final int LIST_CODE = 200;
     private final String name;
+    private final String port;
+    private final String url;
     private final Set<Container> containers;
     private final Set<Item> networks;
     private final Set<Item> images;
@@ -32,6 +34,8 @@ public final class Environment {
         connector = new NetworkConnector(url, port);
         connector.init();
         this.name = name;
+        this.port = port;
+        this.url = url;
         itemHandler = new ItemHandler(connector);
         containerHandler = new ContainerHandler(connector);
         networks = itemHandler.getSet(ItemType.NETWORK);
@@ -43,6 +47,14 @@ public final class Environment {
 
     public String getEnvName() {
         return name;
+    }
+
+    public String getUrl() {
+        return url;
+    }
+
+    public String getPort() {
+        return port;
     }
 
     public Set<Item> getItemSet(final ItemType type) {

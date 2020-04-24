@@ -40,6 +40,14 @@ public class EnvController {
     public final String getControllerName() {
         return name;
     }
+
+    public final String getUrl() {
+        return env.getUrl();
+    }
+
+    public final String getPort() {
+        return env.getPort();
+    }
     public final Set<Container> getContainers() {
         return Collections.unmodifiableSet(containerHandler.getContainers());
     }

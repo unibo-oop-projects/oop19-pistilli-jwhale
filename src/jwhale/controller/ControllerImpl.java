@@ -53,9 +53,7 @@ public class ControllerImpl implements Controller {
         if (!envControllers.stream().anyMatch(e -> e.getControllerName().equals(name))) {
             model.createEnv(url, port, name);
             envControllers.add(new EnvController(model.getEnv(name)));
-        } else {
-            model.updateEnv(name);
-        }
+        } 
         final JsonObject newEnv = new JsonObject();
         newEnv.addProperty(URL, url);
         newEnv.addProperty(PORT, port);
@@ -120,8 +118,5 @@ public class ControllerImpl implements Controller {
         }
         return Files.readString(Paths.get(DATA));
     }
-    @Override
-    public final void updateEnv() throws ConnectionException, DaemonResponseException {
-       model.updateEnv(currentEnvName);
-    }
+
 }
