@@ -16,5 +16,9 @@ public interface Controller  {
 
     void removeEnv(String envName) throws IOException;
 
-    String getOS();
+    String getCurrentEnvName();
+
+    void setCurrentEnvName(String name);
+
+    void updateEnv() throws ConnectionException, DaemonResponseException;
 }

@@ -3,6 +3,8 @@ package jwhale.controller;
 import java.io.IOException;
 import java.time.Instant;
 import java.util.Collections;
+import java.util.LinkedList;
+import java.util.List;
 import java.util.Set;
 import jwhale.commons.ItemType;
 import jwhale.model.Container;
@@ -22,6 +24,7 @@ public class EnvController {
     private final ItemHandler itemHandler;
     private final ContainerHandler containerHandler;
     private final Builder containerBuilder;
+    private final List<ContainerPreView> list = new LinkedList<>();
 
     public EnvController(final Environment env) {
         this.env = env;
@@ -29,6 +32,9 @@ public class EnvController {
         itemHandler = env.getItemHandler();
         containerHandler = env.getContainerHandler();
         containerBuilder = env.getContainerBuilder();
+        containerHandler.getContainers().forEach(e -> {
+            list.add(new ContainerPreView(e));
+        });
     }
 
     public final String getControllerName() {
@@ -105,5 +111,9 @@ public class EnvController {
         containerBuilder.setCreationTime(String.valueOf(Instant.now().getEpochSecond()));
         containerHandler.pushContainer(containerBuilder.build());
         env.cleanBuilder();
+    }
+
+    public final List<ContainerPreView> getPreViewList() {
+        return list;
     }
 }

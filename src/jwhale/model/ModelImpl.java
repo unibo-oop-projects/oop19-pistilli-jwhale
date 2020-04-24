@@ -21,6 +21,11 @@ public class ModelImpl implements Model {
     }
 
     @Override
+    public final void updateEnv(final String envName) throws ConnectionException, DaemonResponseException {
+        getEnv(envName).update();
+    }
+
+    @Override
     public final Environment getEnv(final String envName) {
         return envs.stream()
                 .filter(e -> e.getEnvName().equals(envName))

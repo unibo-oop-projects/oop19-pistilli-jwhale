@@ -10,6 +10,8 @@ public interface Model {
 
     void removeEnv(String envName);
 
+    void updateEnv(String envName) throws ConnectionException, DaemonResponseException;
+
     Environment getEnv(String envName);
 
 }

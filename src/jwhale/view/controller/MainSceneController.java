@@ -77,6 +77,7 @@ public class MainSceneController extends SceneControllerImpl {
             new Thread(() -> {
                 try {
                     cursorSwitch(Cursor.WAIT);
+                    controller.setCurrentEnvName(selected.getName());
                     controller.loadEnv(selected.getUrl(), selected.getPort(), selected.getName());
                     cursorSwitch(Cursor.DEFAULT);
                     Platform.runLater(() -> view.loadScene(AppScene.ENV_WORK));
@@ -100,6 +101,8 @@ public class MainSceneController extends SceneControllerImpl {
             final EnvPreView selected = listView.getSelectionModel().getSelectedItem();
             try {
                 controller.removeEnv(selected.getName());
+                connect.setDisable(true);
+                remove.setDisable(true);
                 initialize();
             } catch (IOException f) {
                DialogUtils.fileErrorDialog(f, view.getStage());

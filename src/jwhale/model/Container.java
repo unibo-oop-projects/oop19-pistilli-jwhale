@@ -1,5 +1,6 @@
 package jwhale.model;
 
+import java.time.Instant;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -31,7 +32,7 @@ public final class Container {
             final Optional<Map<Integer, Integer>> ports, final Image image, final Volume volume, 
             final Network network) {
         this.name = name.replaceAll("/", "");
-        this.creationTime = String.valueOf(creationTime);
+        this.creationTime = String.valueOf(Instant.ofEpochSecond(creationTime));
         this.status = status;
         this.ports = ports;
         this.image = image;
@@ -43,7 +44,7 @@ public final class Container {
         return name;
     }
     public String getCreationTime() {
-        return String.valueOf(creationTime);
+        return creationTime;
     }
     public String getStatus() {
         return status;

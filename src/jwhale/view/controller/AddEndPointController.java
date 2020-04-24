@@ -95,7 +95,7 @@ public class AddEndPointController extends SceneControllerImpl {
     private TextFormatter<?> getNumberFilter() {
         return new TextFormatter<>((c) -> {
             final String content = c.getControlNewText();
-            if (content.matches("\\d{0,4}")) {
+            if (content.matches("\\d{0,5}")) {
                 return c;
             } else {
                 return null;

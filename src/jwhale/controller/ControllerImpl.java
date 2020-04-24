@@ -22,15 +22,15 @@ public class ControllerImpl implements Controller {
     private static final String URL = "url";
     private static final String PORT = "port";
     private static final String NAME = "name";
+    private static final String EMPTY = "";
     private final List<EnvController> envControllers = new LinkedList<>();
     private final List<EnvPreView> loadableEnvs = new LinkedList<>();
     private final Gson parser = new Gson();
-    private final String operatingSystem;
+    private String currentEnvName = EMPTY;
     private final Model model;
     private JsonArray savedEnvs = new JsonArray();
 
     public ControllerImpl(final Model model) throws IOException {
-        operatingSystem = System.getProperty("os.name");
         getEnvsFromFile();
         this.model = model;
     }
@@ -53,6 +53,8 @@ public class ControllerImpl implements Controller {
         if (!envControllers.stream().anyMatch(e -> e.getControllerName().equals(name))) {
             model.createEnv(url, port, name);
             envControllers.add(new EnvController(model.getEnv(name)));
+        } else {
+            model.updateEnv(name);
         }
         final JsonObject newEnv = new JsonObject();
         newEnv.addProperty(URL, url);
@@ -76,8 +78,13 @@ public class ControllerImpl implements Controller {
     }
 
     @Override
-    public final String getOS() {
-        return operatingSystem;
+    public final String getCurrentEnvName() {
+        return currentEnvName;
+    }
+
+    @Override
+    public final void setCurrentEnvName(final String name) {
+        this.currentEnvName = name;
     }
 
     private void getEnvsFromFile() throws IOException {
@@ -113,5 +120,8 @@ public class ControllerImpl implements Controller {
         }
         return Files.readString(Paths.get(DATA));
     }
-
+    @Override
+    public final void updateEnv() throws ConnectionException, DaemonResponseException {
+       model.updateEnv(currentEnvName);
+    }
 }
