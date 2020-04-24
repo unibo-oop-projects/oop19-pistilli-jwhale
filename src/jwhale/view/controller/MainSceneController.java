@@ -5,7 +5,6 @@ import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.geometry.Insets;
 import javafx.scene.Cursor;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -49,6 +48,9 @@ public class MainSceneController extends SceneControllerImpl {
             buttonsSetup();
             connectBtAction();
             removeBtAction();
+            addEnv.setOnAction(e -> {
+                Platform.runLater(() -> view.loadScene(AppScene.ADD_ENDPOINT));
+            });
             close.setOnAction(e -> {
                 Platform.exit();
             });
@@ -65,13 +67,8 @@ public class MainSceneController extends SceneControllerImpl {
     }
 
     private void buttonsSetup() {
-        vbox.setSpacing(10.0);
         connect.setGraphic(new ImageView(new Image(ClassLoader.getSystemClassLoader().getResourceAsStream("connect.png"))));
         remove.setGraphic(new ImageView(new Image(ClassLoader.getSystemClassLoader().getResourceAsStream("remove.png"))));
-        connect.setDisable(true);
-        remove.setDisable(true);
-        VBox.setMargin(connect, new Insets(10, 0, 0, 10));
-        VBox.setMargin(remove, new Insets(10, 0, 10, 10));
     }
 
     private void connectBtAction() {
@@ -82,19 +79,19 @@ public class MainSceneController extends SceneControllerImpl {
                     cursorSwitch(Cursor.WAIT);
                     controller.loadEnv(selected.getUrl(), selected.getPort(), selected.getName());
                     cursorSwitch(Cursor.DEFAULT);
-                } catch (ConnectionException | DaemonResponseException f) {
+                    Platform.runLater(() -> view.loadScene(AppScene.ENV_WORK));
+                } catch (ConnectionException | IllegalArgumentException | DaemonResponseException f) {
                     Platform.runLater(() -> {
                         view.getStage().getScene().setCursor(Cursor.DEFAULT);
-                        DialogUtils.networkErrorDialog(f);
+                        DialogUtils.networkErrorDialog(f, view.getStage());
                     });
                 } catch (IOException f) {
                     Platform.runLater(() -> {
                         view.getStage().getScene().setCursor(Cursor.DEFAULT);
-                        DialogUtils.fileErrorDialog(f);
+                        DialogUtils.fileErrorDialog(f, view.getStage());
                     });
                 }
             }).start();
-            view.loadScene(AppScene.ENV_WORK);
         });
     }
 
@@ -105,7 +102,7 @@ public class MainSceneController extends SceneControllerImpl {
                 controller.removeEnv(selected.getName());
                 initialize();
             } catch (IOException f) {
-               DialogUtils.fileErrorDialog(f);
+               DialogUtils.fileErrorDialog(f, view.getStage());
             }
         });
     }

@@ -8,7 +8,11 @@ public enum AppScene {
     /**
      * Env scene fxml.
      */
-    ENV_WORK("EnvScene");
+    ENV_WORK("EnvScene"),
+    /**
+     * Add endpoint scene.
+     */
+    ADD_ENDPOINT("AddEndPointScene");
 
     private static final String PATH = "scenes/";
     private static final String EXT = ".fxml";
