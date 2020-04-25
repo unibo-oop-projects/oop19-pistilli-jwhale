@@ -53,6 +53,10 @@ public class ControllerImpl implements Controller {
         if (!envControllers.stream().anyMatch(e -> e.getControllerName().equals(name))) {
             model.createEnv(url, port, name);
             envControllers.add(new EnvController(model.getEnv(name)));
+        } else {
+            envControllers.removeIf(f -> f.getControllerName().equals(name));
+            model.createEnv(url, port, name);
+            envControllers.add(new EnvController(model.getEnv(name)));
         }
         final JsonObject newEnv = new JsonObject();
         newEnv.addProperty(URL, url);

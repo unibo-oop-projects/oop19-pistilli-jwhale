@@ -18,7 +18,8 @@
          <menus>
             <Menu mnemonicParsing="false" text="Operation">
                <items>
-                  <Menu mnemonicParsing="false" text="Manage image">
+                  <MenuItem fx:id="createContainerItem" mnemonicParsing="false" text="Create container" />
+                  <Menu mnemonicParsing="false" text="Manage images">
                     <items>
                       <MenuItem fx:id="pullImage" mnemonicParsing="false" text="Pull image" />
                         <MenuItem fx:id="removeImage" mnemonicParsing="false" text="Remove image" />
@@ -31,7 +32,7 @@
                         <MenuItem fx:id="removeNetwork" mnemonicParsing="false" text="Remove network" />
                     </items>
                   </Menu>
-                  <Menu mnemonicParsing="false" text="Manage volume">
+                  <Menu mnemonicParsing="false" text="Manage volumes">
                     <items>
                       <MenuItem fx:id="createVolume" mnemonicParsing="false" text="Create volume" />
                         <MenuItem fx:id="removeVolume" mnemonicParsing="false" text="Remove volume" />

@@ -12,18 +12,16 @@ public class ContainerCell extends ListCell<ContainerPreView> {
     private final Text status = new Text();
     private final Text network = new Text();
     private final Text volume = new Text();
-    private final Text ports = new Text();
     private final Text creationTime = new Text();
     private final VBox basicBox = new VBox(name, image);
     private final VBox itemBox = new VBox(network, volume);
-    private final VBox portsBox = new VBox(ports);
     private final VBox statusBox = new VBox(status, creationTime);
     private final HBox row;
     private static final Double HBOX_SPACE = 20.0;
 
     public ContainerCell() {
         super();
-        row = new HBox(basicBox, statusBox, itemBox, portsBox);
+        row = new HBox(basicBox, statusBox, itemBox);
         row.setSpacing(HBOX_SPACE);
     }
 
@@ -36,7 +34,6 @@ public class ContainerCell extends ListCell<ContainerPreView> {
             creationTime.setText("Date: " + container.getCreationTime());
             network.setText("Network: " + container.getNetwork());
             volume.setText("Volume: " + container.getVolume());
-            //ports.setText(container.getExposedPorts());
             setGraphic(row);
         } else {
             setGraphic(null);

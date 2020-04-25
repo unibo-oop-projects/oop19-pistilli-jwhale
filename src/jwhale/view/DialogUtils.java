@@ -35,6 +35,14 @@ public final class DialogUtils {
         alert.show();
     }
 
+    public static void defaultItemRemove(final Stage pStage) {
+        final Alert alert = getErrorAlertTemplate(pStage);
+        alert.setTitle("Item remove error");
+        alert.setHeaderText("This item could not be removed.");
+        alert.setContentText("Could not remove default item.");
+        alert.show();
+    }
+
     public static void successfulOperation(final Stage pStage) {
         final Alert alert = new Alert(AlertType.INFORMATION);
         alert.initOwner(pStage);

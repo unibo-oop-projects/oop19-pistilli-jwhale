@@ -1,6 +1,7 @@
 package jwhale.model;
 
 import java.time.Instant;
+import java.time.ZoneId;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -34,7 +35,9 @@ public final class Container {
             final Optional<Map<Integer, Integer>> ports, final Image image, final Volume volume, 
             final Network network) {
         this.name = name.replaceAll("/", "");
-        this.creationTime = String.valueOf(Instant.ofEpochSecond(creationTime));
+        this.creationTime = String.valueOf(Instant
+                .ofEpochSecond(creationTime)
+                .atZone(ZoneId.systemDefault()));
         this.status = status;
         this.ports = ports;
         this.image = image;
@@ -158,7 +161,7 @@ public final class Container {
         }
 
         public final Builder addPorts(final Integer privatePort, final Integer publicPort) {
-            this.ports.ifPresentOrElse(e -> e.put(privatePort, privatePort),  () -> {
+            this.ports.ifPresentOrElse(e -> e.put(privatePort, publicPort),  () -> {
                         ports = Optional.of(new HashMap<>());
                         ports.get().put(privatePort, publicPort);
                     });

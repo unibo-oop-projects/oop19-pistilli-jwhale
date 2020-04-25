@@ -62,8 +62,8 @@ public class NetworkConnector implements Connector {
     @Override
     public final void init() throws ConnectionException, DaemonResponseException {
         final HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(addressBuild() + EndPoint.VERSION.getURI()))
                 .setHeader("User-Agent", "JWhale")
+                .uri(URI.create(addressBuild() + EndPoint.VERSION.getURI()))
                 .build();
         try {
             response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
@@ -78,10 +78,10 @@ public class NetworkConnector implements Connector {
     @Override
     public final void sendRequest(final Call req) throws ConnectionException {
         final HttpRequest request = HttpRequest.newBuilder()
+                .setHeader("User-Agent", "JWhale")
                 .method(req.getMethod().name(), 
                         HttpRequest.BodyPublishers.ofString(this.getBody(req)))
                 .uri(URI.create(getURI(req)))
-                .setHeader("User-Agent", "JWhale")
                 .setHeader("Content-Type", "application/json")
                 .build();
         try {

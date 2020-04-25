@@ -6,6 +6,7 @@ import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
 import jwhale.commons.ItemType;
 import jwhale.model.Container;
 import jwhale.model.ContainerHandler;
@@ -125,6 +126,13 @@ public class EnvController {
     public final String inspectContainer(final String containerName) throws ConnectionException, 
     DaemonResponseException {
         return containerHandler.inspect(containerName);
+    }
+
+    public final List<String> getItemsAsList(final ItemType type) {
+        return itemHandler.getSet(type)
+                .stream()
+                .map(f -> f.getName())
+                .collect(Collectors.toList());
     }
 
     public final List<ContainerPreView> getPreViewList() {
