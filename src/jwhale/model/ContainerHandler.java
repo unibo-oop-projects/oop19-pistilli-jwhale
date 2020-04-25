@@ -10,6 +10,7 @@ import jwhale.model.engine.operations.object.Playback;
 public class ContainerHandler {
 
     private static final int OP_CODE = 204;
+    private static final int OK = 200;
     private final Connector connector;
     private final ResponseValidator containerValidator = new ResponseValidator();
     private final Set<Container> containers = new HashSet<>();
@@ -53,6 +54,18 @@ public class ContainerHandler {
         connector.sendRequest(toRename.rename(newName).buildCall());
         if (containerValidator.validate(connector.getResponse())) {
             toRename.updateName(newName);
+        } else {
+            throw new DaemonResponseException(String.valueOf(connector.getResponse().statusCode()));
+        }
+    }
+
+    public final String inspect(final String containerName) throws ConnectionException, 
+    DaemonResponseException {
+        containerValidator.setStatusCode(OK);
+        final Container toInspect = searchContainer(containerName);
+        connector.sendRequest(toInspect.inspect().buildCall());
+        if (containerValidator.validate(connector.getResponse())) {
+            return connector.getResponse().body();
         } else {
             throw new DaemonResponseException(String.valueOf(connector.getResponse().statusCode()));
         }

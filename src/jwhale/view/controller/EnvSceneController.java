@@ -1,5 +1,7 @@
 package jwhale.view.controller;
 
+import java.io.IOException;
+import java.io.PrintWriter;
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -23,46 +25,41 @@ import jwhale.view.DialogUtils;
 public class EnvSceneController extends SceneControllerImpl {
     @FXML
     private MenuItem back;
-
     @FXML
     private ListView<ContainerPreView> listView;
-
     @FXML
     private Button start;
-
     @FXML
     private Button stop;
-
     @FXML
     private Button restart;
-
     @FXML
     private Button remove;
+    @FXML
+    private MenuItem imageItem;
+    @FXML
+    private MenuItem networksItem;
+    @FXML
+    private MenuItem volumeItem;
+    @FXML
+    private MenuItem inspectItem;
 
     private EnvController envController;
 
     private ContainerPreView selected;
 
+    private String envName;
+
     public final void initialize() {
         Platform.runLater(() -> {
-            envController = getController().getEnvController(getController().getCurrentEnvName());
+            envName = getController().getCurrentEnvName();
+            envController = getController().getEnvController(envName);
             listSetup();
             backAction();
-            start.setGraphic(getBtnImg("start.png"));
-            remove.setGraphic(getBtnImg("remove.png"));
-            stop.setGraphic(getBtnImg("stop.png"));
-            restart.setGraphic(getBtnImg("restart.png"));
-            start.setOnAction(e -> {
-                playBackAction(Playback.START);
-                afterClick();
-            });
-            stop.setOnAction(e -> {
-                playBackAction(Playback.STOP);
-                afterClick();
-            });
-            restart.setOnAction(e -> {
-                playBackAction(Playback.RESTART);
-                afterClick();
+            setBtnsGraphic();
+            setBtnsActions();
+            inspectItem.setOnAction(e -> {
+                inspect();
             });
         });
     }
@@ -113,7 +110,18 @@ public class EnvSceneController extends SceneControllerImpl {
         new Thread(() -> {
             try {
                 envController.playBackContainer(selected.getName(), action);
-                listView.getSelectionModel().clearSelection();
+            } catch (ConnectionException | DaemonResponseException e) {
+                Platform.runLater(() -> DialogUtils.networkErrorDialog(e, getView().getStage()));
+            }
+            Platform.runLater(() -> listSetup());
+        }).start();
+    }
+
+    private void removeAction() {
+        new Thread(() -> {
+            try {
+                envController.removeContainer(selected.getName());
+                Platform.runLater(() -> initialize());
             } catch (ConnectionException | DaemonResponseException e) {
                 Platform.runLater(() -> DialogUtils.networkErrorDialog(e, getView().getStage()));
             }
@@ -127,10 +135,58 @@ public class EnvSceneController extends SceneControllerImpl {
         });
     }
 
+    private void inspect() {
+        new Thread(() -> {
+            try {
+                final String result = envController.inspectContainer(selected.getName());
+                exportInspect(selected.getName() + ".txt", result);
+                Platform.runLater(() -> DialogUtils.successfulInspect(getView().getStage()));
+            } catch (ConnectionException | DaemonResponseException e) {
+                Platform.runLater(() -> DialogUtils.networkErrorDialog(e, getView().getStage()));
+            } catch (IOException e) {
+                Platform.runLater(() -> DialogUtils.fileErrorDialog(e, getView().getStage()));
+            }
+        }).start();
+    }
+
     private void afterClick() {
         start.setDisable(true);
         stop.setDisable(true);
         remove.setDisable(true);
         restart.setDisable(true);
+    }
+
+    private void exportInspect(final String fileName, final String result) 
+            throws IOException {
+        try (PrintWriter writer = new PrintWriter(fileName, "UTF-8")) {
+            writer.print(result);
+            writer.close();
+        }
+    }
+
+    private void setBtnsGraphic() {
+        start.setGraphic(getBtnImg("start.png"));
+        remove.setGraphic(getBtnImg("remove.png"));
+        stop.setGraphic(getBtnImg("stop.png"));
+        restart.setGraphic(getBtnImg("restart.png"));
+    }
+
+    private void setBtnsActions() {
+        start.setOnAction(e -> {
+            playBackAction(Playback.START);
+            afterClick();
+        });
+        stop.setOnAction(e -> {
+            playBackAction(Playback.STOP);
+            afterClick();
+        });
+        restart.setOnAction(e -> {
+            playBackAction(Playback.RESTART);
+            afterClick();
+        });
+        remove.setOnAction(e -> {
+            removeAction();
+            afterClick();
+        });
     }
 }

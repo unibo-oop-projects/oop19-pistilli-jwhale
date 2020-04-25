@@ -2,6 +2,7 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ContextMenu?>
 <?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.Menu?>
 <?import javafx.scene.control.MenuBar?>
@@ -17,6 +18,25 @@
          <menus>
             <Menu mnemonicParsing="false" text="Operation">
                <items>
+                  <Menu mnemonicParsing="false" text="Manage image">
+                    <items>
+                      <MenuItem fx:id="pullImage" mnemonicParsing="false" text="Pull image" />
+                        <MenuItem fx:id="removeImage" mnemonicParsing="false" text="Remove image" />
+                        <MenuItem fx:id="buildImage" mnemonicParsing="false" text="Build image from tar archive" />
+                    </items>
+                  </Menu>
+                  <Menu mnemonicParsing="false" text="Manage networks">
+                    <items>
+                      <MenuItem fx:id="createNetwork" mnemonicParsing="false" text="Create network" />
+                        <MenuItem fx:id="removeNetwork" mnemonicParsing="false" text="Remove network" />
+                    </items>
+                  </Menu>
+                  <Menu mnemonicParsing="false" text="Manage volume">
+                    <items>
+                      <MenuItem fx:id="createVolume" mnemonicParsing="false" text="Create volume" />
+                        <MenuItem fx:id="removeVolume" mnemonicParsing="false" text="Remove volume" />
+                    </items>
+                  </Menu>
                   <MenuItem fx:id="back" mnemonicParsing="false" text="Disconnect from Environment" />
                </items>
             </Menu>
@@ -24,7 +44,14 @@
       </MenuBar>
    </top>
    <center>
-      <ListView fx:id="listView" prefHeight="283.0" prefWidth="600.0" BorderPane.alignment="CENTER" />
+      <ListView fx:id="listView" prefHeight="283.0" prefWidth="600.0" BorderPane.alignment="CENTER">
+         <contextMenu>
+            <ContextMenu>
+              <items>
+                <MenuItem fx:id="inspectItem" mnemonicParsing="false" text="Inspect container..." />
+              </items>
+            </ContextMenu>
+         </contextMenu></ListView>
    </center>
    <bottom>
       <HBox prefHeight="165.0" prefWidth="600.0" spacing="50.0" BorderPane.alignment="CENTER_LEFT">

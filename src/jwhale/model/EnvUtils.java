@@ -1,20 +1,15 @@
 package jwhale.model;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Optional;
 import java.util.Set;
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-
 import jwhale.commons.ItemType;
 
 
 public final class EnvUtils {
 
-    private static Optional<Map<Integer, Integer>> portMapping = Optional.empty();
     private static final String DEF_NET = "bridge";
     private static final String DEF_VOLUME = "data";
     private static ItemFactory factory = new ItemFactoryImpl();
@@ -48,13 +43,10 @@ public final class EnvUtils {
             final Set<Item> networks, final Set<Item> images, final Set<Item> volumes) {
         final JsonArray jsonArray = new Gson().fromJson(containerResponse, JsonArray.class);
         jsonArray.forEach(e -> {
-            final JsonArray ports = portsParser(e);
-            portMap(ports);
             containers.add(new Container.Builder(networks, volumes, images)
                     .setName(nameParser(e))
                     .setStatus(statusParser(e))
                     .setCreationTime(creationTimeParser(e))
-                    .setPorts(portMapping)
                     .setImage(imageNameParser(e))
                     .setNetwork(networkParser(e))
                     .setVolume(volumeParser(e))
@@ -77,20 +69,6 @@ public final class EnvUtils {
         return (T) set.stream().filter(e -> e.getName().equals(name)).findFirst().get();
     }
 
-    private static String optionalJsonField(final JsonObject obj, final String memberName) {
-        return obj.get(memberName).getAsString();
-    }
-
-    private static void portMap(final JsonArray array) {
-        if (array.size() != 0) {
-            portMapping = Optional.of(new HashMap<>());
-            array.forEach(f -> {
-                portMapping.get().put(Integer.parseInt(optionalJsonField(f.getAsJsonObject(), "PrivatePort")), 
-                        Integer.parseInt(optionalJsonField(f.getAsJsonObject(), "PublicPort")));
-            });
-        }
-    }
-
     private static String nameParser(final JsonElement element)  {
         return element.getAsJsonObject().get("Names").getAsJsonArray().get(0).getAsString(); 
     }
@@ -101,10 +79,6 @@ public final class EnvUtils {
 
     private static String creationTimeParser(final JsonElement element) {
         return element.getAsJsonObject().get("Created").getAsString();
-    }
-
-    private static JsonArray portsParser(final JsonElement element) {
-        return element.getAsJsonObject().get("Ports").getAsJsonArray();
     }
 
     private static String statusParser(final JsonElement element) {

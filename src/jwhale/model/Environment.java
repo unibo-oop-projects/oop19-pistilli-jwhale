@@ -78,10 +78,6 @@ public final class Environment {
     public void cleanBuilder() {
         builder = new Container.Builder(networks, volumes, images);
     }
-
-    public void update() throws ConnectionException, DaemonResponseException {
-        fetchEnv();
-    }
     private void fetchEnv() throws ConnectionException, DaemonResponseException {
         validator.setStatusCode(LIST_CODE);
         //Get all networks

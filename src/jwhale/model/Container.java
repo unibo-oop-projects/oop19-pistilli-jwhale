@@ -8,6 +8,7 @@ import java.util.Set;
 
 import jwhale.model.engine.Operation;
 import jwhale.model.engine.operations.creation.ContainerCreate;
+import jwhale.model.engine.operations.object.ContainerInspect;
 import jwhale.model.engine.operations.object.ContainerPlayback;
 import jwhale.model.engine.operations.object.ContainerRemove;
 import jwhale.model.engine.operations.object.ContainerRename;
@@ -27,6 +28,7 @@ public final class Container {
     private final ObjectOp<ContainerPlayback> playBackConfig = new ContainerPlayback();
     private final ObjectOp<ContainerRemove> removerConfig = new ContainerRemove();
     private final ObjectOp<ContainerRename> renamerConfig = new ContainerRename();
+    private final ObjectOp<ContainerInspect> inspectConfig = new ContainerInspect();
 
     private Container(final String name, final long creationTime, final String status,
             final Optional<Map<Integer, Integer>> ports, final Image image, final Volume volume, 
@@ -85,6 +87,10 @@ public final class Container {
         return renamerConfig.target(name)
                 .setNewName(newName)
                 .configOperation();
+    }
+
+    public Operation inspect() {
+        return inspectConfig.target(name).configOperation();
     }
 
     public Operation push() {

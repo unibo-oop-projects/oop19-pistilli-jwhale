@@ -36,7 +36,7 @@ public class ContainerCell extends ListCell<ContainerPreView> {
             creationTime.setText("Date: " + container.getCreationTime());
             network.setText("Network: " + container.getNetwork());
             volume.setText("Volume: " + container.getVolume());
-            ports.setText(container.getExposedPorts());
+            //ports.setText(container.getExposedPorts());
             setGraphic(row);
         } else {
             setGraphic(null);

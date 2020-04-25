@@ -2,12 +2,10 @@ package jwhale.view.controller;
 
 import javafx.scene.control.TextField;
 import javafx.scene.control.TextFormatter;
-import jwhale.controller.Controller;
 import jwhale.model.connector.ConnectionException;
 import jwhale.model.connector.DaemonResponseException;
 import jwhale.view.AppScene;
 import jwhale.view.DialogUtils;
-import jwhale.view.View;
 import java.io.IOException;
 import javafx.application.Platform;
 import javafx.beans.binding.Bindings;
@@ -35,13 +33,9 @@ public class AddEndPointController extends SceneControllerImpl {
 
     @FXML
     private Button add;
-    private View view;
-    private Controller controller;
 
     public final void initialize() {
         Platform.runLater(() -> {
-            this.view = this.getView();
-            this.controller = this.getController();
             close.setOnAction(e -> {
                 Platform.exit();
             });
@@ -50,7 +44,7 @@ public class AddEndPointController extends SceneControllerImpl {
                     .or(Bindings.isEmpty(address.textProperty()))
                     .or(Bindings.isEmpty(port.textProperty())));
             back.setOnAction(e -> {
-                view.loadScene(AppScene.MAIN_SCENE);
+                getView().loadScene(AppScene.MAIN_SCENE);
             });
             add.setOnAction(e -> {
                 addEndPoint();
@@ -60,25 +54,25 @@ public class AddEndPointController extends SceneControllerImpl {
     }
 
     private void cursorSwitch(final Cursor cursor) {
-        Platform.runLater(() -> view.getStage().getScene().setCursor(cursor));
+        Platform.runLater(() -> getView().getStage().getScene().setCursor(cursor));
     }
 
     private void addEndPoint() {
         new Thread(() -> {
             try {
                 cursorSwitch(Cursor.WAIT);
-                controller.loadEnv(trimAddress(address.getText()), port.getText(), name.getText());
+                getController().loadEnv(trimAddress(address.getText()), port.getText(), name.getText());
                 cursorSwitch(Cursor.DEFAULT);
-                Platform.runLater(() -> view.loadScene(AppScene.MAIN_SCENE));
+                Platform.runLater(() -> getView().loadScene(AppScene.MAIN_SCENE));
             } catch (ConnectionException | IllegalArgumentException | DaemonResponseException f) {
                 Platform.runLater(() -> {
-                    view.getStage().getScene().setCursor(Cursor.DEFAULT);
-                    DialogUtils.networkErrorDialog(f, view.getStage());
+                    getView().getStage().getScene().setCursor(Cursor.DEFAULT);
+                    DialogUtils.networkErrorDialog(f, getView().getStage());
                 });
             } catch (IOException f) {
                 Platform.runLater(() -> {
-                    view.getStage().getScene().setCursor(Cursor.DEFAULT);
-                    DialogUtils.fileErrorDialog(f, view.getStage());
+                    getView().getStage().getScene().setCursor(Cursor.DEFAULT);
+                    DialogUtils.fileErrorDialog(f, getView().getStage());
                 });
             }
         }).start();

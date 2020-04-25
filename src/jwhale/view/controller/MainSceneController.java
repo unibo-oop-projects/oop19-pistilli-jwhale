@@ -15,13 +15,11 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
 import javafx.util.Callback;
-import jwhale.controller.Controller;
 import jwhale.controller.EnvPreView;
 import jwhale.model.connector.ConnectionException;
 import jwhale.model.connector.DaemonResponseException;
 import jwhale.view.AppScene;
 import jwhale.view.DialogUtils;
-import jwhale.view.View;
 
 public class MainSceneController extends SceneControllerImpl {
 
@@ -37,19 +35,15 @@ public class MainSceneController extends SceneControllerImpl {
     private Button connect;
     @FXML
     private Button remove;
-    private Controller controller;
-    private View view;
 
     public final void initialize() {
         Platform.runLater(() -> {
-            controller = this.getController();
-            view = this.getView();
             listViewSetup();
             buttonsSetup();
             connectBtAction();
             removeBtAction();
             addEnv.setOnAction(e -> {
-                Platform.runLater(() -> view.loadScene(AppScene.ADD_ENDPOINT));
+                Platform.runLater(() -> getView().loadScene(AppScene.ADD_ENDPOINT));
             });
             close.setOnAction(e -> {
                 Platform.exit();
@@ -77,19 +71,19 @@ public class MainSceneController extends SceneControllerImpl {
             new Thread(() -> {
                 try {
                     cursorSwitch(Cursor.WAIT);
-                    controller.setCurrentEnvName(selected.getName());
-                    controller.loadEnv(selected.getUrl(), selected.getPort(), selected.getName());
+                    getController().setCurrentEnvName(selected.getName());
+                    getController().loadEnv(selected.getUrl(), selected.getPort(), selected.getName());
                     cursorSwitch(Cursor.DEFAULT);
-                    Platform.runLater(() -> view.loadScene(AppScene.ENV_WORK));
+                    Platform.runLater(() -> getView().loadScene(AppScene.ENV_WORK));
                 } catch (ConnectionException | IllegalArgumentException | DaemonResponseException f) {
                     Platform.runLater(() -> {
-                        view.getStage().getScene().setCursor(Cursor.DEFAULT);
-                        DialogUtils.networkErrorDialog(f, view.getStage());
+                        getView().getStage().getScene().setCursor(Cursor.DEFAULT);
+                        DialogUtils.networkErrorDialog(f, getView().getStage());
                     });
                 } catch (IOException f) {
                     Platform.runLater(() -> {
-                        view.getStage().getScene().setCursor(Cursor.DEFAULT);
-                        DialogUtils.fileErrorDialog(f, view.getStage());
+                        getView().getStage().getScene().setCursor(Cursor.DEFAULT);
+                        DialogUtils.fileErrorDialog(f, getView().getStage());
                     });
                 }
             }).start();
@@ -100,18 +94,18 @@ public class MainSceneController extends SceneControllerImpl {
         remove.setOnAction(e -> {
             final EnvPreView selected = listView.getSelectionModel().getSelectedItem();
             try {
-                controller.removeEnv(selected.getName());
+                getController().removeEnv(selected.getName());
                 connect.setDisable(true);
                 remove.setDisable(true);
                 initialize();
             } catch (IOException f) {
-               DialogUtils.fileErrorDialog(f, view.getStage());
+               DialogUtils.fileErrorDialog(f, getView().getStage());
             }
         });
     }
 
     private void listViewSetup() {
-        final ObservableList<EnvPreView> viewItems = FXCollections.observableArrayList(controller.getEnvsList());
+        final ObservableList<EnvPreView> viewItems = FXCollections.observableArrayList(getController().getEnvsList());
         listView.setPlaceholder(new Label("No Docker runtime environment."));
         listView.setItems(viewItems);
         listView.setCellFactory(customCell());
@@ -124,6 +118,6 @@ public class MainSceneController extends SceneControllerImpl {
     }
 
     private void cursorSwitch(final Cursor cursor) {
-        Platform.runLater(() -> view.getStage().getScene().setCursor(cursor));
+        Platform.runLater(() -> getView().getStage().getScene().setCursor(cursor));
     }
 }

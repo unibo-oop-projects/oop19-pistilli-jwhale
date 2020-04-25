@@ -121,6 +121,11 @@ public class EnvController {
         env.cleanBuilder();
     }
 
+    public final String inspectContainer(final String containerName) throws ConnectionException, 
+    DaemonResponseException {
+        return containerHandler.inspect(containerName);
+    }
+
     public final List<ContainerPreView> getPreViewList() {
         return list;
     }
