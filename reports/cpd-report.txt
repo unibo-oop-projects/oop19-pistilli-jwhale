@@ -1,0 +1,181 @@
+Found a 14 line (112 tokens) duplication in the following files: 
+Starting at line 65 of D:\workspace\oop19-jwhale\src\jwhale\view\controller\AddEndPointController.java
+Starting at line 76 of D:\workspace\oop19-jwhale\src\jwhale\view\controller\MainSceneController.java
+
+                Platform.runLater(() -> getView().loadScene(AppScene.MAIN_SCENE));
+            } catch (ConnectionException | IllegalArgumentException | DaemonResponseException f) {
+                Platform.runLater(() -> {
+                    getView().getStage().getScene().setCursor(Cursor.DEFAULT);
+                    DialogUtils.networkErrorDialog(f, getView().getStage());
+                });
+            } catch (IOException f) {
+                Platform.runLater(() -> {
+                    getView().getStage().getScene().setCursor(Cursor.DEFAULT);
+                    DialogUtils.fileErrorDialog(f, getView().getStage());
+                });
+            }
+        }).start();
+    }
+=====================================================================
+Found a 7 line (63 tokens) duplication in the following files: 
+Starting at line 104 of D:\workspace\oop19-jwhale\src\jwhale\view\controller\EnvSceneController.java
+Starting at line 284 of D:\workspace\oop19-jwhale\src\jwhale\view\controller\EnvSceneController.java
+
+            initialize();
+        } catch (ConnectionException | DaemonResponseException e) {
+            Platform.runLater(() -> DialogUtils.networkErrorDialog(e, getView().getStage()));
+        } catch (IOException e) {
+            Platform.runLater(() -> DialogUtils.fileErrorDialog(e, getView().getStage()));
+        }
+    }
+=====================================================================
+Found a 6 line (48 tokens) duplication in the following files: 
+Starting at line 66 of D:\workspace\oop19-jwhale\src\jwhale\view\controller\AddEndPointController.java
+Starting at line 180 of D:\workspace\oop19-jwhale\src\jwhale\view\controller\EnvSceneController.java
+Starting at line 77 of D:\workspace\oop19-jwhale\src\jwhale\view\controller\MainSceneController.java
+
+            } catch (ConnectionException | IllegalArgumentException | DaemonResponseException f) {
+                Platform.runLater(() -> {
+                    getView().getStage().getScene().setCursor(Cursor.DEFAULT);
+                    DialogUtils.networkErrorDialog(f, getView().getStage());
+                });
+            } catch (IOException f) {
+=====================================================================
+Found a 9 line (45 tokens) duplication in the following files: 
+Starting at line 265 of D:\workspace\oop19-jwhale\src\jwhale\view\controller\EnvSceneController.java
+Starting at line 296 of D:\workspace\oop19-jwhale\src\jwhale\view\controller\EnvSceneController.java
+
+                envController.removeContainer(selected.getName());
+                initialize();
+            } catch (ConnectionException | DaemonResponseException e) {
+                Platform.runLater(() -> DialogUtils.networkErrorDialog(e, getView().getStage()));
+            }
+        }).start();
+    }
+
+    private void backAction() {
+=====================================================================
+Found a 5 line (38 tokens) duplication in the following files: 
+Starting at line 103 of D:\workspace\oop19-jwhale\src\jwhale\view\controller\EnvSceneController.java
+Starting at line 265 of D:\workspace\oop19-jwhale\src\jwhale\view\controller\EnvSceneController.java
+
+                    envController.getControllerName());
+            initialize();
+        } catch (ConnectionException | DaemonResponseException e) {
+            Platform.runLater(() -> DialogUtils.networkErrorDialog(e, getView().getStage()));
+        } catch (IOException e) {
+=====================================================================
+Found a 6 line (37 tokens) duplication in the following files: 
+Starting at line 100 of D:\workspace\oop19-jwhale\src\jwhale\view\controller\EnvSceneController.java
+Starting at line 191 of D:\workspace\oop19-jwhale\src\jwhale\view\controller\EnvSceneController.java
+
+            envController.pushContainer();
+            getController().loadEnv(envController.getUrl(), 
+                    envController.getPort(), 
+                    envController.getControllerName());
+            initialize();
+        } catch (ConnectionException | DaemonResponseException e) {
+=====================================================================
+Found a 5 line (36 tokens) duplication in the following files: 
+Starting at line 103 of D:\workspace\oop19-jwhale\src\jwhale\view\controller\EnvSceneController.java
+Starting at line 296 of D:\workspace\oop19-jwhale\src\jwhale\view\controller\EnvSceneController.java
+
+                    envController.getControllerName());
+            initialize();
+        } catch (ConnectionException | DaemonResponseException e) {
+            Platform.runLater(() -> DialogUtils.networkErrorDialog(e, getView().getStage()));
+        } catch (IOException e) {
+=====================================================================
+Found a 4 line (33 tokens) duplication in the following files: 
+Starting at line 104 of D:\workspace\oop19-jwhale\src\jwhale\view\controller\EnvSceneController.java
+Starting at line 254 of D:\workspace\oop19-jwhale\src\jwhale\view\controller\EnvSceneController.java
+Starting at line 266 of D:\workspace\oop19-jwhale\src\jwhale\view\controller\EnvSceneController.java
+Starting at line 284 of D:\workspace\oop19-jwhale\src\jwhale\view\controller\EnvSceneController.java
+Starting at line 297 of D:\workspace\oop19-jwhale\src\jwhale\view\controller\EnvSceneController.java
+
+            initialize();
+        } catch (ConnectionException | DaemonResponseException e) {
+            Platform.runLater(() -> DialogUtils.networkErrorDialog(e, getView().getStage()));
+        } catch (IOException e) {
+=====================================================================
+Found a 4 line (31 tokens) duplication in the following files: 
+Starting at line 66 of D:\workspace\oop19-jwhale\src\jwhale\view\controller\AddEndPointController.java
+Starting at line 71 of D:\workspace\oop19-jwhale\src\jwhale\view\controller\AddEndPointController.java
+Starting at line 180 of D:\workspace\oop19-jwhale\src\jwhale\view\controller\EnvSceneController.java
+Starting at line 77 of D:\workspace\oop19-jwhale\src\jwhale\view\controller\MainSceneController.java
+Starting at line 82 of D:\workspace\oop19-jwhale\src\jwhale\view\controller\MainSceneController.java
+
+            } catch (ConnectionException | IllegalArgumentException | DaemonResponseException f) {
+                Platform.runLater(() -> {
+                    getView().getStage().getScene().setCursor(Cursor.DEFAULT);
+                    DialogUtils.networkErrorDialog(f, getView().getStage());
+=====================================================================
+Found a 4 line (29 tokens) duplication in the following files: 
+Starting at line 59 of D:\workspace\oop19-jwhale\src\jwhale\view\controller\AddEndPointController.java
+Starting at line 169 of D:\workspace\oop19-jwhale\src\jwhale\view\controller\EnvSceneController.java
+
+    private void addEndPoint() {
+        new Thread(() -> {
+            try {
+                getView().getStage().getScene().setCursor(Cursor.WAIT);
+=====================================================================
+Found a 13 line (28 tokens) duplication in the following files: 
+Starting at line 48 of D:\workspace\oop19-jwhale\src\jwhale\model\ContainerHandler.java
+Starting at line 66 of D:\workspace\oop19-jwhale\src\jwhale\model\ContainerHandler.java
+Starting at line 106 of D:\workspace\oop19-jwhale\src\jwhale\model\ContainerHandler.java
+Starting at line 49 of D:\workspace\oop19-jwhale\src\jwhale\model\ItemHandler.java
+Starting at line 104 of D:\workspace\oop19-jwhale\src\jwhale\model\ItemHandler.java
+
+            updateContainerStatus(op, container);
+        } else {
+            throw new DaemonResponseException(String.valueOf(connector.getResponse().statusCode()));
+        }
+    }
+    /**
+     * Perform a remove operation.
+     * @param containerName
+     *          container's name
+     * @throws ConnectionException
+     * @throws DaemonResponseException
+     */
+    public final void removeOp(final String containerName) throws ConnectionException, 
+=====================================================================
+Found a 13 line (27 tokens) duplication in the following files: 
+Starting at line 48 of D:\workspace\oop19-jwhale\src\jwhale\model\ContainerHandler.java
+Starting at line 66 of D:\workspace\oop19-jwhale\src\jwhale\model\ContainerHandler.java
+Starting at line 86 of D:\workspace\oop19-jwhale\src\jwhale\model\ContainerHandler.java
+Starting at line 106 of D:\workspace\oop19-jwhale\src\jwhale\model\ContainerHandler.java
+Starting at line 49 of D:\workspace\oop19-jwhale\src\jwhale\model\ItemHandler.java
+Starting at line 104 of D:\workspace\oop19-jwhale\src\jwhale\model\ItemHandler.java
+
+            updateContainerStatus(op, container);
+        } else {
+            throw new DaemonResponseException(String.valueOf(connector.getResponse().statusCode()));
+        }
+    }
+    /**
+     * Perform a remove operation.
+     * @param containerName
+     *          container's name
+     * @throws ConnectionException
+     * @throws DaemonResponseException
+     */
+    public final void removeOp(final String containerName) throws ConnectionException, 
+=====================================================================
+Found a 3 line (27 tokens) duplication in the following files: 
+Starting at line 129 of D:\workspace\oop19-jwhale\src\jwhale\model\Environment.java
+Starting at line 133 of D:\workspace\oop19-jwhale\src\jwhale\model\Environment.java
+Starting at line 137 of D:\workspace\oop19-jwhale\src\jwhale\model\Environment.java
+Starting at line 141 of D:\workspace\oop19-jwhale\src\jwhale\model\Environment.java
+
+        connector.sendRequest(new NetworkList().baseSetup().configOperation().buildCall());
+        validator.validate(connector.getResponse());
+        EnvUtils.trackNetworks(connector.getResponse().body(), networks);
+=====================================================================
+Found a 3 line (25 tokens) duplication in the following files: 
+Starting at line 220 of D:\workspace\oop19-jwhale\src\jwhale\view\controller\EnvSceneController.java
+Starting at line 110 of D:\workspace\oop19-jwhale\src\jwhale\view\controller\MainSceneController.java
+
+        listView.setCellFactory(customCell());
+        listView.setOnMouseClicked(e -> {
+            if (listView.getSelectionModel().getSelectedItem() != null) {
