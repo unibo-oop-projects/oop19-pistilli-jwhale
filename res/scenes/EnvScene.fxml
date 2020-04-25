@@ -65,11 +65,6 @@
                   <Button fx:id="start" disable="true" mnemonicParsing="false" text="Start" />
                   <Button fx:id="stop" disable="true" mnemonicParsing="false" text="Stop" />
                   <Button fx:id="restart" disable="true" mnemonicParsing="false" text="Restart" />
-                  <Button fx:id="remove" disable="true" mnemonicParsing="false" text="Remove">
-                     <VBox.margin>
-                        <Insets />
-                     </VBox.margin>
-                  </Button>
                </children>
                <padding>
                   <Insets bottom="10.0" left="10.0" />
@@ -79,6 +74,14 @@
                <padding>
                   <Insets bottom="10.0" left="10.0" />
                </padding>
+               <children>
+                  <Button fx:id="remove" disable="true" mnemonicParsing="false" text="Remove">
+                     <VBox.margin>
+                        <Insets top="30.0" />
+                     </VBox.margin>
+                  </Button>
+                  <Button fx:id="rename" disable="true" mnemonicParsing="false" text="Rename" />
+               </children>
             </VBox>
          </children>
       </HBox>

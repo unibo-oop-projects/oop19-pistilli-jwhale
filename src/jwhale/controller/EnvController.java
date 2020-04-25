@@ -64,6 +64,7 @@ public class EnvController {
     public final void removeContainer(final String containerName) throws ConnectionException, 
     DaemonResponseException {
         containerHandler.removeOp(containerName);
+        list.removeIf(p -> p.getName().equals(containerName));
     }
 
     public final void renameContainer(final String containerName, final String newName) throws ConnectionException, 

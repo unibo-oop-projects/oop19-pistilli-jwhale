@@ -2,6 +2,7 @@ package jwhale.view.controller;
 
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.util.Optional;
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -11,8 +12,10 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.scene.control.MenuItem;
+import javafx.scene.control.TextInputDialog;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.stage.Modality;
 import javafx.util.Callback;
 import jwhale.controller.ContainerPreView;
 import jwhale.controller.EnvController;
@@ -43,6 +46,8 @@ public class EnvSceneController extends SceneControllerImpl {
     private MenuItem volumeItem;
     @FXML
     private MenuItem inspectItem;
+    @FXML
+    private Button rename;
 
     private EnvController envController;
 
@@ -50,10 +55,13 @@ public class EnvSceneController extends SceneControllerImpl {
 
     private String envName;
 
+    private ObservableList<ContainerPreView> viewItems;
+
     public final void initialize() {
         Platform.runLater(() -> {
             envName = getController().getCurrentEnvName();
             envController = getController().getEnvController(envName);
+            viewItems = FXCollections.observableArrayList(envController.getPreViewList());
             listSetup();
             backAction();
             setBtnsGraphic();
@@ -74,8 +82,7 @@ public class EnvSceneController extends SceneControllerImpl {
     }
 
     private void listSetup() {
-        final ObservableList<ContainerPreView> viewItems = FXCollections.observableArrayList(envController.getPreViewList());
-        listView.setPlaceholder(new Label("No Docker runtime environment."));
+        listView.setPlaceholder(new Label("No Docker containers."));
         listView.setItems(viewItems);
         listView.setCellFactory(customCell());
         listView.setOnMouseClicked(e -> {
@@ -97,11 +104,13 @@ public class EnvSceneController extends SceneControllerImpl {
             start.setDisable(true);
             remove.setDisable(true);
             restart.setDisable(false);
+            rename.setDisable(false);
         } else {
             stop.setDisable(true);
             start.setDisable(false);
             remove.setDisable(false);
             restart.setDisable(true);
+            rename.setDisable(false);
         }
 
     }
@@ -121,11 +130,10 @@ public class EnvSceneController extends SceneControllerImpl {
         new Thread(() -> {
             try {
                 envController.removeContainer(selected.getName());
-                Platform.runLater(() -> initialize());
+                initialize();
             } catch (ConnectionException | DaemonResponseException e) {
                 Platform.runLater(() -> DialogUtils.networkErrorDialog(e, getView().getStage()));
             }
-            Platform.runLater(() -> listSetup());
         }).start();
     }
 
@@ -149,11 +157,24 @@ public class EnvSceneController extends SceneControllerImpl {
         }).start();
     }
 
+    private void renameAction(final String newName) {
+        new Thread(() -> {
+            try {
+                envController.renameContainer(selected.getName(), newName);
+                initialize();
+            } catch (ConnectionException | DaemonResponseException e) {
+                Platform.runLater(() -> DialogUtils.networkErrorDialog(e, getView().getStage()));
+            } 
+        }).start();
+    }
+
     private void afterClick() {
+        listView.getSelectionModel().selectFirst();
         start.setDisable(true);
         stop.setDisable(true);
         remove.setDisable(true);
         restart.setDisable(true);
+        rename.setDisable(true);
     }
 
     private void exportInspect(final String fileName, final String result) 
@@ -169,6 +190,7 @@ public class EnvSceneController extends SceneControllerImpl {
         remove.setGraphic(getBtnImg("remove.png"));
         stop.setGraphic(getBtnImg("stop.png"));
         restart.setGraphic(getBtnImg("restart.png"));
+        rename.setGraphic(getBtnImg("rename.png"));
     }
 
     private void setBtnsActions() {
@@ -188,5 +210,18 @@ public class EnvSceneController extends SceneControllerImpl {
             removeAction();
             afterClick();
         });
+        rename.setOnAction(e -> {
+            final TextInputDialog input = new TextInputDialog();
+            input.initModality(Modality.WINDOW_MODAL);
+            input.initOwner(this.getView().getStage());
+            input.setTitle("Rename Container");
+            input.setHeaderText("Enter your name:");
+            final Optional<String> res = input.showAndWait();
+            res.ifPresent(f -> {
+                renameAction(f);
+            });
+            afterClick();
+        });
     }
+
 }

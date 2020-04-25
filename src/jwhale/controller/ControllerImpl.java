@@ -65,7 +65,6 @@ public class ControllerImpl implements Controller {
         }
     }
 
-
     @Override
     public final void removeEnv(final String envName) throws IOException {
         model.removeEnv(envName);
