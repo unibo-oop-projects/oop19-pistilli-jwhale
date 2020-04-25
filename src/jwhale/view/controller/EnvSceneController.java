@@ -1,22 +1,28 @@
 package jwhale.view.controller;
 
+import java.io.File;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.util.NoSuchElementException;
 import java.util.Optional;
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.scene.Cursor;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.scene.control.MenuItem;
 import javafx.scene.control.TextInputDialog;
+import javafx.scene.control.skin.ListViewSkin;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.stage.FileChooser;
 import javafx.stage.Modality;
 import javafx.util.Callback;
+import jwhale.commons.ItemType;
 import jwhale.controller.ContainerPreView;
 import jwhale.controller.EnvController;
 import jwhale.model.connector.ConnectionException;
@@ -39,15 +45,23 @@ public class EnvSceneController extends SceneControllerImpl {
     @FXML
     private Button remove;
     @FXML
-    private MenuItem imageItem;
-    @FXML
-    private MenuItem networksItem;
-    @FXML
-    private MenuItem volumeItem;
-    @FXML
     private MenuItem inspectItem;
     @FXML
     private Button rename;
+    @FXML
+    private MenuItem pullImage;
+    @FXML
+    private MenuItem removeImage;
+    @FXML
+    private MenuItem buildImage;
+    @FXML
+    private MenuItem createNetwork;
+    @FXML
+    private MenuItem removeNetwork;
+    @FXML
+    private MenuItem createVolume;
+    @FXML
+    private MenuItem removeVolume;
 
     private EnvController envController;
 
@@ -66,10 +80,98 @@ public class EnvSceneController extends SceneControllerImpl {
             backAction();
             setBtnsGraphic();
             setBtnsActions();
-            inspectItem.setOnAction(e -> {
-                inspect();
-            });
+            imageActions();
+            networkActions();
+            volumesActions();
+            inspectItem.setOnAction(e -> inspect());
         });
+    }
+
+    private void imageActions() {
+        pullImage.setOnAction(e -> {
+            final DialogRunnable pull = (name) -> createItemAction(name, ItemType.IMAGE);
+            inputDialogAction("Pull Image", "Enter image name [Docker Hub]:", pull);
+            afterClick();
+        });
+        removeImage.setOnAction(e -> {
+            final DialogRunnable remove = (name) -> removeItemAction(name, ItemType.IMAGE);
+            inputDialogAction("Remove Image", "Enter image name to remove :", remove);
+            afterClick();
+        });
+        buildImage.setOnAction(e -> {
+            final FileChooser picker = new FileChooser();
+            picker.setTitle("Select tar archive");
+            picker.getExtensionFilters().add(new FileChooser.ExtensionFilter("Tar archive", "*.tar"));
+            final File archive = picker.showOpenDialog(getView().getStage().getScene().getWindow());
+            if (archive != null) {
+                try {
+                    final String archiveName = archive.getName();
+                    envController.imageBuild(archiveName.substring(0, archiveName.lastIndexOf(".tar")), 
+                            archive.getAbsolutePath());
+                    DialogUtils.successfulOperation(getView().getStage());
+                } catch (ConnectionException | DaemonResponseException e1) {
+                    DialogUtils.networkErrorDialog(e1, getView().getStage());
+                } catch (IOException e1) {
+                    DialogUtils.fileErrorDialog(e1, getView().getStage());
+                } 
+            }
+        });
+    }
+
+    private void networkActions() {
+        createNetwork.setOnAction(e -> {
+            final DialogRunnable nCreate = (nName) -> createItemAction(nName, ItemType.NETWORK);
+            inputDialogAction("Create Network", "Enter Network name: ", nCreate);
+            afterClick();
+        });
+        removeNetwork.setOnAction(e -> {
+            final DialogRunnable nRemove = (nName) -> removeItemAction(nName, ItemType.NETWORK);
+            inputDialogAction("Remove Network", "Enter Network name to remove :", nRemove);
+            afterClick();
+        });
+    }
+
+    private void volumesActions() {
+        createVolume.setOnAction(e -> {
+            final DialogRunnable vCreate = (vName) -> createItemAction(vName, ItemType.VOLUME);
+            inputDialogAction("Create Volume", "Enter Volume name: ", vCreate);
+            afterClick();
+        });
+        removeVolume.setOnAction(e -> {
+            final DialogRunnable vRemove = (name) -> removeItemAction(name, ItemType.VOLUME);
+            inputDialogAction("Remove Volume", "Enter network name to remove :", vRemove);
+            afterClick();
+        });
+    }
+
+    private void createItemAction(final String itemName, final ItemType type) {
+        new Thread(() -> {
+            try {
+                getView().getStage().getScene().setCursor(Cursor.WAIT);
+                if (type.equals(ItemType.VOLUME)) {
+                    envController.createItem(itemName, envController.getMountPath(itemName), type);
+                } else {
+                    envController.createItem(itemName, type);
+                }
+                getView().getStage().getScene().setCursor(Cursor.DEFAULT);
+                Platform.runLater(() -> DialogUtils.successfulOperation(getView().getStage()));
+            } catch (ConnectionException | DaemonResponseException f) {
+                Platform.runLater(() -> {
+                    getView().getStage().getScene().setCursor(Cursor.DEFAULT);
+                    DialogUtils.networkErrorDialog(f, getView().getStage());
+                });
+            }
+        }).start();
+    }
+
+    private void removeItemAction(final String itemName, final ItemType type) {
+        try {
+            envController.removeItem(itemName, type);
+        } catch (ConnectionException | DaemonResponseException e) {
+            DialogUtils.networkErrorDialog(e, getView().getStage());
+        } catch (NoSuchElementException n) {
+            DialogUtils.itemRemoveErrorDialog(n, getView().getStage());
+        }
     }
 
     private Callback<ListView<ContainerPreView>, ListCell<ContainerPreView>> customCell() {
@@ -148,7 +250,7 @@ public class EnvSceneController extends SceneControllerImpl {
             try {
                 final String result = envController.inspectContainer(selected.getName());
                 exportInspect(selected.getName() + ".txt", result);
-                Platform.runLater(() -> DialogUtils.successfulInspect(getView().getStage()));
+                Platform.runLater(() -> DialogUtils.successfulOperation(getView().getStage()));
             } catch (ConnectionException | DaemonResponseException e) {
                 Platform.runLater(() -> DialogUtils.networkErrorDialog(e, getView().getStage()));
             } catch (IOException e) {
@@ -169,7 +271,7 @@ public class EnvSceneController extends SceneControllerImpl {
     }
 
     private void afterClick() {
-        listView.getSelectionModel().selectFirst();
+        listView.getSelectionModel().clearSelection();
         start.setDisable(true);
         stop.setDisable(true);
         remove.setDisable(true);
@@ -183,6 +285,18 @@ public class EnvSceneController extends SceneControllerImpl {
             writer.print(result);
             writer.close();
         }
+    }
+
+    private void inputDialogAction(final String title, final String msg, final DialogRunnable exe) {
+        final TextInputDialog input = new TextInputDialog();
+        input.initModality(Modality.WINDOW_MODAL);
+        input.initOwner(this.getView().getStage());
+        input.setTitle(title);
+        input.setHeaderText(msg);
+        final Optional<String> res = input.showAndWait();
+        res.ifPresent(f -> {
+            exe.execute(f);
+        });
     }
 
     private void setBtnsGraphic() {
@@ -211,15 +325,8 @@ public class EnvSceneController extends SceneControllerImpl {
             afterClick();
         });
         rename.setOnAction(e -> {
-            final TextInputDialog input = new TextInputDialog();
-            input.initModality(Modality.WINDOW_MODAL);
-            input.initOwner(this.getView().getStage());
-            input.setTitle("Rename Container");
-            input.setHeaderText("Enter your name:");
-            final Optional<String> res = input.showAndWait();
-            res.ifPresent(f -> {
-                renameAction(f);
-            });
+            final DialogRunnable exe = f -> renameAction(f);
+            inputDialogAction("Rename Container", "Enter new container name:", exe);
             afterClick();
         });
     }

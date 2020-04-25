@@ -23,17 +23,24 @@ public final class DialogUtils {
         final Alert alert = getErrorAlertTemplate(pStage);
         alert.setTitle("File Error");
         alert.setHeaderText("File Error");
-        alert.setContentText("data.json file may be damaged or inaccessible.");
+        alert.setContentText("Files may be damaged or inaccessible.");
         alert.show();
     }
 
-    public static void successfulInspect(final Stage pStage) {
+    public static void itemRemoveErrorDialog(final Exception e, final Stage pStage) {
+        final Alert alert = getErrorAlertTemplate(pStage);
+        alert.setTitle("Item remove error");
+        alert.setHeaderText("Item doesn't exist.");
+        alert.setContentText("Could not remove item.");
+        alert.show();
+    }
+
+    public static void successfulOperation(final Stage pStage) {
         final Alert alert = new Alert(AlertType.INFORMATION);
         alert.initOwner(pStage);
-        alert.setTitle("Inspect container");
+        alert.setTitle("Operation Complete");
         alert.setResizable(false);
-        alert.setHeaderText("Container successfull inspected");
-        alert.setContentText("Inspection result file created in root folder.");
+        alert.setHeaderText("Operation successful!");
         alert.show();
     }
     private static Alert getErrorAlertTemplate(final Stage pStage) {

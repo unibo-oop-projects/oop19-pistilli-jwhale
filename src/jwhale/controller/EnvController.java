@@ -108,7 +108,7 @@ public class EnvController {
         containerBuilder.setImage(imageName);
     }
 
-    public final void setcontainerVolume(final String volumeName) {
+    public final void setContainerVolume(final String volumeName) {
         containerBuilder.setVolume(volumeName);
     }
 
