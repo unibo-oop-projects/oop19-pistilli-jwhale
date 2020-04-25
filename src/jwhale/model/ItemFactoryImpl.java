@@ -1,7 +1,10 @@
 package jwhale.model;
 
 import jwhale.commons.ItemType;
-
+/**
+ * Item factory implementation.
+ *
+ */
 public class ItemFactoryImpl implements ItemFactory {
 
     @Override

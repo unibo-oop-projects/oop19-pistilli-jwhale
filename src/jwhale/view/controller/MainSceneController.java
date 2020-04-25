@@ -22,7 +22,6 @@ import jwhale.view.AppScene;
 import jwhale.view.DialogUtils;
 
 public class MainSceneController extends SceneControllerImpl {
-
     @FXML
     private MenuItem addEnv;
     @FXML
@@ -51,7 +50,7 @@ public class MainSceneController extends SceneControllerImpl {
         });
     }
 
-    private Callback<ListView<EnvPreView>, ListCell<EnvPreView>> customCell() {
+    private Callback<ListView<EnvPreView>, ListCell<EnvPreView>> customCellforEnv() {
         return new Callback<ListView<EnvPreView>, ListCell<EnvPreView>>() {
             @Override
             public ListCell<EnvPreView> call(final ListView<EnvPreView> listView) {
@@ -105,10 +104,10 @@ public class MainSceneController extends SceneControllerImpl {
     }
 
     private void listViewSetup() {
-        final ObservableList<EnvPreView> viewItems = FXCollections.observableArrayList(getController().getEnvsList());
+        final ObservableList<EnvPreView> obsItems = FXCollections.observableArrayList(getController().getEnvsList());
         listView.setPlaceholder(new Label("No Docker runtime environment."));
-        listView.setItems(viewItems);
-        listView.setCellFactory(customCell());
+        listView.setItems(obsItems);
+        listView.setCellFactory(customCellforEnv());
         listView.setOnMouseClicked(e -> {
             if (listView.getSelectionModel().getSelectedItem() != null) {
                 connect.setDisable(false);

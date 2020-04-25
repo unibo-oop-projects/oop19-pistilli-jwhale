@@ -57,10 +57,10 @@ public class ItemHandler {
         final Item item = factory.defaultItemCreate(itemName, t);
         final Set<Item> set = t.toString().equals(NETWORK) ? networks : images;
         if (t.toString().equals(NETWORK)) {
-            v.setStatusCode(ALT_CREATION);
             connector.sendRequest(new NetworkCreate().create(item.getName())
                     .configOperation()
                     .buildCall());
+            v.setStatusCode(ALT_CREATION);
         } else {
             v.setStatusCode(DEF_CREATION);
             connector.sendRequest(new ImagePull().create(item.getName())
@@ -70,30 +70,29 @@ public class ItemHandler {
         itemCreateSupport(connector.getResponse(), set, item);
     }
 
-    public final void createOperation(final String itemName, final String feature, final ItemType t) 
+    public final void createOperation(final String itemName, final String feature, final ItemType type) 
             throws ConnectionException, DaemonResponseException {
-        final Item item = factory.specificItemCreate(itemName, feature, t);
-        final Set<Item> set = t.toString().equals(NETWORK) ? networks 
-                : (t.toString().equals(IMAGE) ? images : volumes);
-        if (item instanceof Network) {
+        final Item defaultItem = factory.specificItemCreate(itemName, feature, type);
+        final Set<Item> itemSet = getSet(type);
+        if (defaultItem instanceof Network) {
             v.setStatusCode(ALT_CREATION);
-            connector.sendRequest(new NetworkCreate().create(item.getName())
-                    .setDriver(item.getFeature())
+            connector.sendRequest(new NetworkCreate().create(defaultItem.getName())
+                    .setDriver(defaultItem.getFeature())
                     .configOperation()
                     .buildCall());
-        } else if (item instanceof Volume) {
+        } else if (defaultItem instanceof Volume) {
             v.setStatusCode(ALT_CREATION);
-            connector.sendRequest(new VolumeCreate().create(item.getName())
+            connector.sendRequest(new VolumeCreate().create(defaultItem.getName())
                     .configOperation()
                     .buildCall());
         } else {
             v.setStatusCode(DEF_CREATION);
-            connector.sendRequest(new ImagePull().create(item.getName())
-                    .setVersion(item.getFeature())
+            connector.sendRequest(new ImagePull().create(defaultItem.getName())
+                    .setVersion(defaultItem.getFeature())
                     .configOperation()
                     .buildCall());
         }
-        itemCreateSupport(connector.getResponse(), set, item);
+        itemCreateSupport(connector.getResponse(), itemSet, defaultItem);
     }
 
     public final void imageBuild(final String tag, final String archivePath) throws ConnectionException, 
@@ -107,7 +106,10 @@ public class ItemHandler {
             throw new DaemonResponseException(String.valueOf(connector.getResponse().statusCode()));
         }
     }
-
+    /**
+     * 
+     * @param def
+     */
     public final void setDefMountPoint(final String def) {
         this.defMountPoint = def;
     }

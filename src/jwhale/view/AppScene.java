@@ -1,5 +1,7 @@
 package jwhale.view;
-
+/**
+ * Scenes fxml path.
+ */
 public enum AppScene {
     /**
      * Main scene fxml.
@@ -21,7 +23,11 @@ public enum AppScene {
     AppScene(final String fileName) {
         this.fileName = fileName;
     }
-
+    /**
+     * Get relative fxml path.
+     * @return
+     *  relative fxml path.
+     */
     public String getScenePath() {
         return PATH + fileName + EXT;
     }

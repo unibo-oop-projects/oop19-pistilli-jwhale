@@ -7,16 +7,23 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import jwhale.commons.ItemType;
 
-
+/**
+ * Utility class for environment pulling operation.
+ */
 public final class EnvUtils {
-
     private static final String DEF_NET = "bridge";
     private static final String DEF_VOLUME = "data";
     private static ItemFactory factory = new ItemFactoryImpl();
 
     private EnvUtils() {
     }
-
+    /**
+     * Tracks all remote images.
+     * @param imageResponse
+     *          image's data recovered.
+     * @param images
+     *          data set to store images.
+     */
     public static void trackImages(final String imageResponse, final Set<Item> images) {
         final JsonArray jsonArray = new Gson().fromJson(imageResponse, JsonArray.class);
         images.clear();
@@ -29,7 +36,13 @@ public final class EnvUtils {
             images.add(factory.specificItemCreate(out[0], out[1], ItemType.IMAGE));
         });
     }
-
+    /**
+     * Tracks all remote volumes.
+     * @param volumeResponse
+     *          volume's data recovered.
+     * @param volumes
+     *          data set to store volumes.
+     */
     public static void trackVolumes(final String volumeResponse, final Set<Item> volumes) {
         final JsonObject jsonObject = new Gson().fromJson(volumeResponse, JsonObject.class);
         volumes.clear();
@@ -38,7 +51,19 @@ public final class EnvUtils {
                     e.getAsJsonObject().get("Mountpoint").getAsString(), ItemType.VOLUME));
         });
     }
-
+    /**
+     * Tracks all remote containers.
+     * @param containerResponse
+     *          containers's data recovered.
+     * @param containers
+     *          data set to store containers.
+     * @param images
+     *          data set with images stored.
+     * @param volumes
+     *          data set with volumes stored.
+     * @param networks
+     *          data set with networks stored.
+     */
     public static void trackContainers(final String containerResponse, final Set<Container> containers,
             final Set<Item> networks, final Set<Item> images, final Set<Item> volumes) {
         final JsonArray jsonArray = new Gson().fromJson(containerResponse, JsonArray.class);

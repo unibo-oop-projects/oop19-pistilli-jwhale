@@ -15,9 +15,10 @@ import com.google.gson.JsonParser;
 import jwhale.model.Model;
 import jwhale.model.connector.ConnectionException;
 import jwhale.model.connector.DaemonResponseException;
-
+/**
+ * Controller interface implementation. It represents the system's controller.
+ */
 public class ControllerImpl implements Controller {
-
     private static final String DATA = "data.json";
     private static final String URL = "url";
     private static final String PORT = "port";
@@ -51,12 +52,10 @@ public class ControllerImpl implements Controller {
     public final void loadEnv(final String url, final String port, final String name) 
             throws ConnectionException, DaemonResponseException, IOException {
         if (!envControllers.stream().anyMatch(e -> e.getControllerName().equals(name))) {
-            model.createEnv(url, port, name);
-            envControllers.add(new EnvController(model.getEnv(name)));
+            updateEnv(url, port, name);
         } else {
             envControllers.removeIf(f -> f.getControllerName().equals(name));
-            model.createEnv(url, port, name);
-            envControllers.add(new EnvController(model.getEnv(name)));
+            updateEnv(url, port, name);
         }
         final JsonObject newEnv = new JsonObject();
         newEnv.addProperty(URL, url);
@@ -122,4 +121,9 @@ public class ControllerImpl implements Controller {
         return Files.readString(Paths.get(DATA));
     }
 
+    private void updateEnv(final String url, final String port, final String name) throws ConnectionException, 
+    DaemonResponseException {
+        model.createEnv(url, port, name);
+        envControllers.add(new EnvController(model.getEnv(name)));
+    }
 }

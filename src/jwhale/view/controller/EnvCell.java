@@ -5,9 +5,10 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import jwhale.controller.EnvPreView;
-
+/**
+ * List Cell customization for listview in environment scene.
+ */
 public class EnvCell extends ListCell<EnvPreView> {
-
     private final Text name = new Text();
     private final Text address = new Text();
     private final VBox envInfo = new VBox(name, address);

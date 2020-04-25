@@ -4,7 +4,6 @@ import java.io.File;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.List;
-import java.util.NoSuchElementException;
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -104,9 +103,9 @@ public class EnvSceneController extends SceneControllerImpl {
                     envController.getControllerName());
             initialize();
         } catch (ConnectionException | DaemonResponseException e) {
-            DialogUtils.networkErrorDialog(e, getView().getStage());
+            Platform.runLater(() -> DialogUtils.networkErrorDialog(e, getView().getStage()));
         } catch (IOException e) {
-            DialogUtils.fileErrorDialog(e, getView().getStage());
+            Platform.runLater(() -> DialogUtils.fileErrorDialog(e, getView().getStage()));
         }
     }
 
@@ -190,15 +189,11 @@ public class EnvSceneController extends SceneControllerImpl {
     private void removeItemAction(final String itemName, final ItemType type) {
         try {
             envController.removeItem(itemName, type);
-            getController().loadEnv(envController.getUrl(), 
-                    envController.getPort(), 
-                    envController.getControllerName());
+            getController().loadEnv(envController.getUrl(), envController.getPort(), envController.getControllerName());
             initialize();
         } catch (ConnectionException | DaemonResponseException e) {
             DialogUtils.networkErrorDialog(e, getView().getStage());
-        } catch (NoSuchElementException n) {
-            DialogUtils.itemRemoveErrorDialog(n, getView().getStage());
-        } catch (IOException e) {
+        }  catch (IOException e) {
             DialogUtils.fileErrorDialog(e, getView().getStage());
         }
     }
@@ -286,7 +281,7 @@ public class EnvSceneController extends SceneControllerImpl {
             try {
                 final String result = envController.inspectContainer(selected.getName());
                 exportInspect(selected.getName() + ".txt", result);
-                Platform.runLater(() -> DialogUtils.successfulOperation(getView().getStage()));
+                DialogUtils.successfulOperation(getView().getStage());
             } catch (ConnectionException | DaemonResponseException e) {
                 Platform.runLater(() -> DialogUtils.networkErrorDialog(e, getView().getStage()));
             } catch (IOException e) {
@@ -334,12 +329,12 @@ public class EnvSceneController extends SceneControllerImpl {
     }
 
     private void choiceDialogAction(final List<String> choices, final String msg, final DialogRunnable setter) {
-        final ChoiceDialog<String> input = new ChoiceDialog<>(choices.get(0), choices);
-        input.initModality(Modality.WINDOW_MODAL);
-        input.initOwner(this.getView().getStage());
-        input.setTitle("Choice");
-        input.setHeaderText(msg);
-        final String res = input.showAndWait().get();
+        final ChoiceDialog<String> dialog = new ChoiceDialog<>(choices.get(0), choices);
+        dialog.initModality(Modality.WINDOW_MODAL);
+        dialog.initOwner(this.getView().getStage());
+        dialog.setTitle("Choice");
+        dialog.setHeaderText(msg);
+        final String res = dialog.showAndWait().get();
         setter.execute(res);
     }
 

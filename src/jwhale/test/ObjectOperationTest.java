@@ -61,8 +61,8 @@ public class ObjectOperationTest {
     @Test
     public void networkRemoveTest() {
         final ObjectOp<NetworkRemove> sampleNetwork = new NetworkRemove().target("imageName");
-        assertThrows(IllegalStateException.class, () -> new ImageDelete().configOperation());
-        assertEquals(Method.DELETE, sampleNetwork.configOperation().getMethod());
+        assertThrows(IllegalStateException.class, () -> new NetworkRemove().configOperation());
+        assertNotEquals(Method.GET, sampleNetwork.configOperation().getMethod());
         assertNotEquals(Optional.empty(), sampleNetwork.configOperation().getPathParam());
     }
 

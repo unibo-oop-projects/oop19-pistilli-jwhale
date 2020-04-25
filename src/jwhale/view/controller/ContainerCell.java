@@ -5,7 +5,9 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import jwhale.controller.ContainerPreView;
-
+/**
+ * List Cell customization for listview in environment scene.
+ */
 public class ContainerCell extends ListCell<ContainerPreView> {
     private final Text name = new Text();
     private final Text image = new Text();

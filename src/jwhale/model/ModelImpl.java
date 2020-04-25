@@ -4,9 +4,10 @@ import java.util.LinkedList;
 import java.util.List;
 import jwhale.model.connector.ConnectionException;
 import jwhale.model.connector.DaemonResponseException;
-
+/**
+ * Model implementation.
+ */
 public class ModelImpl implements Model {
-
     private final List<Environment> envs = new LinkedList<>();
 
     @Override

@@ -1,0 +1,4 @@
+src/jwhale/model/connector/Test.java:4:	UseUtilityClass: All methods are static.  Consider using a utility class instead. Alternatively, you could add a private constructor or make the class abstract to silence this warning.
+src/jwhale/model/connector/Test.java:4:	UseUtilityClass: All methods are static.  Consider using a utility class instead. Alternatively, you could add a private constructor or make the class abstract to silence this warning.
+src/jwhale/model/connector/Test.java:7:	UnusedLocalVariable: Avoid unused local variables such as 'env'.
+src/jwhale/model/connector/Test.java:7:	UnusedLocalVariable: Avoid unused local variables such as 'env'.

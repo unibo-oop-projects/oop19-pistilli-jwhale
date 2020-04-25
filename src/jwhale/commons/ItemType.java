@@ -1,16 +1,19 @@
 package jwhale.commons;
-
+/**
+ * Item type constants. Item is a container characterizer.
+ *
+ */
 public enum ItemType {
     /**
-     * Network type.
+     * Network item type.
      */
     NETWORK("Network"),
     /**
-     * Volume type.
+     * Volume item type.
      */
     VOLUME("Volume"),
     /**
-     * Image type.
+     * Image item type.
      */
     IMAGE("Image");
     private String name;
@@ -19,7 +22,7 @@ public enum ItemType {
         this.name = name;
     }
     /**
-     * Getter for section name.
+     * Getter for item name.
      * @return section name as String
      */
     public String toString() {

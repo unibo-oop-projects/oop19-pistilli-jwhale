@@ -13,9 +13,10 @@ import javafx.fxml.FXML;
 import javafx.scene.Cursor;
 import javafx.scene.control.Button;
 import javafx.scene.control.MenuItem;
-
+/**
+ * Add end point view controller.
+ */
 public class AddEndPointController extends SceneControllerImpl {
-
     @FXML
     private MenuItem close;
 
@@ -33,7 +34,9 @@ public class AddEndPointController extends SceneControllerImpl {
 
     @FXML
     private Button add;
-
+    /**
+     * Set action handler on graphic elements.
+     */
     public final void initialize() {
         Platform.runLater(() -> {
             close.setOnAction(e -> {
@@ -53,16 +56,12 @@ public class AddEndPointController extends SceneControllerImpl {
         });
     }
 
-    private void cursorSwitch(final Cursor cursor) {
-        Platform.runLater(() -> getView().getStage().getScene().setCursor(cursor));
-    }
-
     private void addEndPoint() {
         new Thread(() -> {
             try {
-                cursorSwitch(Cursor.WAIT);
+                getView().getStage().getScene().setCursor(Cursor.WAIT);
                 getController().loadEnv(trimAddress(address.getText()), port.getText(), name.getText());
-                cursorSwitch(Cursor.DEFAULT);
+                Platform.runLater(() -> getView().getStage().getScene().setCursor(Cursor.DEFAULT));
                 Platform.runLater(() -> getView().loadScene(AppScene.MAIN_SCENE));
             } catch (ConnectionException | IllegalArgumentException | DaemonResponseException f) {
                 Platform.runLater(() -> {

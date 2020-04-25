@@ -7,7 +7,9 @@ import jwhale.controller.Controller;
 import jwhale.controller.ControllerImpl;
 import jwhale.model.Model;
 import jwhale.model.ModelImpl;
-
+/**
+ * JavaFX launcher.
+ */
 public final class JWhale extends Application {
 
     public static void main(final String[] args) {

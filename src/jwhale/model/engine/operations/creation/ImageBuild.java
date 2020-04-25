@@ -16,7 +16,14 @@ public final class ImageBuild extends AbstractCreationalOpImpl<ImageBuild> {
     public ImageBuild() {
         super(Method.POST, EndPoint.BUILD);
     }
-
+    /**
+     * Get archive path.
+     * @param archivePath
+     *          tar archive path.
+     * @return
+     *          itself
+     * @throws IOException
+     */
     public ImageBuild getArchive(final String archivePath) throws IOException {
         getOperation().setBodyRequest(Files.readString(Paths.get(archivePath)));
         setSetup();

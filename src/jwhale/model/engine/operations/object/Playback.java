@@ -19,6 +19,11 @@ public enum Playback {
     Playback(final String operation) {
         this.operation = operation;
     }
+    /**
+     * Get to string end point representation.
+     * @return
+     *          string end point representation
+     */
     public String toString() {
         return this.operation;
     }
