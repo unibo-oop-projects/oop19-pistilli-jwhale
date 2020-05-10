@@ -44,3 +44,4 @@ tasks.withType<Test> {
 application {
     mainClassName = "jwhale.Launcher"
 }
+
