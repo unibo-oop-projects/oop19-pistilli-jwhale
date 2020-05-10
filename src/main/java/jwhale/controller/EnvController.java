@@ -222,7 +222,7 @@ public class EnvController {
     }
     /**
      * Set from which image the container will derive.
-     * @param imageName
+     * @param imageName - container's image name.
      */
     public final void setContainerImage(final String imageName) {
         containerBuilder.setImage(imageName);
@@ -261,8 +261,8 @@ public class EnvController {
      *          container to inspet.
      * @return
      *          string inspect data.
-     * @throws ConnectionException
-     * @throws DaemonResponseException
+     * @throws ConnectionException - Unavailable daemon.
+     * @throws DaemonResponseException - Unexpected response.
      */
     public final String inspectContainer(final String containerName) throws ConnectionException, 
     DaemonResponseException {

@@ -39,8 +39,8 @@ public final class Environment {
      *          environment port
      * @param name
      *          environment name
-     * @throws ConnectionException
-     * @throws DaemonResponseException
+     * @throws ConnectionException - Unavailable daemon.
+     * @throws DaemonResponseException - Unexpected response.
      */
     public Environment(final String url, final String port, final String name) throws ConnectionException, 
     DaemonResponseException {

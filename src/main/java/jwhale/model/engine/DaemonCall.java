@@ -75,7 +75,7 @@ public final class DaemonCall implements Call {
         }
         /**
          * Set query parameters.
-         * @param queryParams
+         * @param queryParams - query parameters data struct.
          * @return itself according to Builder pattern
          */
         public Builder setQueryParams(final Optional<Map<String, String>> queryParams) {

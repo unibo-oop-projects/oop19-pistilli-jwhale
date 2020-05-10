@@ -22,7 +22,7 @@ public final class ImageBuild extends AbstractCreationalOpImpl<ImageBuild> {
      *          tar archive path.
      * @return
      *          itself
-     * @throws IOException
+     * @throws IOException - Error while handling tar archive.
      */
     public ImageBuild getArchive(final String archivePath) throws IOException {
         getOperation().setBodyRequest(Files.readString(Paths.get(archivePath)));

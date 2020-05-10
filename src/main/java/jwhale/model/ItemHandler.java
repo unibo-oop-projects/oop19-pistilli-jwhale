@@ -107,8 +107,8 @@ public class ItemHandler {
         }
     }
     /**
-     * 
-     * @param def
+     * Set default mount point.
+     * @param def - mount point path
      */
     public final void setDefMountPoint(final String def) {
         this.defMountPoint = def;

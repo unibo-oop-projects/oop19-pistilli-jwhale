@@ -15,8 +15,8 @@ public interface Model {
      *          enironment port.
      * @param name
      *          environment name.
-     * @throws ConnectionException
-     * @throws DaemonResponseException
+     * @throws ConnectionException - Unavailable daemon.
+     * @throws DaemonResponseException - Unexpected response.
      */
     void createEnv(String url, String port, String name) 
             throws ConnectionException, DaemonResponseException;

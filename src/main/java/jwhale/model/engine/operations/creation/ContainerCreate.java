@@ -55,7 +55,7 @@ public final class ContainerCreate extends AbstractCreationalOpImpl<ContainerCre
     }
     /**
      * Sets Docker network mode. If not used, it will be "bridge".
-     * @param network
+     * @param network network name
      * @return itself
      */
     public ContainerCreate setNetwork(final String network) {

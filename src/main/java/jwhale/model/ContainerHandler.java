@@ -35,9 +35,9 @@ public class ContainerHandler {
      * Perform a playback operation.
      * @param containerName
      *          container's name.
-     * @param op
-     * @throws ConnectionException
-     * @throws DaemonResponseException
+     * @param op - operation to perform.
+     * @throws ConnectionException - Unavailable daemon.
+     * @throws DaemonResponseException - Unexpected response.
      */
     public final void playBackOp(final String containerName, final Playback op) throws ConnectionException, 
     DaemonResponseException {
@@ -54,8 +54,8 @@ public class ContainerHandler {
      * Perform a remove operation.
      * @param containerName
      *          container's name
-     * @throws ConnectionException
-     * @throws DaemonResponseException
+     * @throws ConnectionException - Unavailable daemon.
+     * @throws DaemonResponseException - Unexpected response.
      */
     public final void removeOp(final String containerName) throws ConnectionException, 
     DaemonResponseException {
@@ -74,8 +74,8 @@ public class ContainerHandler {
      *          container's name
      * @param newName
      *          new name
-     * @throws ConnectionException
-     * @throws DaemonResponseException
+     * @throws ConnectionException - Unavailable daemon.
+     * @throws DaemonResponseException - Unexpected response.
      */
     public final void renameOp(final String containerName, final String newName) throws ConnectionException, 
     DaemonResponseException {
@@ -94,8 +94,8 @@ public class ContainerHandler {
      *          container's 
      * @return
      *          container's information.
-     * @throws ConnectionException
-     * @throws DaemonResponseException
+     * @throws ConnectionException - Unavailable daemon.
+     * @throws DaemonResponseException - Unexpected response.
      */
     public final String inspect(final String containerName) throws ConnectionException, 
     DaemonResponseException {
@@ -112,8 +112,7 @@ public class ContainerHandler {
      * Push container operation.
      * @param toPush
      *          container to push 
-     * @throws ConnectionException
-     * @throws DaemonResponseException
+     * @throws ConnectionException - Unavailable daemon.
      */
     public final void pushContainer(final Container toPush) throws ConnectionException {
         connector.sendRequest(toPush.push().buildCall());

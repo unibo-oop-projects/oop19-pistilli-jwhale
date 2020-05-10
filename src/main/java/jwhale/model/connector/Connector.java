@@ -11,15 +11,15 @@ import jwhale.model.engine.Call;
 public interface Connector {
     /**
      * Check daemon availability.
-     * @throws ConnectionException
-     * @throws DaemonResponseException
+     * @throws ConnectionException - Unavailable daemon.
+     * @throws DaemonResponseException - Unexpected response.
      */
     void init() throws ConnectionException, DaemonResponseException;
     /**
      * Send a request to Docker daemon.
      * 
      * @param req - request to send.
-     * @throws ConnectionException 
+     * @throws ConnectionException - Unavailable daemon
      */
     void sendRequest(Call req) throws ConnectionException;
     /**

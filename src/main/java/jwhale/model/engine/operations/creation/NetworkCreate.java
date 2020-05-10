@@ -25,7 +25,7 @@ public final class NetworkCreate extends AbstractCreationalOpImpl<NetworkCreate>
     }
     /**
      * Sets network driver. If not used network will have "bridge" driver.
-     * @param driver
+     * @param driver - network driver to use.
      * @return itself
      */
     public NetworkCreate setDriver(final String driver) {

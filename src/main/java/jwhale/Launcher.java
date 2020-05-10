@@ -7,7 +7,7 @@ public final class Launcher {
     private Launcher() { }
     /**
      * Application launcher, JavaFX workaround.
-     * @param args
+     * @param args - initial args.
      */
     public static void main(final String[] args) {
         JWhale.main(args);
