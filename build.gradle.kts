@@ -1,3 +1,4 @@
+import de.aaschmid.gradle.plugins.cpd.Cpd
 // Declaration of the Gradle extension to use
 plugins {
     java
@@ -8,6 +9,11 @@ plugins {
      * The runnable jar will be found in build/libs/projectname-all.jar
      */
     id("com.github.johnrengelman.shadow") version "5.2.0"
+    checkstyle
+    pmd
+    id("de.aaschmid.cpd")
+    id("com.github.spotbugs")
+    `build-dashboard`
 }
 repositories {
     jcenter() // Contains the whole Maven Central + other stuff
@@ -45,3 +51,47 @@ application {
     mainClassName = "jwhale.Launcher"
 }
 
+
+spotbugs {
+    setEffort("max")
+    setReportLevel("low")
+    showProgress.set(true)
+    val excludeFile = File("${project.rootProject.projectDir}/config/spotbugs/excludes.xml")
+    if (excludeFile.exists()) {
+        excludeFilter.set(excludeFile)
+    }
+}
+
+tasks.withType<com.github.spotbugs.snom.SpotBugsTask> {
+    ignoreFailures = true
+    reports {
+        create("html") {
+            enabled = true
+        }
+    }
+}
+
+pmd {
+    ruleSets = listOf()
+    ruleSetConfig = resources.text.fromFile("${project.rootProject.projectDir}/config/pmd/pmd.xml")
+    isIgnoreFailures = true
+}
+
+cpd {
+    isIgnoreFailures = true
+}
+
+tasks.withType<Cpd> {
+    reports {
+        xml.setEnabled(false)
+        text.setEnabled(true)
+    }
+    language = "java"
+    minimumTokenCount = 50
+    ignoreFailures = true
+    source = sourceSets["main"].allJava
+}
+
+checkstyle {
+    isIgnoreFailures = true
+}
